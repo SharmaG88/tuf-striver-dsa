@@ -5,11 +5,11 @@ Custom Antigravity IDE & VS Code extension for solving **takeUforward (Striver's
 ## Features
 
 - **Structured Curriculum Explorer:**
-  - `1. Striver's A2Z DSA Sheet` (all 18 numbered steps)
-  - `2. Striver's SDE Sheet` (all 29 numbered topics)
-  - Strictly organized into **Easy**, **Medium**, and **Hard** inside every step/topic.
+  - `1. Striver's A2Z DSA Sheet` (all 20 Prep Hub steps, 511 items: 453 practice problems, 42 theory lessons, 16 contests, with subtopic hierarchy, topic/pattern tags, duration, LeetCode links, TUF Prep Hub links, Editorial Blog links, and Striver YouTube links)
+  - `2. Striver's SDE Sheet` (all 29 numbered topics, 174 problems)
+  - Strictly organized into **Easy**, **Medium**, and **Hard** inside every step/subtopic/topic.
 - **Standalone Local C++ Workflow:**
-  - Automatically creates structured solution files under `<workspace>/<tufStriver.workspaceStorageFolder>/<A2Z|SDE Sheet>/<Step-or-Topic>/<Easy|Medium|Hard>/<id>/<id>.cpp`.
+  - Automatically creates structured solution files under `<workspace>/<tufStriver.workspaceStorageFolder>/<A2Z|SDE Sheet>/<Step-or-Topic>/[<Subtopic>/]<Easy|Medium|Hard>/<id>/<id>.cpp`.
   - Uses full standalone C++ templates (`#include <bits/stdc++.h>`, `using namespace std;`, `class Solution { ... };`, `int main()` with fast I/O).
   - Supports **Run Samples** locally with automatic Windows MSYS2/MinGW `g++` detection (plus C, Java, Python, and JavaScript).
 - **1-Click Copy & Submit:**
@@ -39,9 +39,9 @@ chmod +x install.sh
 ### Option 2: Install Prebuilt VSIX Manually
 
 ```bash
-antigravity-ide --install-extension tuf-striver-dsa-1.0.0.vsix --force
+antigravity-ide --install-extension tuf-striver-dsa-1.1.0.vsix --force
 # or for VS Code:
-code --install-extension tuf-striver-dsa-1.0.0.vsix --force
+code --install-extension tuf-striver-dsa-1.1.0.vsix --force
 ```
 
 ## Build VSIX from Source (Windows)

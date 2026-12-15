@@ -1,8 +1,8 @@
 {
 	"name": "tuf-striver-dsa",
 	"displayName": "TUF Striver DSA",
-	"description": "takeUforward / Striver A2Z DSA Course (18 Steps) & Striver SDE Sheet (29 Topics) for Antigravity IDE & VS Code with Easy/Medium/Hard grouping, LeetCode & GfG fetching, runnable C++ templates, and local sample testing.",
-	"version": "1.0.0",
+	"description": "takeUforward Prep Hub Striver A2Z DSA Sheet (20 Steps, 511 items) & Striver SDE Sheet (29 Topics) for Antigravity IDE & VS Code with Easy/Medium/Hard grouping, LeetCode & TUF fetching, runnable C++ templates, and local sample testing.",
+	"version": "1.1.0",
 	"publisher": "SharmaG88",
 	"author": {
 		"name": "SharmaG88"

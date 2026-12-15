@@ -4,7 +4,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
-$VsixPath = Join-Path $RepoRoot "tuf-striver-dsa-1.0.0.vsix"
+$Pkg = Get-Content (Join-Path $RepoRoot "package.json") -Raw | ConvertFrom-Json
+$VsixPath = Join-Path $RepoRoot "$($Pkg.name)-$($Pkg.version).vsix"
 
 if ($BuildFirst -or -not (Test-Path $VsixPath)) {
     Write-Host "Building VSIX package..."

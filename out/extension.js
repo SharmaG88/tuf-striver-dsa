@@ -52,6 +52,11 @@ function activate(context) {
     },
     onRefreshStatement: async (problem) => {
       await handleOpenProblem(problem, true);
+    },
+    onOpenExternalUrl: async (rawUrl) => {
+      if (rawUrl) {
+        await vscode.env.openExternal(vscode.Uri.parse(rawUrl));
+      }
     }
   });
 
@@ -227,8 +232,9 @@ function activate(context) {
       );
     }
 
-    if (problem.url) {
-      await vscode.env.openExternal(vscode.Uri.parse(problem.url));
+    const targetUrl = problem.leetcodeUrl || problem.tufUrl || problem.url;
+    if (targetUrl) {
+      await vscode.env.openExternal(vscode.Uri.parse(targetUrl));
     }
   }
 

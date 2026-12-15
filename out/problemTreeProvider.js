@@ -11,6 +11,39 @@ function escapeRegExp(str) {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function mapQuestion(q, qIdx, sheetType, stepNumber, groupName, subtopicNumber = null, subtopicName = null) {
+  const id =
+    (q.id && String(q.id).trim()) ||
+    String(q.title || `problem-${stepNumber}-${qIdx + 1}`)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  return {
+    id,
+    tufId: q.tufId || null,
+    title: String(q.title || id).trim(),
+    difficulty: normalizeDifficulty(q.difficulty),
+    itemType: q.itemType || "practice",
+    duration: String(q.duration || "").trim(),
+    url: String(q.url || q.leetcodeUrl || q.tufUrl || "").trim(),
+    tufUrl: String(q.tufUrl || "").trim(),
+    leetcodeUrl: String(q.leetcodeUrl || "").trim(),
+    blogUrl: String(q.blogUrl || "").trim(),
+    youtubeUrl: String(q.youtubeUrl || "").trim(),
+    isPremium: Boolean(q.isPremium),
+    isTrial: Boolean(q.isTrial),
+    topic: q.topic ? String(q.topic).trim() : (subtopicName || groupName),
+    topicTags: Array.isArray(q.topicTags) ? q.topicTags : [],
+    patternTags: Array.isArray(q.patternTags) ? q.patternTags : [],
+    sheetType,
+    stepNumber,
+    groupName,
+    subtopicNumber,
+    subtopicName,
+    orderIndex: qIdx + 1
+  };
+}
+
 function loadSheet(filePath, sheetType) {
   const raw = fs.readFileSync(filePath, "utf8");
   const groups = JSON.parse(raw);
@@ -20,30 +53,39 @@ function loadSheet(filePath, sheetType) {
   return groups.map((group, idx) => {
     const stepNumber = typeof group.step === "number" ? group.step : idx + 1;
     const groupName = String(group.name || `Topic ${stepNumber}`).trim();
-    const questions = Array.isArray(group.questions) ? group.questions : [];
+
+    let subtopics = [];
+    let questions = [];
+
+    if (Array.isArray(group.subtopics) && group.subtopics.length > 0) {
+      subtopics = group.subtopics.map((sub, sIdx) => {
+        const subNumber = typeof sub.step === "number" ? sub.step : sIdx + 1;
+        const subName = String(sub.name || `Subtopic ${subNumber}`).trim();
+        const subQs = (Array.isArray(sub.questions) ? sub.questions : []).map((q, qIdx) =>
+          mapQuestion(q, qIdx, sheetType, stepNumber, groupName, subNumber, subName)
+        );
+        questions.push(...subQs);
+        return {
+          sheetType,
+          stepNumber,
+          groupName,
+          subtopicNumber: subNumber,
+          subtopicName: subName,
+          questions: subQs
+        };
+      });
+    } else {
+      questions = (Array.isArray(group.questions) ? group.questions : []).map((q, qIdx) =>
+        mapQuestion(q, qIdx, sheetType, stepNumber, groupName)
+      );
+    }
+
     return {
       sheetType,
       stepNumber,
       groupName,
-      questions: questions.map((q, qIdx) => {
-        const id =
-          (q.id && String(q.id).trim()) ||
-          String(q.title || `problem-${stepNumber}-${qIdx + 1}`)
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, "-")
-            .replace(/^-|-$/g, "");
-        return {
-          id,
-          title: String(q.title || id).trim(),
-          difficulty: normalizeDifficulty(q.difficulty),
-          url: String(q.url || "").trim(),
-          topic: q.topic ? String(q.topic).trim() : groupName,
-          sheetType,
-          stepNumber,
-          groupName,
-          orderIndex: qIdx + 1
-        };
-      })
+      subtopics,
+      questions
     };
   });
 }
@@ -97,7 +139,6 @@ class ProblemTreeProvider {
     const baseName = path.basename(filePath, path.extname(filePath)).toLowerCase();
     const all = this.getAllProblems();
 
-    // Prefer exact sheet + folder match if present in path
     const isSde = normalized.includes(`${path.sep}sde sheet${path.sep}`);
     const isA2z = normalized.includes(`${path.sep}a2z${path.sep}`);
     if (isSde || isA2z) {
@@ -120,7 +161,8 @@ class ProblemTreeProvider {
     }
     if (this.searchQuery) {
       const q = this.searchQuery.toLowerCase();
-      const hay = `${problem.title} ${problem.id} ${problem.groupName} ${problem.topic}`.toLowerCase();
+      const tags = [...(problem.topicTags || []), ...(problem.patternTags || [])].join(" ");
+      const hay = `${problem.title} ${problem.id} ${problem.groupName} ${problem.subtopicName || ""} ${problem.topic} ${tags}`.toLowerCase();
       if (!hay.includes(q)) {
         return false;
       }
@@ -171,7 +213,17 @@ class ProblemTreeProvider {
     }
 
     if (element.nodeType === "group") {
+      if (Array.isArray(element.group.subtopics) && element.group.subtopics.length > 0) {
+        return element.group.subtopics
+          .map((sub) => this.makeSubtopicNode(sub))
+          .filter((node) => node.filteredCount > 0);
+      }
       return DIFFICULTY_BUCKETS.map((diff) => this.makeDifficultyNode(element.group, diff))
+        .filter((node) => node.problems.length > 0);
+    }
+
+    if (element.nodeType === "subtopic") {
+      return DIFFICULTY_BUCKETS.map((diff) => this.makeDifficultyNode(element.subtopic, diff))
         .filter((node) => node.problems.length > 0);
     }
 
@@ -192,10 +244,7 @@ class ProblemTreeProvider {
         if (this.statuses[q.id] === "solved") solved += 1;
       }
     }
-    const item = new vscode.TreeItem(
-      label,
-      vscode.TreeItemCollapsibleState.Collapsed
-    );
+    const item = new vscode.TreeItem(label, vscode.TreeItemCollapsibleState.Collapsed);
     item.nodeType = "sheet";
     item.sheetType = sheetType;
     item.groups = groups;
@@ -221,8 +270,24 @@ class ProblemTreeProvider {
     return item;
   }
 
-  makeDifficultyNode(group, difficulty) {
-    const problems = group.questions.filter(
+  makeSubtopicNode(subtopic) {
+    const filtered = subtopic.questions.filter((q) => this.matchesFilter(q));
+    const solved = filtered.filter((q) => this.statuses[q.id] === "solved").length;
+    const item = new vscode.TreeItem(
+      `${subtopic.subtopicNumber}. ${subtopic.subtopicName}`,
+      vscode.TreeItemCollapsibleState.Collapsed
+    );
+    item.nodeType = "subtopic";
+    item.subtopic = subtopic;
+    item.filteredCount = filtered.length;
+    item.contextValue = "subtopic";
+    item.description = `${solved}/${filtered.length}`;
+    item.iconPath = new vscode.ThemeIcon("list-tree");
+    return item;
+  }
+
+  makeDifficultyNode(container, difficulty) {
+    const problems = container.questions.filter(
       (q) => q.difficulty === difficulty && this.matchesFilter(q)
     );
     const solved = problems.filter((q) => this.statuses[q.id] === "solved").length;
@@ -251,13 +316,34 @@ class ProblemTreeProvider {
     item.nodeType = "problem";
     item.problem = problem;
     item.contextValue = "problem";
-    item.description = problem.difficulty;
-    item.tooltip = `${problem.title}\nStep/Topic: ${problem.stepNumber}. ${problem.groupName}\nDifficulty: ${problem.difficulty}\nStatus: ${status}\n${problem.url}`;
+
+    const descParts = [problem.difficulty];
+    if (problem.itemType === "theory") descParts.push("Theory");
+    if (problem.itemType === "contest") descParts.push("Contest");
+    if (problem.leetcodeUrl) descParts.push("LC");
+    if (problem.duration) descParts.push(problem.duration);
+    item.description = descParts.join(" · ");
+
+    const tipLines = [
+      problem.title,
+      `Step: ${problem.stepNumber}. ${problem.groupName}`,
+      problem.subtopicName ? `Subtopic: ${problem.subtopicNumber}. ${problem.subtopicName}` : "",
+      `Difficulty: ${problem.difficulty} | Type: ${problem.itemType}`,
+      problem.topicTags && problem.topicTags.length ? `Topics: ${problem.topicTags.join(", ")}` : "",
+      problem.patternTags && problem.patternTags.length ? `Patterns: ${problem.patternTags.join(", ")}` : "",
+      `Status: ${status}`,
+      problem.tufUrl || problem.url
+    ].filter(Boolean);
+    item.tooltip = tipLines.join("\n");
 
     if (status === "solved") {
       item.iconPath = new vscode.ThemeIcon("pass-filled", new vscode.ThemeColor("charts.green"));
     } else if (status === "attempted") {
       item.iconPath = new vscode.ThemeIcon("circle-outline", new vscode.ThemeColor("charts.yellow"));
+    } else if (problem.itemType === "theory") {
+      item.iconPath = new vscode.ThemeIcon("book");
+    } else if (problem.itemType === "contest") {
+      item.iconPath = new vscode.ThemeIcon("trophy");
     } else {
       item.iconPath = new vscode.ThemeIcon("code");
     }

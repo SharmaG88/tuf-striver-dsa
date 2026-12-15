@@ -44,28 +44,32 @@ function buildSolutionPath(workspaceRoot, storageFolder, problem, language = "cp
   const sheetFolder = problem.sheetType === "sde" ? "SDE Sheet" : "A2Z";
   const stepPrefix = problem.stepNumber ? `${problem.stepNumber}. ` : "";
   const groupFolder = sanitizeSegment(`${stepPrefix}${problem.groupName}`);
+  const subtopicFolder = problem.subtopicName
+    ? sanitizeSegment(`${problem.subtopicNumber ? `${problem.subtopicNumber}. ` : ""}${problem.subtopicName}`)
+    : null;
   const difficultyFolder = normalizeDifficulty(problem.difficulty);
   const problemFolder = sanitizeSegment(problem.id);
   const rootFolder = sanitizeSegment(storageFolder || "Striver");
 
-  return path.join(
-    workspaceRoot,
-    rootFolder,
-    sheetFolder,
-    groupFolder,
-    difficultyFolder,
-    problemFolder,
-    `${problemFolder}.${ext}`
-  );
+  const parts = [workspaceRoot, rootFolder, sheetFolder, groupFolder];
+  if (subtopicFolder) {
+    parts.push(subtopicFolder);
+  }
+  parts.push(difficultyFolder, problemFolder, `${problemFolder}.${ext}`);
+  return path.join(...parts);
 }
 
 function ensureStandaloneCpp(snippet, problem) {
   const raw = String(snippet || "").trim();
-  const headerComment = [
+  const headerLines = [
     `// Problem: ${problem.title}`,
-    `// Source: ${problem.url || "takeUforward Striver DSA"}`,
-    `// Difficulty: ${normalizeDifficulty(problem.difficulty)}`
-  ].join("\n");
+    `// Source: ${problem.tufUrl || problem.url || "takeUforward Striver DSA"}`
+  ];
+  if (problem.leetcodeUrl) {
+    headerLines.push(`// LeetCode: ${problem.leetcodeUrl}`);
+  }
+  headerLines.push(`// Difficulty: ${normalizeDifficulty(problem.difficulty)}`);
+  const headerComment = headerLines.join("\n");
 
   if (!raw) {
     return `${headerComment}

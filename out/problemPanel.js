@@ -55,6 +55,8 @@ class ProblemPanel {
           await this.handlers.onMarkStatus(this.currentProblem, "unsolved");
         } else if (msg.type === "refreshStatement" && this.handlers.onRefreshStatement) {
           await this.handlers.onRefreshStatement(this.currentProblem);
+        } else if (msg.type === "openExternalUrl" && msg.url && this.handlers.onOpenExternalUrl) {
+          await this.handlers.onOpenExternalUrl(msg.url);
         }
       });
     } else {
@@ -143,6 +145,23 @@ class ProblemPanel {
     const diffClass = String(p.difficulty || "Medium").toLowerCase();
     const isSolved = this.currentStatus === "solved";
 
+    const tagBadges = [
+      ...(Array.isArray(p.topicTags) ? p.topicTags : []),
+      ...(Array.isArray(p.patternTags) ? p.patternTags : [])
+    ]
+      .slice(0, 8)
+      .map((tag) => `<span class="badge">${escapeHtml(tag)}</span>`)
+      .join("");
+
+    const resourceButtons = [
+      p.tufUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.tufUrl)}')">Open TUF Prep Hub</button>` : "",
+      p.leetcodeUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.leetcodeUrl)}')">Open LeetCode</button>` : "",
+      p.blogUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.blogUrl)}')">Editorial / Blog</button>` : "",
+      p.youtubeUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.youtubeUrl)}')">Striver Video</button>` : ""
+    ]
+      .filter(Boolean)
+      .join("");
+
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -191,7 +210,7 @@ class ProblemPanel {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 14px 0;
+      margin: 10px 0;
     }
     button {
       background: var(--vscode-button-background);
@@ -260,7 +279,10 @@ class ProblemPanel {
       <span class="badge ${diffClass}">${escapeHtml(p.difficulty)}</span>
       <span class="badge">${escapeHtml(p.sheetType === "sde" ? "Striver SDE Sheet" : "Striver A2Z Sheet")}</span>
       <span class="badge">${escapeHtml(`${p.stepNumber || ""}. ${p.groupName || ""}`)}</span>
+      ${p.subtopicName ? `<span class="badge">${escapeHtml(`${p.subtopicNumber ? `${p.subtopicNumber}. ` : ""}${p.subtopicName}`)}</span>` : ""}
+      ${p.duration ? `<span class="badge">${escapeHtml(p.duration)}</span>` : ""}
       <span class="badge">${escapeHtml(this.currentStatus.toUpperCase())}</span>
+      ${tagBadges}
     </div>
   </div>
 
@@ -272,6 +294,8 @@ class ProblemPanel {
     </button>
     <button class="secondary" onclick="send('refreshStatement')">Refresh Statement</button>
   </div>
+
+  ${resourceButtons ? `<div class="actions">${resourceButtons}</div>` : ""}
 
   ${this.renderRunReportHtml(this.lastRunReport)}
 
@@ -289,6 +313,9 @@ class ProblemPanel {
     const vscode = acquireVsCodeApi();
     function send(type) {
       vscode.postMessage({ type });
+    }
+    function openUrl(url) {
+      vscode.postMessage({ type: 'openExternalUrl', url });
     }
   </script>
 </body>

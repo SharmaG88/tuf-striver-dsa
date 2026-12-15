@@ -244,17 +244,88 @@ async function fetchGfgProblem(slug) {
   };
 }
 
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function extractBlogSummaryHtml(html) {
+  if (!html) return "";
+  const articleMatch = /<article[\s\S]*?<\/article>/i.exec(html);
+  const rawBlock = articleMatch ? articleMatch[0] : "";
+  if (!rawBlock) return "";
+  const cleaned = rawBlock
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?<\/style>/gi, "")
+    .trim();
+  return cleaned.length > 100 ? cleaned : "";
+}
+
+async function fetchTufBlogProblem(blogUrl) {
+  const res = await httpsRequest(blogUrl, {
+    headers: {
+      Accept: "text/html,application/xhtml+xml",
+      Referer: "https://takeuforward.org/"
+    },
+    timeout: 10000
+  });
+  if (res.status < 200 || res.status >= 300 || !res.text) {
+    throw new Error(`TUF Blog HTTP ${res.status}`);
+  }
+  const statementHtml = extractBlogSummaryHtml(res.text);
+  if (!statementHtml) {
+    throw new Error("TUF Blog article body not found");
+  }
+  return {
+    platform: "takeuforward",
+    slug: "",
+    statementHtml,
+    statementText: stripHtmlToText(statementHtml),
+    samples: [],
+    snippets: {},
+    initialCode: null
+  };
+}
+
 function buildFallbackDetails(problem) {
-  const { platform, slug } = parseUrlInfo(problem.url);
+  const targetUrl = problem.leetcodeUrl || problem.tufUrl || problem.url || "";
+  const { platform, slug } = parseUrlInfo(targetUrl);
+  const metaRows = [];
+  if (problem.groupName) {
+    metaRows.push(`<li><strong>Step:</strong> ${escapeHtml(`${problem.stepNumber ? `${problem.stepNumber}. ` : ""}${problem.groupName}`)}</li>`);
+  }
+  if (problem.subtopicName) {
+    metaRows.push(`<li><strong>Subtopic:</strong> ${escapeHtml(`${problem.subtopicNumber ? `${problem.subtopicNumber}. ` : ""}${problem.subtopicName}`)}</li>`);
+  }
+  if (problem.duration) {
+    metaRows.push(`<li><strong>Estimated Time:</strong> ${escapeHtml(problem.duration)}</li>`);
+  }
+  if (Array.isArray(problem.topicTags) && problem.topicTags.length > 0) {
+    metaRows.push(`<li><strong>Topics:</strong> ${escapeHtml(problem.topicTags.join(", "))}</li>`);
+  }
+  if (Array.isArray(problem.patternTags) && problem.patternTags.length > 0) {
+    metaRows.push(`<li><strong>Patterns:</strong> ${escapeHtml(problem.patternTags.join(", "))}</li>`);
+  }
+
+  const kindNote =
+    problem.itemType === "theory"
+      ? "This item is a takeUforward theory/article lesson. Open TUF Prep Hub or Editorial Blog above to study the full guide."
+      : problem.itemType === "contest"
+        ? "This item is a takeUforward timed contest module."
+        : "Practice this problem locally in your editor and use the platform links above to view examples or submit online.";
+
   return {
     id: problem.id,
     title: problem.title,
     difficulty: problem.difficulty || "Medium",
-    url: problem.url,
+    url: targetUrl,
     platform,
     slug,
-    statementHtml: `<p><strong>${problem.title}</strong></p><p>Step / Topic: ${problem.groupName || ""}</p><p>Practice URL: <a href="${problem.url}">${problem.url}</a></p><p>Note: Live statement fetch was unavailable or this problem is hosted externally. Use <em>Copy &amp; Open in Browser</em> to view and submit on the target platform, and test locally with standard input/output below.</p>`,
-    statementText: `${problem.title}\nURL: ${problem.url}`,
+    statementHtml: `<p><strong>${escapeHtml(problem.title)}</strong></p><ul>${metaRows.join("")}</ul><p>${escapeHtml(kindNote)}</p>`,
+    statementText: `${problem.title}\nURL: ${targetUrl}`,
     samples: [],
     snippets: {},
     initialCode: null,
@@ -270,7 +341,8 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
     }
   }
 
-  const { platform, slug } = parseUrlInfo(problem.url);
+  const targetUrl = problem.leetcodeUrl || problem.url || "";
+  const { platform, slug } = parseUrlInfo(targetUrl);
   let fetched = null;
 
   try {
@@ -278,6 +350,8 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
       fetched = await fetchLeetCodeProblem(slug);
     } else if (platform === "gfg" && slug) {
       fetched = await fetchGfgProblem(slug);
+    } else if (problem.blogUrl) {
+      fetched = await fetchTufBlogProblem(problem.blogUrl);
     }
   } catch {
     fetched = null;
@@ -288,7 +362,7 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
         id: problem.id,
         title: fetched.title || problem.title,
         difficulty: problem.difficulty || fetched.difficulty || "Medium",
-        url: problem.url,
+        url: targetUrl,
         platform: fetched.platform,
         slug: fetched.slug,
         statementHtml: fetched.statementHtml,

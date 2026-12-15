@@ -2,7 +2,8 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VSIX_PATH="$REPO_ROOT/tuf-striver-dsa-1.0.0.vsix"
+VERSION=$(node -pe "require('$REPO_ROOT/package.json').version" 2>/dev/null || echo "1.1.0")
+VSIX_PATH="$REPO_ROOT/tuf-striver-dsa-$VERSION.vsix"
 
 if [ ! -f "$VSIX_PATH" ]; then
   echo "Error: $VSIX_PATH not found." >&2
