@@ -1,0 +1,55 @@
+# TUF Striver DSA
+
+Custom Antigravity IDE & VS Code extension for solving **takeUforward (Striver's A2Z DSA Course & Striver's SDE Sheet)** problems locally.
+
+## Features
+
+- **Structured Curriculum Explorer:**
+  - `1. Striver's A2Z DSA Sheet` (all 18 numbered steps)
+  - `2. Striver's SDE Sheet` (all 29 numbered topics)
+  - Strictly organized into **Easy**, **Medium**, and **Hard** inside every step/topic.
+- **Standalone Local C++ Workflow:**
+  - Automatically creates structured solution files under `<workspace>/<tufStriver.workspaceStorageFolder>/<A2Z|SDE Sheet>/<Step-or-Topic>/<Easy|Medium|Hard>/<id>/<id>.cpp`.
+  - Uses full standalone C++ templates (`#include <bits/stdc++.h>`, `using namespace std;`, `class Solution { ... };`, `int main()` with fast I/O).
+  - Supports **Run Samples** locally with automatic Windows MSYS2/MinGW `g++` detection (plus C, Java, Python, and JavaScript).
+- **1-Click Copy & Submit:**
+  - **Copy & Open in Browser** strips `#include`, `using namespace std;`, and `int main()`, copies clean submission code (`class Solution { ... };`) to your clipboard, and opens the platform problem URL.
+- **Progress Tracking & Filtering:**
+  - Track `unsolved`, `attempted`, and `solved` statuses, search by keyword, and filter by difficulty or completion state.
+
+## Install on Any Device
+
+### Option 1: Install Script (Antigravity IDE & VS Code)
+
+**Windows (PowerShell):**
+```powershell
+git clone https://github.com/SharmaG88/tuf-striver-dsa.git
+cd tuf-striver-dsa
+.\install.ps1
+```
+
+**macOS / Linux:**
+```bash
+git clone https://github.com/SharmaG88/tuf-striver-dsa.git
+cd tuf-striver-dsa
+chmod +x install.sh
+./install.sh
+```
+
+### Option 2: Install Prebuilt VSIX Manually
+
+```bash
+antigravity-ide --install-extension tuf-striver-dsa-1.0.0.vsix --force
+# or for VS Code:
+code --install-extension tuf-striver-dsa-1.0.0.vsix --force
+```
+
+## Build VSIX from Source (Windows)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\build-vsix.ps1
+```
+
+## License
+
+MIT License — Copyright (c) 2026 SharmaG88. Not affiliated with takeUforward.

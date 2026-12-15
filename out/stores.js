@@ -1,0 +1,95 @@
+"use strict";
+
+const fs = require("node:fs/promises");
+const path = require("node:path");
+
+async function readJsonSafe(filePath, fallback) {
+  try {
+    const raw = await fs.readFile(filePath, "utf8");
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+async function writeJsonAtomic(filePath, data) {
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+  const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+  await fs.writeFile(tmpPath, JSON.stringify(data, null, 2), "utf8");
+  await fs.rename(tmpPath, filePath);
+}
+
+class CacheStore {
+  constructor(storageDir) {
+    this.filePath = path.join(storageDir, "tuf-striver-cache.json");
+    this.data = null;
+  }
+
+  async load() {
+    if (!this.data) {
+      this.data = await readJsonSafe(this.filePath, { problems: {} });
+      if (!this.data.problems || typeof this.data.problems !== "object") {
+        this.data.problems = {};
+      }
+    }
+    return this.data;
+  }
+
+  async getProblem(id) {
+    const store = await this.load();
+    return store.problems[id] || null;
+  }
+
+  async setProblem(id, details) {
+    const store = await this.load();
+    store.problems[id] = {
+      ...details,
+      cachedAt: Date.now()
+    };
+    await writeJsonAtomic(this.filePath, store);
+    return store.problems[id];
+  }
+}
+
+class ProgressStore {
+  constructor(storageDir) {
+    this.filePath = path.join(storageDir, "tuf-striver-progress.json");
+    this.data = null;
+  }
+
+  async load() {
+    if (!this.data) {
+      this.data = await readJsonSafe(this.filePath, { statuses: {} });
+      if (!this.data.statuses || typeof this.data.statuses !== "object") {
+        this.data.statuses = {};
+      }
+    }
+    return this.data;
+  }
+
+  async getStatus(id) {
+    const store = await this.load();
+    return store.statuses[id] || "unsolved";
+  }
+
+  async getAllStatuses() {
+    const store = await this.load();
+    return { ...store.statuses };
+  }
+
+  async setStatus(id, status) {
+    const store = await this.load();
+    if (!status || status === "unsolved") {
+      delete store.statuses[id];
+    } else {
+      store.statuses[id] = status;
+    }
+    await writeJsonAtomic(this.filePath, store);
+  }
+}
+
+module.exports = {
+  CacheStore,
+  ProgressStore
+};

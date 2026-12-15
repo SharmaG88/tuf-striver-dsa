@@ -1,0 +1,370 @@
+"use strict";
+
+const fs = require("node:fs/promises");
+const path = require("node:path");
+const vscode = require("vscode");
+const { CacheStore, ProgressStore } = require("./stores");
+const { fetchProblemDetails } = require("./problemFetcher");
+const {
+  ensureSolutionFile,
+  extractSubmissionCode,
+  detectLanguageFromPath
+} = require("./solutionFiles");
+const { runSamples } = require("./codeRunner");
+const { ProblemTreeProvider } = require("./problemTreeProvider");
+const { ProblemPanel } = require("./problemPanel");
+
+function getWorkspaceRoot() {
+  const folders = vscode.workspace.workspaceFolders;
+  if (!folders || folders.length === 0) {
+    return null;
+  }
+  return folders[0].uri.fsPath;
+}
+
+function getConfig() {
+  const cfg = vscode.workspace.getConfiguration("tufStriver");
+  return {
+    defaultLanguage: cfg.get("defaultLanguage", "cpp"),
+    workspaceStorageFolder: cfg.get("workspaceStorageFolder", "Striver"),
+    compilerPaths: cfg.get("compilerPaths", {})
+  };
+}
+
+function activate(context) {
+  const storageDir = context.globalStorageUri.fsPath;
+  const cacheStore = new CacheStore(storageDir);
+  const progressStore = new ProgressStore(storageDir);
+  const treeProvider = new ProblemTreeProvider(context.extensionPath, progressStore);
+
+  let activeProblem = null;
+  const problemByFile = new Map();
+
+  const panel = new ProblemPanel({
+    onRunSamples: async (problem) => {
+      await handleRunSample(problem);
+    },
+    onOpenInBrowser: async (problem) => {
+      await handleOpenInBrowser(problem);
+    },
+    onMarkStatus: async (problem, status) => {
+      await setProblemStatus(problem, status);
+    },
+    onRefreshStatement: async (problem) => {
+      await handleOpenProblem(problem, true);
+    }
+  });
+
+  const treeView = vscode.window.createTreeView("tufStriverProblems", {
+    treeDataProvider: treeProvider,
+    showCollapseAll: true
+  });
+
+  async function setActiveContext(problem) {
+    activeProblem = problem || null;
+    await vscode.commands.executeCommand(
+      "setContext",
+      "tufStriver.hasActiveProblem",
+      Boolean(activeProblem)
+    );
+  }
+
+  function resolveProblemFromContext(arg) {
+    if (arg && arg.problem) {
+      return arg.problem;
+    }
+    if (arg && arg.id && arg.title) {
+      return arg;
+    }
+    const editor = vscode.window.activeTextEditor;
+    if (editor) {
+      const key = path.resolve(editor.document.uri.fsPath).toLowerCase();
+      if (problemByFile.has(key)) {
+        return problemByFile.get(key);
+      }
+      const matched = treeProvider.findProblemByFilePath(editor.document.uri.fsPath);
+      if (matched) {
+        return matched;
+      }
+    }
+    return activeProblem;
+  }
+
+  async function syncActiveEditor(editor) {
+    if (!editor || editor.document.uri.scheme !== "file") {
+      return;
+    }
+    const key = path.resolve(editor.document.uri.fsPath).toLowerCase();
+    const matched =
+      problemByFile.get(key) ||
+      treeProvider.findProblemByFilePath(editor.document.uri.fsPath);
+    if (matched) {
+      await setActiveContext(matched);
+    } else {
+      await vscode.commands.executeCommand(
+        "setContext",
+        "tufStriver.hasActiveProblem",
+        Boolean(activeProblem)
+      );
+    }
+  }
+
+  async function handleOpenProblem(arg, forceRefresh = false) {
+    const problem = resolveProblemFromContext(arg);
+    if (!problem) {
+      vscode.window.showWarningMessage("Select a problem from TUF Striver DSA explorer first.");
+      return;
+    }
+
+    const workspaceRoot = getWorkspaceRoot();
+    if (!workspaceRoot) {
+      vscode.window.showErrorMessage("Open a workspace folder before opening a TUF Striver problem.");
+      return;
+    }
+
+    await setActiveContext(problem);
+
+    const cfg = getConfig();
+    const details = await vscode.window.withProgress(
+      {
+        location: vscode.ProgressLocation.Notification,
+        title: `Loading ${problem.title}...`,
+        cancellable: false
+      },
+      async () => fetchProblemDetails(problem, cacheStore, forceRefresh)
+    );
+
+    const { filePath } = await ensureSolutionFile(
+      workspaceRoot,
+      cfg.workspaceStorageFolder,
+      problem,
+      details,
+      cfg.defaultLanguage
+    );
+
+    problemByFile.set(path.resolve(filePath).toLowerCase(), problem);
+
+    const doc = await vscode.workspace.openTextDocument(filePath);
+    await vscode.window.showTextDocument(doc, vscode.ViewColumn.One);
+
+    const status = await progressStore.getStatus(problem.id);
+    panel.show(problem, details, status);
+  }
+
+  async function handleRunSample(arg) {
+    const problem = resolveProblemFromContext(arg);
+    const editor = vscode.window.activeTextEditor;
+    if (!problem && !editor) {
+      vscode.window.showWarningMessage("Open a solution file or TUF Striver problem first.");
+      return;
+    }
+
+    const targetEditor =
+      editor && editor.document.uri.scheme === "file" ? editor : null;
+    if (!targetEditor) {
+      vscode.window.showWarningMessage("Focus your solution file editor to run samples.");
+      return;
+    }
+
+    await targetEditor.document.save();
+    const filePath = targetEditor.document.uri.fsPath;
+    const language = detectLanguageFromPath(filePath);
+    const cfg = getConfig();
+
+    let details = null;
+    if (problem) {
+      details = await fetchProblemDetails(problem, cacheStore, false);
+    }
+    const samples = (details && details.samples) || [];
+
+    const report = await vscode.window.withProgress(
+      {
+        location: vscode.ProgressLocation.Notification,
+        title: `Running ${problem ? problem.title : path.basename(filePath)}...`,
+        cancellable: false
+      },
+      async () => runSamples(filePath, language, samples, cfg.compilerPaths)
+    );
+
+    if (problem) {
+      const currentStatus = await progressStore.getStatus(problem.id);
+      if (currentStatus === "unsolved") {
+        await progressStore.setStatus(problem.id, "attempted");
+        treeProvider.refresh();
+      }
+      const updatedStatus = await progressStore.getStatus(problem.id);
+      panel.show(problem, details, updatedStatus, report);
+    }
+
+    if (!report.compiled) {
+      vscode.window.showErrorMessage("Compilation failed. Check the TUF Striver panel for details.");
+      return;
+    }
+
+    const total = report.results.length;
+    const passed = report.results.filter((r) => r.passed).length;
+    if (passed === total) {
+      vscode.window.showInformationMessage(`TUF Striver: ${passed}/${total} sample case(s) passed.`);
+    } else {
+      vscode.window.showWarningMessage(`TUF Striver: ${passed}/${total} sample case(s) passed.`);
+    }
+  }
+
+  async function handleOpenInBrowser(arg) {
+    const problem = resolveProblemFromContext(arg);
+    if (!problem) {
+      vscode.window.showWarningMessage("No active TUF Striver problem selected.");
+      return;
+    }
+
+    const editor = vscode.window.activeTextEditor;
+    if (editor && editor.document.uri.scheme === "file") {
+      const lang = detectLanguageFromPath(editor.document.uri.fsPath);
+      const submissionCode = extractSubmissionCode(editor.document.getText(), lang);
+      await vscode.env.clipboard.writeText(submissionCode);
+      vscode.window.showInformationMessage(
+        `Copied submission code for "${problem.title}" to clipboard. Opening browser...`
+      );
+    }
+
+    if (problem.url) {
+      await vscode.env.openExternal(vscode.Uri.parse(problem.url));
+    }
+  }
+
+  async function setProblemStatus(arg, status) {
+    const problem = resolveProblemFromContext(arg);
+    if (!problem) {
+      vscode.window.showWarningMessage("Select a TUF Striver problem first.");
+      return;
+    }
+    await progressStore.setStatus(problem.id, status);
+    treeProvider.refresh();
+    if (panel.currentProblem && panel.currentProblem.id === problem.id) {
+      panel.updateStatus(status);
+    }
+    vscode.window.showInformationMessage(`Marked "${problem.title}" as ${status}.`);
+  }
+
+  async function handleSearch() {
+    const query = await vscode.window.showInputBox({
+      prompt: "Search Striver A2Z & SDE Sheet problems (leave empty to clear)",
+      value: treeProvider.searchQuery,
+      placeHolder: "e.g. Two Sum, Kadane, Dynamic Programming"
+    });
+    if (query === undefined) return;
+    treeProvider.setSearchQuery(query);
+  }
+
+  async function handleFilterByDifficulty() {
+    const picked = await vscode.window.showQuickPick(["All", "Easy", "Medium", "Hard"], {
+      placeHolder: `Current difficulty filter: ${treeProvider.difficultyFilter}`
+    });
+    if (!picked) return;
+    treeProvider.setDifficultyFilter(picked);
+  }
+
+  async function handleSetStatusFilter() {
+    const picked = await vscode.window.showQuickPick(
+      [
+        { label: "All", value: "all" },
+        { label: "Unsolved", value: "unsolved" },
+        { label: "Attempted", value: "attempted" },
+        { label: "Solved", value: "solved" }
+      ],
+      { placeHolder: `Current status filter: ${treeProvider.statusFilter}` }
+    );
+    if (!picked) return;
+    treeProvider.setStatusFilter(picked.value);
+  }
+
+  async function handlePickLanguage() {
+    const picked = await vscode.window.showQuickPick(
+      [
+        { label: "C++ (cpp)", value: "cpp" },
+        { label: "Java (java)", value: "java" },
+        { label: "Python (python)", value: "python" },
+        { label: "JavaScript (javascript)", value: "javascript" },
+        { label: "C (c)", value: "c" }
+      ],
+      { placeHolder: `Default language: ${getConfig().defaultLanguage}` }
+    );
+    if (!picked) return;
+    await vscode.workspace
+      .getConfiguration("tufStriver")
+      .update("defaultLanguage", picked.value, vscode.ConfigurationTarget.Workspace);
+    vscode.window.showInformationMessage(`TUF Striver default language set to ${picked.label}.`);
+  }
+
+  async function handleOrganizeFolder() {
+    const workspaceRoot = getWorkspaceRoot();
+    if (!workspaceRoot) {
+      vscode.window.showErrorMessage("Open a workspace folder first.");
+      return;
+    }
+    const cfg = getConfig();
+    const baseDir = path.join(workspaceRoot, cfg.workspaceStorageFolder);
+    let moved = 0;
+
+    let entries = [];
+    try {
+      entries = await fs.readdir(baseDir, { withFileTypes: true });
+    } catch {
+      vscode.window.showInformationMessage(`Folder "${cfg.workspaceStorageFolder}" does not exist yet.`);
+      return;
+    }
+
+    for (const entry of entries) {
+      if (!entry.isFile()) continue;
+      const fullPath = path.join(baseDir, entry.name);
+      const baseName = path.basename(entry.name, path.extname(entry.name)).toLowerCase();
+      const matched = treeProvider.findProblemById(baseName);
+      if (!matched) continue;
+
+      const lang = detectLanguageFromPath(fullPath);
+      const { buildSolutionPath } = require("./solutionFiles");
+      const targetPath = buildSolutionPath(workspaceRoot, cfg.workspaceStorageFolder, matched, lang);
+      if (path.resolve(targetPath) === path.resolve(fullPath)) continue;
+
+      await fs.mkdir(path.dirname(targetPath), { recursive: true });
+      try {
+        await fs.access(targetPath);
+      } catch {
+        await fs.rename(fullPath, targetPath);
+        moved += 1;
+      }
+    }
+
+    vscode.window.showInformationMessage(
+      `Organized ${moved} matching file(s) inside "${cfg.workspaceStorageFolder}" without altering custom folders.`
+    );
+  }
+
+  context.subscriptions.push(
+    treeView,
+    vscode.window.onDidChangeActiveTextEditor((editor) => {
+      syncActiveEditor(editor);
+    }),
+    vscode.commands.registerCommand("tufStriver.refresh", () => treeProvider.refresh()),
+    vscode.commands.registerCommand("tufStriver.openProblem", (arg) => handleOpenProblem(arg)),
+    vscode.commands.registerCommand("tufStriver.search", () => handleSearch()),
+    vscode.commands.registerCommand("tufStriver.filterByDifficulty", () => handleFilterByDifficulty()),
+    vscode.commands.registerCommand("tufStriver.setStatusFilter", () => handleSetStatusFilter()),
+    vscode.commands.registerCommand("tufStriver.clearFilters", () => treeProvider.clearFilters()),
+    vscode.commands.registerCommand("tufStriver.runSample", (arg) => handleRunSample(arg)),
+    vscode.commands.registerCommand("tufStriver.openInBrowser", (arg) => handleOpenInBrowser(arg)),
+    vscode.commands.registerCommand("tufStriver.markSolved", (arg) => setProblemStatus(arg, "solved")),
+    vscode.commands.registerCommand("tufStriver.markUnsolved", (arg) => setProblemStatus(arg, "unsolved")),
+    vscode.commands.registerCommand("tufStriver.pickLanguage", () => handlePickLanguage()),
+    vscode.commands.registerCommand("tufStriver.organizeFolder", () => handleOrganizeFolder())
+  );
+
+  syncActiveEditor(vscode.window.activeTextEditor);
+}
+
+function deactivate() {}
+
+module.exports = {
+  activate,
+  deactivate
+};

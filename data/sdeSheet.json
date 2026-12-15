@@ -1,0 +1,1394 @@
+[
+  {
+    "step": 1,
+    "name": "Arrays Part-I",
+    "questions": [
+      {
+        "id": "set-matrix-zeroes",
+        "title": "Set Matrix Zeros",
+        "url": "https://leetcode.com/problems/set-matrix-zeroes/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "pascals-triangle",
+        "title": "Pascal's Triangle",
+        "url": "https://leetcode.com/problems/pascals-triangle/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "next-permutation",
+        "title": "Next Permutation",
+        "url": "https://leetcode.com/problems/next-permutation/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "maximum-subarray",
+        "title": "Kadane's Algorithm",
+        "url": "https://leetcode.com/problems/maximum-subarray/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "sort-colors",
+        "title": "Sort an array of 0's,1's and 2's",
+        "url": "https://leetcode.com/problems/sort-colors/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "best-time-to-buy-and-sell-stock",
+        "title": "Stock Buy and Sell",
+        "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      }
+    ]
+  },
+  {
+    "step": 2,
+    "name": "Arrays Part-II",
+    "questions": [
+      {
+        "id": "rotate-image",
+        "title": "Rotate Matrix",
+        "url": "https://leetcode.com/problems/rotate-image/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "merge-intervals",
+        "title": "Merge Overlapping Subintervals",
+        "url": "https://leetcode.com/problems/merge-intervals/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "merge-two-sorted-arrays-without-extra-space",
+        "title": "Merge two sorted arrays without extra space",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "find-the-duplicate-number",
+        "title": "Find the duplicate in an array of N+1 integers",
+        "url": "https://leetcode.com/problems/find-the-duplicate-number/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "repeat-and-missing-number",
+        "title": "Repeat and Missing Number",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "inversion-of-array",
+        "title": "Inversion of Array",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      }
+    ]
+  },
+  {
+    "step": 3,
+    "name": "Arrays Part-III",
+    "questions": [
+      {
+        "id": "search-a-2d-matrix",
+        "title": "Search in a 2D matrix",
+        "url": "https://leetcode.com/problems/search-a-2d-matrix/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "powx-n",
+        "title": "Pow(x,n)",
+        "url": "https://leetcode.com/problems/powx-n/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "majority-element",
+        "title": "Majority Element (> n/2 times)",
+        "url": "https://leetcode.com/problems/majority-element/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "majority-element-ii",
+        "title": "Majority Element (n/3 times)",
+        "url": "https://leetcode.com/problems/majority-element-ii/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "unique-paths",
+        "title": "Grid Unique Paths",
+        "url": "https://leetcode.com/problems/unique-paths/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "reverse-pairs",
+        "title": "Reverse Pairs",
+        "url": "https://leetcode.com/problems/reverse-pairs/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      }
+    ]
+  },
+  {
+    "step": 4,
+    "name": "Arrays Part-IV",
+    "questions": [
+      {
+        "id": "two-sum",
+        "title": "2Sum Problem",
+        "url": "https://leetcode.com/problems/two-sum/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "4sum",
+        "title": "4-Sum Problem",
+        "url": "https://leetcode.com/problems/4sum/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "longest-consecutive-sequence",
+        "title": "Longest Consecutive Sequence",
+        "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "largest-subarray-with-k-sum",
+        "title": "Largest Subarray with K sum",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "count-number-of-subarrays-with-given-xor-k",
+        "title": "Count number of subarrays with given xor K",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      },
+      {
+        "id": "longest-substring-without-repeating-characters",
+        "title": "Longest Substring without repeat",
+        "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+        "difficulty": "Medium",
+        "topic": "Arrays"
+      }
+    ]
+  },
+  {
+    "step": 5,
+    "name": "Linked List Part-I",
+    "questions": [
+      {
+        "id": "reverse-linked-list",
+        "title": "Reverse a LinkedList",
+        "url": "https://leetcode.com/problems/reverse-linked-list/",
+        "difficulty": "Medium",
+        "topic": "Linked List"
+      },
+      {
+        "id": "middle-of-the-linked-list",
+        "title": "Find the middle of LinkedList",
+        "url": "https://leetcode.com/problems/middle-of-the-linked-list/",
+        "difficulty": "Medium",
+        "topic": "Linked List"
+      },
+      {
+        "id": "merge-two-sorted-lists",
+        "title": "Merge two sorted Linked List",
+        "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+        "difficulty": "Medium",
+        "topic": "Linked List"
+      },
+      {
+        "id": "remove-nth-node-from-end-of-list",
+        "title": "Remove N-th node from back of LinkedList",
+        "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+        "difficulty": "Medium",
+        "topic": "Linked List"
+      },
+      {
+        "id": "add-two-numbers",
+        "title": "Add two numbers as LinkedList",
+        "url": "https://leetcode.com/problems/add-two-numbers/",
+        "difficulty": "Medium",
+        "topic": "Linked List"
+      },
+      {
+        "id": "delete-node-in-a-linked-list",
+        "title": "Delete a given Node when a node is given",
+        "url": "https://leetcode.com/problems/delete-node-in-a-linked-list/",
+        "difficulty": "Medium",
+        "topic": "Linked List"
+      }
+    ]
+  },
+  {
+    "step": 6,
+    "name": "Linked List Part-II",
+    "questions": [
+      {
+        "id": "intersection-of-two-linked-lists",
+        "title": "Find intersection point of Y LinkedList",
+        "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+        "difficulty": "Medium",
+        "topic": "Linked List"
+      },
+      {
+        "id": "linked-list-cycle",
+        "title": "Detect a cycle in Linked List",
+        "url": "https://leetcode.com/problems/linked-list-cycle/",
+        "difficulty": "Medium",
+        "topic": "Linked List"
+      },
+      {
+        "id": "reverse-nodes-in-k-group",
+        "title": "Reverse a LinkedList in groups of size k",
+        "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+        "difficulty": "Medium",
+        "topic": "Linked List"
+      },
+      {
+        "id": "palindrome-linked-list",
+        "title": "Check if a LinkedList is palindrome",
+        "url": "https://leetcode.com/problems/palindrome-linked-list/",
+        "difficulty": "Medium",
+        "topic": "Linked List"
+      },
+      {
+        "id": "find-the-starting-point-of-the-loop",
+        "title": "Find the starting point of the Loop",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Linked List"
+      },
+      {
+        "id": "flattening-of-a-linkedlist",
+        "title": "Flattening of a LinkedList",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Linked List"
+      }
+    ]
+  },
+  {
+    "step": 7,
+    "name": "Linked List and Arrays",
+    "questions": [
+      {
+        "id": "rotate-a-linkedlist",
+        "title": "Rotate a LinkedList",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Linked List & Arrays"
+      },
+      {
+        "id": "copy-list-with-random-pointer",
+        "title": "Clone a Linked List with random pointer",
+        "url": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+        "difficulty": "Medium",
+        "topic": "Linked List & Arrays"
+      },
+      {
+        "id": "3sum",
+        "title": "3 sum",
+        "url": "https://leetcode.com/problems/3sum/",
+        "difficulty": "Medium",
+        "topic": "Linked List & Arrays"
+      },
+      {
+        "id": "trapping-rain-water",
+        "title": "Trapping Rainwater",
+        "url": "https://leetcode.com/problems/trapping-rain-water/",
+        "difficulty": "Medium",
+        "topic": "Linked List & Arrays"
+      },
+      {
+        "id": "remove-duplicates-from-sorted-array",
+        "title": "Remove Duplicate from Sorted array",
+        "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+        "difficulty": "Medium",
+        "topic": "Linked List & Arrays"
+      },
+      {
+        "id": "max-consecutive-ones",
+        "title": "Max consecutive ones",
+        "url": "https://leetcode.com/problems/max-consecutive-ones/",
+        "difficulty": "Medium",
+        "topic": "Linked List & Arrays"
+      }
+    ]
+  },
+  {
+    "step": 8,
+    "name": "Greedy Algorithm",
+    "questions": [
+      {
+        "id": "n-meetings-in-one-room",
+        "title": "N meetings in one room",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Greedy"
+      },
+      {
+        "id": "minimum-number-of-platforms",
+        "title": "Minimum number of platforms",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Greedy"
+      },
+      {
+        "id": "job-sequencing-problem",
+        "title": "Job sequencing Problem",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Greedy"
+      },
+      {
+        "id": "fractional-knapsack-problem",
+        "title": "Fractional Knapsack Problem",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Greedy"
+      },
+      {
+        "id": "greedy-algorithm-minimum-coins",
+        "title": "Greedy algorithm minimum coins",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Greedy"
+      },
+      {
+        "id": "assign-cookies",
+        "title": "Assign Cookies",
+        "url": "https://leetcode.com/problems/assign-cookies/",
+        "difficulty": "Medium",
+        "topic": "Greedy"
+      }
+    ]
+  },
+  {
+    "step": 9,
+    "name": "Recursion",
+    "questions": [
+      {
+        "id": "subset-sums",
+        "title": "Subset Sums",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Recursion"
+      },
+      {
+        "id": "subset-ii",
+        "title": "Subset-II",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Recursion"
+      },
+      {
+        "id": "combination-sum",
+        "title": "Combination sum-1",
+        "url": "https://leetcode.com/problems/combination-sum/",
+        "difficulty": "Medium",
+        "topic": "Recursion"
+      },
+      {
+        "id": "combination-sum-ii",
+        "title": "Combination sum-2",
+        "url": "https://leetcode.com/problems/combination-sum-ii/",
+        "difficulty": "Medium",
+        "topic": "Recursion"
+      },
+      {
+        "id": "palindrome-partitioning",
+        "title": "Palindrome Partitioning",
+        "url": "https://leetcode.com/problems/palindrome-partitioning/",
+        "difficulty": "Medium",
+        "topic": "Recursion"
+      },
+      {
+        "id": "permutation-sequence",
+        "title": "K-th permutation Sequence",
+        "url": "https://leetcode.com/problems/permutation-sequence/",
+        "difficulty": "Medium",
+        "topic": "Recursion"
+      }
+    ]
+  },
+  {
+    "step": 10,
+    "name": "Recursion & Backtracking",
+    "questions": [
+      {
+        "id": "print-all-permutations-of-array",
+        "title": "Print all permutations of array",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Backtracking"
+      },
+      {
+        "id": "n-queens",
+        "title": "N queens Problem",
+        "url": "https://leetcode.com/problems/n-queens/",
+        "difficulty": "Medium",
+        "topic": "Backtracking"
+      },
+      {
+        "id": "sudoku-solver",
+        "title": "Sudoku Solver",
+        "url": "https://leetcode.com/problems/sudoku-solver/",
+        "difficulty": "Medium",
+        "topic": "Backtracking"
+      },
+      {
+        "id": "m-coloring-problem",
+        "title": "M Coloring Problem",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Backtracking"
+      },
+      {
+        "id": "rat-in-a-maze",
+        "title": "Rat in a Maze",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Backtracking"
+      },
+      {
+        "id": "word-break",
+        "title": "Word Break (print all ways)",
+        "url": "https://leetcode.com/problems/word-break/",
+        "difficulty": "Medium",
+        "topic": "Backtracking"
+      }
+    ]
+  },
+  {
+    "step": 11,
+    "name": "Binary Search",
+    "questions": [
+      {
+        "id": "the-n-th-root-of-an-integer",
+        "title": "The N-th root of an integer",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Binary Search"
+      },
+      {
+        "id": "matrix-median",
+        "title": "Matrix Median",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Binary Search"
+      },
+      {
+        "id": "single-element-in-a-sorted-array",
+        "title": "Find single element in sorted array",
+        "url": "https://leetcode.com/problems/single-element-in-a-sorted-array/",
+        "difficulty": "Medium",
+        "topic": "Binary Search"
+      },
+      {
+        "id": "search-in-rotated-sorted-array",
+        "title": "Search in rotated sorted array",
+        "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+        "difficulty": "Medium",
+        "topic": "Binary Search"
+      },
+      {
+        "id": "median-of-two-sorted-arrays",
+        "title": "Median of 2 sorted arrays",
+        "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+        "difficulty": "Medium",
+        "topic": "Binary Search"
+      },
+      {
+        "id": "k-th-element-of-two-sorted-arrays",
+        "title": "K-th element of two sorted arrays",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Binary Search"
+      }
+    ]
+  },
+  {
+    "step": 12,
+    "name": "Binary Search (Continued)",
+    "questions": [
+      {
+        "id": "allocate-minimum-number-of-pages",
+        "title": "Allocate Minimum Number of Pages",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Binary Search"
+      },
+      {
+        "id": "aggressive-cows",
+        "title": "Aggressive Cows",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Binary Search"
+      }
+    ]
+  },
+  {
+    "step": 13,
+    "name": "Heaps",
+    "questions": [
+      {
+        "id": "max-heap-min-heap-implementation",
+        "title": "Max heap/min heap Implementation",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Heaps"
+      },
+      {
+        "id": "kth-largest-element-in-an-array",
+        "title": "Kth Largest Element",
+        "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+        "difficulty": "Medium",
+        "topic": "Heaps"
+      },
+      {
+        "id": "maximum-sum-combination",
+        "title": "Maximum Sum Combination",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Heaps"
+      },
+      {
+        "id": "find-median-from-data-stream",
+        "title": "Find Median from Data Stream",
+        "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+        "difficulty": "Medium",
+        "topic": "Heaps"
+      },
+      {
+        "id": "merge-k-sorted-lists",
+        "title": "Merge K sorted arrays",
+        "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+        "difficulty": "Medium",
+        "topic": "Heaps"
+      },
+      {
+        "id": "top-k-frequent-elements",
+        "title": "K most frequent elements",
+        "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+        "difficulty": "Medium",
+        "topic": "Heaps"
+      }
+    ]
+  },
+  {
+    "step": 14,
+    "name": "Stack & Queue Part-I",
+    "questions": [
+      {
+        "id": "implement-stack-using-arrays",
+        "title": "Implement Stack using Arrays",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      },
+      {
+        "id": "implement-queue-using-arrays",
+        "title": "Implement Queue using Arrays",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      },
+      {
+        "id": "implement-stack-using-queues",
+        "title": "Implement Stack using Queue",
+        "url": "https://leetcode.com/problems/implement-stack-using-queues/",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      },
+      {
+        "id": "implement-queue-using-stacks",
+        "title": "Implement Queue using Stack",
+        "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      },
+      {
+        "id": "valid-parentheses",
+        "title": "Check Balanced Parentheses",
+        "url": "https://leetcode.com/problems/valid-parentheses/",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      },
+      {
+        "id": "next-greater-element-i",
+        "title": "Next Greater Element",
+        "url": "https://leetcode.com/problems/next-greater-element-i/",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      }
+    ]
+  },
+  {
+    "step": 15,
+    "name": "Stack & Queue Part-II",
+    "questions": [
+      {
+        "id": "next-smaller-element",
+        "title": "Next Smaller Element",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      },
+      {
+        "id": "lru-cache",
+        "title": "LRU Cache",
+        "url": "https://leetcode.com/problems/lru-cache/",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      },
+      {
+        "id": "lfu-cache",
+        "title": "LFU Cache",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      },
+      {
+        "id": "largest-rectangle-in-histogram",
+        "title": "Largest rectangle in histogram",
+        "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      },
+      {
+        "id": "sliding-window-maximum",
+        "title": "Sliding Window maximum",
+        "url": "https://leetcode.com/problems/sliding-window-maximum/",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      },
+      {
+        "id": "rotting-oranges",
+        "title": "Rotten Orange (BFS)",
+        "url": "https://leetcode.com/problems/rotting-oranges/",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      }
+    ]
+  },
+  {
+    "step": 16,
+    "name": "Stack & Queue Part-II Continued",
+    "questions": [
+      {
+        "id": "stock-span-problem",
+        "title": "Stock span problem",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      },
+      {
+        "id": "find-max-of-mins-of-every-window-size",
+        "title": "Find max of mins of every window size",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      },
+      {
+        "id": "celebrity-problem",
+        "title": "Celebrity Problem",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Stack & Queue"
+      }
+    ]
+  },
+  {
+    "step": 17,
+    "name": "String Part-I",
+    "questions": [
+      {
+        "id": "reverse-words-in-a-string",
+        "title": "Reverse Words in a String",
+        "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
+        "difficulty": "Medium",
+        "topic": "String"
+      },
+      {
+        "id": "longest-palindromic-substring",
+        "title": "Longest Palindrome in a string",
+        "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+        "difficulty": "Medium",
+        "topic": "String"
+      },
+      {
+        "id": "roman-to-integer",
+        "title": "Roman Number to Integer",
+        "url": "https://leetcode.com/problems/roman-to-integer/",
+        "difficulty": "Medium",
+        "topic": "String"
+      },
+      {
+        "id": "implement-atoi-strstr",
+        "title": "Implement ATOI/STRSTR",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "String"
+      },
+      {
+        "id": "longest-common-prefix",
+        "title": "Longest Common Prefix",
+        "url": "https://leetcode.com/problems/longest-common-prefix/",
+        "difficulty": "Medium",
+        "topic": "String"
+      },
+      {
+        "id": "rabin-karp",
+        "title": "Rabin Karp",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "String"
+      }
+    ]
+  },
+  {
+    "step": 18,
+    "name": "String Part-II",
+    "questions": [
+      {
+        "id": "z-function",
+        "title": "Z-Function",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "String"
+      },
+      {
+        "id": "kmp-lps-array",
+        "title": "KMP / LPS array",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "String"
+      },
+      {
+        "id": "minimum-chars-to-insert-to-make-palindrome",
+        "title": "Minimum chars to insert to make palindrome",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "String"
+      },
+      {
+        "id": "valid-anagram",
+        "title": "Check for Anagrams",
+        "url": "https://leetcode.com/problems/valid-anagram/",
+        "difficulty": "Medium",
+        "topic": "String"
+      },
+      {
+        "id": "count-and-say",
+        "title": "Count and say",
+        "url": "https://leetcode.com/problems/count-and-say/",
+        "difficulty": "Medium",
+        "topic": "String"
+      },
+      {
+        "id": "compare-version-numbers",
+        "title": "Compare version numbers",
+        "url": "https://leetcode.com/problems/compare-version-numbers/",
+        "difficulty": "Medium",
+        "topic": "String"
+      }
+    ]
+  },
+  {
+    "step": 19,
+    "name": "Binary Tree Part-I",
+    "questions": [
+      {
+        "id": "binary-tree-inorder-traversal",
+        "title": "Inorder Traversal",
+        "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "binary-tree-preorder-traversal",
+        "title": "Preorder Traversal",
+        "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "binary-tree-postorder-traversal",
+        "title": "Postorder Traversal",
+        "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "morris-inorder-traversal",
+        "title": "Morris Inorder Traversal",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "morris-preorder-traversal",
+        "title": "Morris Preorder Traversal",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "left-view-of-binary-tree",
+        "title": "Left View of Binary Tree",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      }
+    ]
+  },
+  {
+    "step": 20,
+    "name": "Binary Tree Part-I",
+    "questions": [
+      {
+        "id": "binary-tree-level-order-traversal",
+        "title": "Level order Traversal / Spiral",
+        "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "maximum-depth-of-binary-tree",
+        "title": "Height of Binary Tree",
+        "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "diameter-of-binary-tree",
+        "title": "Diameter of Binary Tree",
+        "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "balanced-binary-tree",
+        "title": "Check if Balanced Binary Tree",
+        "url": "https://leetcode.com/problems/balanced-binary-tree/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "lowest-common-ancestor-of-a-binary-tree",
+        "title": "Lowest Common Ancestor",
+        "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "same-tree",
+        "title": "Check if two trees are identical",
+        "url": "https://leetcode.com/problems/same-tree/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "binary-tree-zigzag-level-order-traversal",
+        "title": "Zig Zag Traversal",
+        "url": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "boundary-traversal",
+        "title": "Boundary Traversal",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      }
+    ]
+  },
+  {
+    "step": 21,
+    "name": "Binary Tree Part-II",
+    "questions": [
+      {
+        "id": "binary-tree-maximum-path-sum",
+        "title": "Maximum Path Sum",
+        "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "construct-binary-tree-from-preorder-and-inorder-traversal",
+        "title": "Construct Binary Tree from Inorder & Preorder",
+        "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "construct-binary-tree-from-inorder-and-postorder-traversal",
+        "title": "Construct Binary Tree from Inorder & Postorder",
+        "url": "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "symmetric-tree",
+        "title": "Symmetric Binary Tree",
+        "url": "https://leetcode.com/problems/symmetric-tree/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "flatten-binary-tree-to-linked-list",
+        "title": "Flatten Binary Tree to LinkedList",
+        "url": "https://leetcode.com/problems/flatten-binary-tree-to-linked-list/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      },
+      {
+        "id": "children-sum-property",
+        "title": "Children Sum Property",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Binary Tree"
+      }
+    ]
+  },
+  {
+    "step": 22,
+    "name": "Binary Search Tree Part-I",
+    "questions": [
+      {
+        "id": "search-in-a-binary-search-tree",
+        "title": "Search given Key in BST",
+        "url": "https://leetcode.com/problems/search-in-a-binary-search-tree/",
+        "difficulty": "Medium",
+        "topic": "BST"
+      },
+      {
+        "id": "construct-bst-from-keys",
+        "title": "Construct BST from Keys",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "BST"
+      },
+      {
+        "id": "construct-binary-search-tree-from-preorder-traversal",
+        "title": "Construct BST from Preorder",
+        "url": "https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/",
+        "difficulty": "Medium",
+        "topic": "BST"
+      },
+      {
+        "id": "validate-binary-search-tree",
+        "title": "Check if BT is BST",
+        "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+        "difficulty": "Medium",
+        "topic": "BST"
+      },
+      {
+        "id": "lowest-common-ancestor-of-a-binary-search-tree",
+        "title": "Find LCA in BST",
+        "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+        "difficulty": "Medium",
+        "topic": "BST"
+      },
+      {
+        "id": "populating-next-right-pointers-in-each-node",
+        "title": "Populate Next Right Pointers",
+        "url": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node/",
+        "difficulty": "Medium",
+        "topic": "BST"
+      }
+    ]
+  },
+  {
+    "step": 23,
+    "name": "Binary Search Tree Part-II",
+    "questions": [
+      {
+        "id": "floor-in-a-bst",
+        "title": "Floor in a BST",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "BST"
+      },
+      {
+        "id": "ceil-in-a-bst",
+        "title": "Ceil in a BST",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "BST"
+      },
+      {
+        "id": "kth-smallest-element-in-a-bst",
+        "title": "Find K-th smallest in BST",
+        "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+        "difficulty": "Medium",
+        "topic": "BST"
+      },
+      {
+        "id": "find-k-th-largest-in-bst",
+        "title": "Find K-th largest in BST",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "BST"
+      },
+      {
+        "id": "find-pair-with-given-sum",
+        "title": "Find pair with given sum",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "BST"
+      },
+      {
+        "id": "binary-search-tree-iterator",
+        "title": "BST Iterator",
+        "url": "https://leetcode.com/problems/binary-search-tree-iterator/",
+        "difficulty": "Medium",
+        "topic": "BST"
+      },
+      {
+        "id": "size-of-largest-bst-in-binary-tree",
+        "title": "Size of largest BST in Binary Tree",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "BST"
+      },
+      {
+        "id": "serialize-and-deserialize-bst",
+        "title": "Serialize and Deserialize BST",
+        "url": "https://leetcode.com/problems/serialize-and-deserialize-bst/",
+        "difficulty": "Medium",
+        "topic": "BST"
+      }
+    ]
+  },
+  {
+    "step": 24,
+    "name": "Binary Trees Miscellaneous",
+    "questions": [
+      {
+        "id": "binary-tree-to-double-linked-list",
+        "title": "Binary Tree to Double Linked List",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Binary Tree Misc"
+      },
+      {
+        "id": "find-median-from-data-stream",
+        "title": "Find median in stream",
+        "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree Misc"
+      },
+      {
+        "id": "k-th-largest-in-stream",
+        "title": "K-th largest in stream",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Binary Tree Misc"
+      },
+      {
+        "id": "distinct-numbers-in-window",
+        "title": "Distinct numbers in window",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Binary Tree Misc"
+      },
+      {
+        "id": "kth-largest-element-in-an-array",
+        "title": "K-th largest in unsorted array",
+        "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree Misc"
+      },
+      {
+        "id": "flood-fill",
+        "title": "Flood-fill Algorithm",
+        "url": "https://leetcode.com/problems/flood-fill/",
+        "difficulty": "Medium",
+        "topic": "Binary Tree Misc"
+      }
+    ]
+  },
+  {
+    "step": 25,
+    "name": "Graph Part-I",
+    "questions": [
+      {
+        "id": "clone-graph",
+        "title": "Clone a graph",
+        "url": "https://leetcode.com/problems/clone-graph/",
+        "difficulty": "Medium",
+        "topic": "Graph"
+      },
+      {
+        "id": "dfs",
+        "title": "DFS",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Graph"
+      },
+      {
+        "id": "bfs",
+        "title": "BFS",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Graph"
+      },
+      {
+        "id": "detect-cycle-in-undirected-graph-bfs",
+        "title": "Detect cycle in undirected graph (BFS)",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Graph"
+      },
+      {
+        "id": "detect-cycle-in-undirected-graph-dfs",
+        "title": "Detect cycle in undirected graph (DFS)",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Graph"
+      },
+      {
+        "id": "detect-cycle-in-directed-graph-dfs",
+        "title": "Detect cycle in directed graph (DFS)",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Graph"
+      },
+      {
+        "id": "number-of-islands",
+        "title": "Number of islands",
+        "url": "https://leetcode.com/problems/number-of-islands/",
+        "difficulty": "Medium",
+        "topic": "Graph"
+      }
+    ]
+  },
+  {
+    "step": 26,
+    "name": "Graph Part-II",
+    "questions": [
+      {
+        "id": "strongly-connected-components",
+        "title": "Strongly Connected Components",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Graph"
+      },
+      {
+        "id": "dijkstra-s-algorithm",
+        "title": "Dijkstra’s Algorithm",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Graph"
+      },
+      {
+        "id": "bellman-ford-algorithm",
+        "title": "Bellman-Ford Algorithm",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Graph"
+      },
+      {
+        "id": "floyd-warshall-algorithm",
+        "title": "Floyd Warshall Algorithm",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Graph"
+      },
+      {
+        "id": "mst-prim-s-algo",
+        "title": "MST Prim’s Algo",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Graph"
+      },
+      {
+        "id": "mst-kruskal-s-algo",
+        "title": "MST Kruskal’s Algo",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Graph"
+      }
+    ]
+  },
+  {
+    "step": 27,
+    "name": "Dynamic Programming Part-I",
+    "questions": [
+      {
+        "id": "maximum-product-subarray",
+        "title": "Maximum Product Subarray",
+        "url": "https://leetcode.com/problems/maximum-product-subarray/",
+        "difficulty": "Medium",
+        "topic": "DP"
+      },
+      {
+        "id": "longest-increasing-subsequence",
+        "title": "Longest Increasing Subsequence",
+        "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+        "difficulty": "Medium",
+        "topic": "DP"
+      },
+      {
+        "id": "longest-common-subsequence",
+        "title": "Longest Common Subsequence",
+        "url": "https://leetcode.com/problems/longest-common-subsequence/",
+        "difficulty": "Medium",
+        "topic": "DP"
+      },
+      {
+        "id": "0-1-knapsack",
+        "title": "0-1 Knapsack",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "DP"
+      },
+      {
+        "id": "edit-distance",
+        "title": "Edit Distance",
+        "url": "https://leetcode.com/problems/edit-distance/",
+        "difficulty": "Medium",
+        "topic": "DP"
+      },
+      {
+        "id": "matrix-chain-multiplication",
+        "title": "Matrix Chain Multiplication",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "DP"
+      }
+    ]
+  },
+  {
+    "step": 28,
+    "name": "Dynamic Programming Part-II",
+    "questions": [
+      {
+        "id": "minimum-sum-path-in-matrix",
+        "title": "Minimum sum path in matrix",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "DP"
+      },
+      {
+        "id": "coin-change",
+        "title": "Coin change",
+        "url": "https://leetcode.com/problems/coin-change/",
+        "difficulty": "Medium",
+        "topic": "DP"
+      },
+      {
+        "id": "subsets",
+        "title": "Subset Sum",
+        "url": "https://leetcode.com/problems/subsets/",
+        "difficulty": "Medium",
+        "topic": "DP"
+      },
+      {
+        "id": "rod-cutting",
+        "title": "Rod Cutting",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "DP"
+      },
+      {
+        "id": "egg-dropping",
+        "title": "Egg Dropping",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "DP"
+      },
+      {
+        "id": "word-break",
+        "title": "Word Break",
+        "url": "https://leetcode.com/problems/word-break/",
+        "difficulty": "Medium",
+        "topic": "DP"
+      },
+      {
+        "id": "maximum-profit-in-job-scheduling",
+        "title": "Maximum profit in Job scheduling",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "DP"
+      }
+    ]
+  },
+  {
+    "step": 29,
+    "name": "Trie",
+    "questions": [
+      {
+        "id": "implement-trie-prefix-tree",
+        "title": "Implement Trie",
+        "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+        "difficulty": "Medium",
+        "topic": "Trie"
+      },
+      {
+        "id": "implement-trie-2",
+        "title": "Implement Trie 2",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Trie"
+      },
+      {
+        "id": "longest-string-with-all-prefixes",
+        "title": "Longest String with All Prefixes",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Trie"
+      },
+      {
+        "id": "number-of-distinct-substrings",
+        "title": "Number of Distinct Substrings",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Trie"
+      },
+      {
+        "id": "power-set",
+        "title": "Power Set",
+        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "difficulty": "Medium",
+        "topic": "Trie"
+      },
+      {
+        "id": "maximum-xor-of-two-numbers-in-an-array",
+        "title": "Maximum XOR of two numbers in array",
+        "url": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/",
+        "difficulty": "Medium",
+        "topic": "Trie"
+      },
+      {
+        "id": "maximum-xor-with-an-element-from-array",
+        "title": "Maximum XOR With an Element From Array",
+        "url": "https://leetcode.com/problems/maximum-xor-with-an-element-from-array/",
+        "difficulty": "Medium",
+        "topic": "Trie"
+      }
+    ]
+  }
+]

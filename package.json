@@ -1,0 +1,202 @@
+{
+	"name": "tuf-striver-dsa",
+	"displayName": "TUF Striver DSA",
+	"description": "takeUforward / Striver A2Z DSA Course (18 Steps) & Striver SDE Sheet (29 Topics) for Antigravity IDE & VS Code with Easy/Medium/Hard grouping, LeetCode & GfG fetching, runnable C++ templates, and local sample testing.",
+	"version": "1.0.0",
+	"publisher": "SharmaG88",
+	"author": {
+		"name": "SharmaG88"
+	},
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/SharmaG88/tuf-striver-dsa.git"
+	},
+	"homepage": "https://github.com/SharmaG88/tuf-striver-dsa#readme",
+	"bugs": {
+		"url": "https://github.com/SharmaG88/tuf-striver-dsa/issues"
+	},
+	"engines": {
+		"vscode": "^1.85.0"
+	},
+	"categories": [
+		"Education",
+		"Programming Languages",
+		"Testing"
+	],
+	"keywords": [
+		"takeuforward",
+		"striver",
+		"a2z dsa",
+		"sde sheet",
+		"dsa",
+		"cpp",
+		"leetcode",
+		"geeksforgeeks"
+	],
+	"activationEvents": [],
+	"main": "./out/extension.js",
+	"contributes": {
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "tufStriver",
+					"title": "TUF Striver DSA",
+					"icon": "media/icon.svg"
+				}
+			]
+		},
+		"views": {
+			"tufStriver": [
+				{
+					"id": "tufStriverProblems",
+					"name": "A2Z & SDE Sheets"
+				}
+			]
+		},
+		"commands": [
+			{
+				"command": "tufStriver.refresh",
+				"title": "TUF: Refresh Sheet Cache",
+				"icon": "$(refresh)"
+			},
+			{
+				"command": "tufStriver.openProblem",
+				"title": "TUF: Open Problem"
+			},
+			{
+				"command": "tufStriver.search",
+				"title": "TUF: Search Problems",
+				"icon": "$(search)"
+			},
+			{
+				"command": "tufStriver.filterByDifficulty",
+				"title": "TUF: Filter by Difficulty",
+				"icon": "$(filter)"
+			},
+			{
+				"command": "tufStriver.setStatusFilter",
+				"title": "TUF: Filter by Status"
+			},
+			{
+				"command": "tufStriver.clearFilters",
+				"title": "TUF: Clear All Filters",
+				"icon": "$(clear-all)"
+			},
+			{
+				"command": "tufStriver.runSample",
+				"title": "TUF: Run Against Sample Cases",
+				"icon": "$(play)"
+			},
+			{
+				"command": "tufStriver.openInBrowser",
+				"title": "TUF: Open in Browser to Submit",
+				"icon": "$(link-external)"
+			},
+			{
+				"command": "tufStriver.markSolved",
+				"title": "TUF: Mark as Solved"
+			},
+			{
+				"command": "tufStriver.markUnsolved",
+				"title": "TUF: Mark as Unsolved"
+			},
+			{
+				"command": "tufStriver.pickLanguage",
+				"title": "TUF: Change Language for This Problem"
+			},
+			{
+				"command": "tufStriver.organizeFolder",
+				"title": "TUF: Organize Striver Workspace Folders",
+				"icon": "$(folder-library)"
+			}
+		],
+		"menus": {
+			"view/title": [
+				{
+					"command": "tufStriver.search",
+					"when": "view == tufStriverProblems",
+					"group": "navigation@1"
+				},
+				{
+					"command": "tufStriver.filterByDifficulty",
+					"when": "view == tufStriverProblems",
+					"group": "navigation@2"
+				},
+				{
+					"command": "tufStriver.setStatusFilter",
+					"when": "view == tufStriverProblems",
+					"group": "navigation@3"
+				},
+				{
+					"command": "tufStriver.clearFilters",
+					"when": "view == tufStriverProblems",
+					"group": "navigation@4"
+				},
+				{
+					"command": "tufStriver.organizeFolder",
+					"when": "view == tufStriverProblems",
+					"group": "navigation@5"
+				},
+				{
+					"command": "tufStriver.refresh",
+					"when": "view == tufStriverProblems",
+					"group": "navigation@6"
+				}
+			],
+			"view/item/context": [
+				{
+					"command": "tufStriver.markSolved",
+					"when": "view == tufStriverProblems && viewItem == problem"
+				},
+				{
+					"command": "tufStriver.markUnsolved",
+					"when": "view == tufStriverProblems && viewItem == problem"
+				},
+				{
+					"command": "tufStriver.openInBrowser",
+					"when": "view == tufStriverProblems && viewItem == problem"
+				}
+			],
+			"editor/title": [
+				{
+					"command": "tufStriver.runSample",
+					"when": "tufStriver.hasActiveProblem",
+					"group": "navigation@1"
+				},
+				{
+					"command": "tufStriver.openInBrowser",
+					"when": "tufStriver.hasActiveProblem",
+					"group": "navigation@2"
+				}
+			]
+		},
+		"configuration": {
+			"title": "TUF Striver DSA",
+			"properties": {
+				"tufStriver.defaultLanguage": {
+					"type": "string",
+					"enum": [
+						"cpp",
+						"java",
+						"python",
+						"javascript",
+						"c"
+					],
+					"default": "cpp",
+					"description": "Default language used when opening a problem."
+				},
+				"tufStriver.workspaceStorageFolder": {
+					"type": "string",
+					"default": "Striver",
+					"description": "Folder relative to workspace root where takeUforward / Striver solution files are stored."
+				},
+				"tufStriver.compilerPaths": {
+					"type": "object",
+					"default": {},
+					"description": "Override compiler/interpreter executables per language (e.g. {\"cpp\": \"C:/msys64/mingw64/bin/g++.exe\"})."
+				}
+			}
+		}
+	}
+}

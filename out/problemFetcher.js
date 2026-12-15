@@ -1,0 +1,313 @@
+"use strict";
+
+const https = require("node:https");
+
+function httpsRequest(url, options = {}, body = null) {
+  return new Promise((resolve, reject) => {
+    const req = https.request(
+      url,
+      {
+        method: options.method || "GET",
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) TUF-Striver-DSA/1.0",
+          Accept: "application/json, text/plain, */*",
+          ...(options.headers || {})
+        },
+        timeout: options.timeout || 15000
+      },
+      (res) => {
+        const chunks = [];
+        res.on("data", (chunk) => chunks.push(chunk));
+        res.on("end", () => {
+          const text = Buffer.concat(chunks).toString("utf8");
+          resolve({
+            status: res.statusCode || 0,
+            text
+          });
+        });
+      }
+    );
+    req.on("timeout", () => {
+      req.destroy(new Error(`Request timed out after ${options.timeout || 15000}ms`));
+    });
+    req.on("error", reject);
+    if (body) {
+      req.write(body);
+    }
+    req.end();
+  });
+}
+
+function parseUrlInfo(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") {
+    return { platform: "other", slug: "" };
+  }
+  try {
+    const u = new URL(rawUrl);
+    const host = u.hostname.toLowerCase();
+    const parts = u.pathname.split("/").filter(Boolean);
+    if (host.includes("leetcode.com")) {
+      const idx = parts.indexOf("problems");
+      return {
+        platform: "leetcode",
+        slug: idx >= 0 && parts[idx + 1] ? parts[idx + 1] : parts[0] || ""
+      };
+    }
+    if (host.includes("geeksforgeeks.org")) {
+      const idx = parts.indexOf("problems");
+      return {
+        platform: "gfg",
+        slug: idx >= 0 && parts[idx + 1] ? parts[idx + 1] : parts[0] || ""
+      };
+    }
+    if (host.includes("naukri.com") || host.includes("codingninjas.com")) {
+      return { platform: "codingninjas", slug: parts[parts.length - 1] || "" };
+    }
+    if (host.includes("takeuforward.org")) {
+      return { platform: "takeuforward", slug: parts[parts.length - 1] || "" };
+    }
+  } catch {
+    return { platform: "other", slug: "" };
+  }
+  return { platform: "other", slug: "" };
+}
+
+function stripHtmlToText(html) {
+  if (!html) {
+    return "";
+  }
+  return html
+    .replace(/<pre[^>]*>/gi, "\n```\n")
+    .replace(/<\/pre>/gi, "\n```\n")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/p>/gi, "\n\n")
+    .replace(/<li[^>]*>/gi, "\n- ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function normalizeLeetCodeSamples(exampleTestcaseList, contentHtml) {
+  const examples = [];
+  const rawList = Array.isArray(exampleTestcaseList) ? exampleTestcaseList : [];
+  const outputs = [];
+  if (contentHtml) {
+    const regex = /<strong>Output:<\/strong>\s*(?:<span[^>]*>)?([^<\n]+)/gi;
+    let m;
+    while ((m = regex.exec(contentHtml)) !== null) {
+      outputs.push(stripHtmlToText(m[1]).trim());
+    }
+  }
+  rawList.forEach((input, i) => {
+    examples.push({
+      input: String(input || "").trim(),
+      output: outputs[i] || ""
+    });
+  });
+  return examples;
+}
+
+async function fetchLeetCodeProblem(slug) {
+  const query = `
+    query questionData($titleSlug: String!) {
+      question(titleSlug: $titleSlug) {
+        questionId
+        title
+        titleSlug
+        difficulty
+        content
+        exampleTestcaseList
+        codeSnippets {
+          lang
+          langSlug
+          code
+        }
+      }
+    }
+  `;
+  const payload = JSON.stringify({
+    query,
+    variables: { titleSlug: slug }
+  });
+  const res = await httpsRequest(
+    "https://leetcode.com/graphql",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Referer: `https://leetcode.com/problems/${slug}/`
+      }
+    },
+    payload
+  );
+  if (res.status < 200 || res.status >= 300) {
+    throw new Error(`LeetCode HTTP ${res.status}`);
+  }
+  const json = JSON.parse(res.text);
+  const q = json && json.data && json.data.question;
+  if (!q) {
+    throw new Error("LeetCode question not found");
+  }
+  const snippets = {};
+  if (Array.isArray(q.codeSnippets)) {
+    for (const s of q.codeSnippets) {
+      if (s && s.langSlug && s.code) {
+        const key = s.langSlug === "python3" ? "python" : s.langSlug;
+        if (!snippets[key]) {
+          snippets[key] = s.code;
+        }
+      }
+    }
+  }
+  return {
+    platform: "leetcode",
+    slug,
+    title: q.title,
+    difficulty: q.difficulty,
+    statementHtml: q.content || "",
+    statementText: stripHtmlToText(q.content || ""),
+    samples: normalizeLeetCodeSamples(q.exampleTestcaseList, q.content),
+    snippets,
+    initialCode: null
+  };
+}
+
+async function fetchGfgProblem(slug) {
+  const metaUrl = `https://practiceapi.geeksforgeeks.org/api/latest/problems/${slug}/metainfo/`;
+  const vrUrl = `https://practiceapi.geeksforgeeks.org/api/vr/problems/${slug}/`;
+  const [metaRes, vrRes] = await Promise.allSettled([
+    httpsRequest(metaUrl, { headers: { Referer: "https://www.geeksforgeeks.org/" } }),
+    httpsRequest(vrUrl, { headers: { Referer: "https://www.geeksforgeeks.org/" } })
+  ]);
+
+  let metaJson = null;
+  if (metaRes.status === "fulfilled" && metaRes.value.status >= 200 && metaRes.value.status < 300) {
+    try {
+      metaJson = JSON.parse(metaRes.value.text);
+    } catch {
+      metaJson = null;
+    }
+  }
+
+  let vrJson = null;
+  if (vrRes.status === "fulfilled" && vrRes.value.status >= 200 && vrRes.value.status < 300) {
+    try {
+      vrJson = JSON.parse(vrRes.value.text);
+    } catch {
+      vrJson = null;
+    }
+  }
+
+  const vrResult = (vrJson && (vrJson.results || vrJson)) || {};
+  const metaResult = (metaJson && (metaJson.results || metaJson)) || {};
+  const statementHtml = vrResult.problem_question || metaResult.problem_question || "";
+  const userCode = metaResult.user_code || {};
+  const initialCode = metaResult.initial_code || {};
+
+  if (!statementHtml && !userCode.cpp && !vrResult.problem_name) {
+    throw new Error("GeeksforGeeks API returned empty problem data");
+  }
+
+  const snippets = {};
+  if (userCode.cpp) snippets.cpp = userCode.cpp;
+  if (userCode.java) snippets.java = userCode.java;
+  if (userCode.python3 || userCode.python) snippets.python = userCode.python3 || userCode.python;
+  if (userCode.javascript) snippets.javascript = userCode.javascript;
+  if (userCode.c) snippets.c = userCode.c;
+
+  const samples = [];
+  if (vrResult.sample_testcases && Array.isArray(vrResult.sample_testcases)) {
+    for (const tc of vrResult.sample_testcases) {
+      samples.push({
+        input: String(tc.input || "").trim(),
+        output: String(tc.output || "").trim()
+      });
+    }
+  }
+
+  return {
+    platform: "gfg",
+    slug,
+    title: vrResult.problem_name || metaResult.problem_name || slug,
+    difficulty: vrResult.difficulty || metaResult.difficulty || "",
+    statementHtml,
+    statementText: stripHtmlToText(statementHtml),
+    samples,
+    snippets,
+    initialCode: initialCode.cpp ? { cpp: initialCode.cpp } : null
+  };
+}
+
+function buildFallbackDetails(problem) {
+  const { platform, slug } = parseUrlInfo(problem.url);
+  return {
+    id: problem.id,
+    title: problem.title,
+    difficulty: problem.difficulty || "Medium",
+    url: problem.url,
+    platform,
+    slug,
+    statementHtml: `<p><strong>${problem.title}</strong></p><p>Step / Topic: ${problem.groupName || ""}</p><p>Practice URL: <a href="${problem.url}">${problem.url}</a></p><p>Note: Live statement fetch was unavailable or this problem is hosted externally. Use <em>Copy &amp; Open in Browser</em> to view and submit on the target platform, and test locally with standard input/output below.</p>`,
+    statementText: `${problem.title}\nURL: ${problem.url}`,
+    samples: [],
+    snippets: {},
+    initialCode: null,
+    isFallback: true
+  };
+}
+
+async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
+  if (!forceRefresh && cacheStore) {
+    const cached = await cacheStore.getProblem(problem.id);
+    if (cached && !cached.isFallback) {
+      return cached;
+    }
+  }
+
+  const { platform, slug } = parseUrlInfo(problem.url);
+  let fetched = null;
+
+  try {
+    if (platform === "leetcode" && slug) {
+      fetched = await fetchLeetCodeProblem(slug);
+    } else if (platform === "gfg" && slug) {
+      fetched = await fetchGfgProblem(slug);
+    }
+  } catch {
+    fetched = null;
+  }
+
+  const details = fetched
+    ? {
+        id: problem.id,
+        title: fetched.title || problem.title,
+        difficulty: problem.difficulty || fetched.difficulty || "Medium",
+        url: problem.url,
+        platform: fetched.platform,
+        slug: fetched.slug,
+        statementHtml: fetched.statementHtml,
+        statementText: fetched.statementText,
+        samples: Array.isArray(fetched.samples) ? fetched.samples : [],
+        snippets: fetched.snippets || {},
+        initialCode: fetched.initialCode || null,
+        isFallback: false
+      }
+    : buildFallbackDetails(problem);
+
+  if (cacheStore && !details.isFallback) {
+    await cacheStore.setProblem(problem.id, details);
+  }
+  return details;
+}
+
+module.exports = {
+  parseUrlInfo,
+  fetchProblemDetails,
+  stripHtmlToText
+};
