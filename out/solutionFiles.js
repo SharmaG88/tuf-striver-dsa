@@ -62,20 +62,34 @@ function buildSolutionPath(workspaceRoot, storageFolder, problem, language = "cp
 function ensureStandaloneCpp(snippet, problem) {
   const raw = String(snippet || "").trim();
   const headerLines = [
-    `// Problem: ${problem.title}`,
-    `// Source: ${problem.tufUrl || problem.url || "takeUforward Striver DSA"}`
+    `Problem: ${problem.title}`,
+    `Source: ${problem.tufUrl || problem.url || "takeUforward Striver DSA"}`
   ];
   if (problem.leetcodeUrl) {
-    headerLines.push(`// LeetCode: ${problem.leetcodeUrl}`);
+    headerLines.push(`LeetCode: ${problem.leetcodeUrl}`);
   }
-  headerLines.push(`// Difficulty: ${normalizeDifficulty(problem.difficulty)}`);
-  const headerComment = headerLines.join("\n");
+  headerLines.push(`Difficulty: ${normalizeDifficulty(problem.difficulty)}`);
+  const headerComment = `/*\n${headerLines.join("\n")}\n*/`;
+
+  const defaultMain = `int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+    int t;
+    cin >> t;
+    while (t--)
+    {
+        // code here
+
+    }
+    return 0;
+}`;
 
   if (!raw) {
-    return `${headerComment}
-#include <bits/stdc++.h>
+    return `#include <bits/stdc++.h>
 using namespace std;
-
+${headerComment}
 class Solution {
   public:
     void solve() {
@@ -83,14 +97,7 @@ class Solution {
     }
 };
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    Solution obj;
-    obj.solve();
-    return 0;
-}
+${defaultMain}
 `;
   }
 
@@ -98,30 +105,21 @@ int main() {
     const hasInclude = /#include\s*<bits\/stdc\+\+\.h>/.test(raw);
     const hasNamespace = /using\s+namespace\s+std\s*;/.test(raw);
     const prefix = [
-      headerComment,
       hasInclude ? "" : "#include <bits/stdc++.h>",
-      hasNamespace ? "" : "using namespace std;"
+      hasNamespace ? "" : "using namespace std;",
+      headerComment
     ]
       .filter(Boolean)
       .join("\n");
-    return `${prefix}\n\n${raw}\n`;
+    return `${prefix}\n${raw}\n`;
   }
 
-  return `${headerComment}
-#include <bits/stdc++.h>
+  return `#include <bits/stdc++.h>
 using namespace std;
-
+${headerComment}
 ${raw}
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    // Parse input and call Solution method here
-    Solution obj;
-    (void)obj;
-    return 0;
-}
+${defaultMain}
 `;
 }
 

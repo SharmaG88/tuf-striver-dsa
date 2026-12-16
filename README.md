@@ -20,18 +20,18 @@ Custom Antigravity IDE & VS Code extension for solving **takeUforward (Striver's
 ## Install on Any Device
 
 ### Option 1: Direct 1-Click Download (`.vsix`)
-- **[Download `tuf-striver-dsa-1.2.0.vsix`](https://github.com/SharmaG88/tuf-striver-dsa/raw/main/tuf-striver-dsa-1.2.0.vsix)**
+- **[Download `tuf-striver-dsa-1.2.1.vsix`](https://github.com/SharmaG88/tuf-striver-dsa/raw/main/tuf-striver-dsa-1.2.1.vsix)**
 - Install via Extensions -> **`...`** -> **Install from VSIX...**, or via CLI:
 
 ```bash
-antigravity-ide --install-extension tuf-striver-dsa-1.2.0.vsix --force
+antigravity-ide --install-extension tuf-striver-dsa-1.2.1.vsix --force
 # or for VS Code:
-code --install-extension tuf-striver-dsa-1.2.0.vsix --force
+code --install-extension tuf-striver-dsa-1.2.1.vsix --force
 ```
 
 **Windows PowerShell One-Liner (Downloads & Installs Automatically):**
 ```powershell
-Invoke-WebRequest "https://github.com/SharmaG88/tuf-striver-dsa/raw/main/tuf-striver-dsa-1.2.0.vsix" -OutFile "$env:TEMP\tuf-striver-dsa-1.2.0.vsix"; antigravity-ide --install-extension "$env:TEMP\tuf-striver-dsa-1.2.0.vsix" --force
+Invoke-WebRequest "https://github.com/SharmaG88/tuf-striver-dsa/raw/main/tuf-striver-dsa-1.2.1.vsix" -OutFile "$env:TEMP\tuf-striver-dsa-1.2.1.vsix"; antigravity-ide --install-extension "$env:TEMP\tuf-striver-dsa-1.2.1.vsix" --force
 ```
 
 ### Option 2: Install Script via Git (Antigravity IDE & VS Code)
