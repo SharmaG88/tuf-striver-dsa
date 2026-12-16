@@ -18,6 +18,8 @@ class ProblemPanel {
     this.currentDetails = null;
     this.currentStatus = "unsolved";
     this.lastRunReport = null;
+    this.customInput = "";
+    this.customExpected = "";
   }
 
   show(problem, details, status, runReport = null) {
@@ -57,6 +59,10 @@ class ProblemPanel {
           await this.handlers.onRefreshStatement(this.currentProblem);
         } else if (msg.type === "openExternalUrl" && msg.url && this.handlers.onOpenExternalUrl) {
           await this.handlers.onOpenExternalUrl(msg.url);
+        } else if (msg.type === "runCustom" && this.handlers.onRunCustom) {
+          this.customInput = String(msg.input || "");
+          this.customExpected = String(msg.expected || "");
+          await this.handlers.onRunCustom(this.currentProblem, this.customInput, this.customExpected);
         }
       });
     } else {
@@ -270,6 +276,25 @@ class ProblemPanel {
       opacity: 0.75;
       font-size: 0.9rem;
     }
+    .custom-runner {
+      border: 1px solid var(--vscode-panel-border, #333);
+      border-radius: 6px;
+      padding: 12px;
+      margin: 14px 0;
+    }
+    .custom-runner textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 76px;
+      background: var(--vscode-input-background);
+      color: var(--vscode-input-foreground);
+      border: 1px solid var(--vscode-input-border, #444);
+      border-radius: 4px;
+      padding: 8px;
+      font-family: var(--vscode-editor-font-family, monospace);
+      font-size: 0.85rem;
+      resize: vertical;
+    }
   </style>
 </head>
 <body>
@@ -299,6 +324,23 @@ class ProblemPanel {
 
   ${this.renderRunReportHtml(this.lastRunReport)}
 
+  <section class="custom-runner">
+    <h3 style="margin-top:0;">Custom Test Case</h3>
+    <div class="sample-grid">
+      <div>
+        <div class="label">Custom Stdin</div>
+        <textarea id="customStdin" placeholder="Paste stdin input...">${escapeHtml(this.customInput)}</textarea>
+      </div>
+      <div>
+        <div class="label">Expected Stdout (optional)</div>
+        <textarea id="customExpected" placeholder="Optional expected output...">${escapeHtml(this.customExpected)}</textarea>
+      </div>
+    </div>
+    <div class="actions" style="margin-bottom:0;">
+      <button onclick="runCustom()">Run Custom Input</button>
+    </div>
+  </section>
+
   <section class="statement">
     <h3>Problem Statement</h3>
     ${d.statementHtml || `<p class="muted">Open the problem URL to view full statement.</p>`}
@@ -316,6 +358,11 @@ class ProblemPanel {
     }
     function openUrl(url) {
       vscode.postMessage({ type: 'openExternalUrl', url });
+    }
+    function runCustom() {
+      const input = document.getElementById('customStdin').value;
+      const expected = document.getElementById('customExpected').value;
+      vscode.postMessage({ type: 'runCustom', input, expected });
     }
   </script>
 </body>

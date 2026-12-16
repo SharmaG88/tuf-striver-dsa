@@ -39,9 +39,9 @@ chmod +x install.sh
 ### Option 2: Install Prebuilt VSIX Manually
 
 ```bash
-antigravity-ide --install-extension tuf-striver-dsa-1.1.0.vsix --force
+antigravity-ide --install-extension tuf-striver-dsa-1.2.0.vsix --force
 # or for VS Code:
-code --install-extension tuf-striver-dsa-1.1.0.vsix --force
+code --install-extension tuf-striver-dsa-1.2.0.vsix --force
 ```
 
 ## Build VSIX from Source (Windows)

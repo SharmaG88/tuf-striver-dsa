@@ -27,7 +27,8 @@ function getConfig() {
   return {
     defaultLanguage: cfg.get("defaultLanguage", "cpp"),
     workspaceStorageFolder: cfg.get("workspaceStorageFolder", "Striver"),
-    compilerPaths: cfg.get("compilerPaths", {})
+    compilerPaths: cfg.get("compilerPaths", {}),
+    autoMarkSolved: cfg.get("autoMarkSolved", true)
   };
 }
 
@@ -57,8 +58,38 @@ function activate(context) {
       if (rawUrl) {
         await vscode.env.openExternal(vscode.Uri.parse(rawUrl));
       }
+    },
+    onRunCustom: async (problem, customInput, customExpected) => {
+      await handleRunSample(problem, [{ input: customInput, output: customExpected }]);
     }
   });
+
+  const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);
+  statusBarItem.command = "tufStriver.search";
+  statusBarItem.tooltip = "Search Striver A2Z & SDE Sheet problems";
+
+  async function updateStatusBar() {
+    await treeProvider.reloadStatuses();
+    const statuses = treeProvider.statuses || {};
+    let a2zSolved = 0;
+    let a2zTotal = 0;
+    for (const g of treeProvider.a2zGroups) {
+      for (const q of g.questions) {
+        a2zTotal += 1;
+        if (statuses[q.id] === "solved") a2zSolved += 1;
+      }
+    }
+    let sdeSolved = 0;
+    let sdeTotal = 0;
+    for (const g of treeProvider.sdeGroups) {
+      for (const q of g.questions) {
+        sdeTotal += 1;
+        if (statuses[q.id] === "solved") sdeSolved += 1;
+      }
+    }
+    statusBarItem.text = `$(mortar-board) Striver: ${a2zSolved}/${a2zTotal} · SDE: ${sdeSolved}/${sdeTotal}`;
+    statusBarItem.show();
+  }
 
   const treeView = vscode.window.createTreeView("tufStriverProblems", {
     treeDataProvider: treeProvider,
@@ -156,7 +187,7 @@ function activate(context) {
     panel.show(problem, details, status);
   }
 
-  async function handleRunSample(arg) {
+  async function handleRunSample(arg, customSamples = null) {
     const problem = resolveProblemFromContext(arg);
     const editor = vscode.window.activeTextEditor;
     if (!problem && !editor) {
@@ -180,7 +211,9 @@ function activate(context) {
     if (problem) {
       details = await fetchProblemDetails(problem, cacheStore, false);
     }
-    const samples = (details && details.samples) || [];
+    const samples = Array.isArray(customSamples)
+      ? customSamples
+      : ((details && details.samples) || []);
 
     const report = await vscode.window.withProgress(
       {
@@ -191,11 +224,22 @@ function activate(context) {
       async () => runSamples(filePath, language, samples, cfg.compilerPaths)
     );
 
+    const hasExpected = samples.some((s) => String(s && s.output ? s.output : "").trim() !== "");
+    const total = report.results.length;
+    const passed = report.results.filter((r) => r.passed).length;
+
     if (problem) {
       const currentStatus = await progressStore.getStatus(problem.id);
-      if (currentStatus === "unsolved") {
+      if (report.compiled && cfg.autoMarkSolved && hasExpected && total > 0 && passed === total) {
+        if (currentStatus !== "solved") {
+          await progressStore.setStatus(problem.id, "solved");
+          treeProvider.refresh();
+          await updateStatusBar();
+        }
+      } else if (currentStatus === "unsolved") {
         await progressStore.setStatus(problem.id, "attempted");
         treeProvider.refresh();
+        await updateStatusBar();
       }
       const updatedStatus = await progressStore.getStatus(problem.id);
       panel.show(problem, details, updatedStatus, report);
@@ -206,8 +250,6 @@ function activate(context) {
       return;
     }
 
-    const total = report.results.length;
-    const passed = report.results.filter((r) => r.passed).length;
     if (passed === total) {
       vscode.window.showInformationMessage(`TUF Striver: ${passed}/${total} sample case(s) passed.`);
     } else {
@@ -246,6 +288,7 @@ function activate(context) {
     }
     await progressStore.setStatus(problem.id, status);
     treeProvider.refresh();
+    await updateStatusBar();
     if (panel.currentProblem && panel.currentProblem.id === problem.id) {
       panel.updateStatus(status);
     }
@@ -348,6 +391,7 @@ function activate(context) {
 
   context.subscriptions.push(
     treeView,
+    statusBarItem,
     vscode.window.onDidChangeActiveTextEditor((editor) => {
       syncActiveEditor(editor);
     }),
@@ -366,6 +410,7 @@ function activate(context) {
   );
 
   syncActiveEditor(vscode.window.activeTextEditor);
+  void updateStatusBar();
 }
 
 function deactivate() {}
