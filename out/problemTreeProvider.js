@@ -200,6 +200,7 @@ class ProblemTreeProvider {
     const folderMap = [
       ["sde sheet", "sde"],
       ["planly mark", "planly-mark"],
+      ["mark", "planly-mark"],
       ["a2z", "a2z"]
     ];
     for (const [seg, sheetType] of folderMap) {
@@ -275,14 +276,26 @@ class ProblemTreeProvider {
     await this.reloadStatuses();
 
     if (!element) {
+      const markTotal = this.planlyMarkGroups.reduce((acc, g) => acc + g.questions.length, 0);
       return [
         this.makeSheetNode("a2z", `1. Striver's A2Z DSA Sheet (${this.a2zGroups.length} Steps)`, this.a2zGroups),
         this.makeSheetNode("sde", `2. Striver's SDE Sheet (${this.sdeGroups.length} Topics)`, this.sdeGroups),
-        this.makeSheetNode("planly-mark", `3. Planly: Mark (${this.planlyMarkGroups.length} Days)`, this.planlyMarkGroups)
+        this.makeSheetNode("planly-mark", `3. Mark Sheet (${markTotal} Items)`, this.planlyMarkGroups)
       ];
     }
 
     if (element.nodeType === "sheet") {
+      if (element.sheetType === "planly-mark") {
+        const flat = [];
+        for (const g of element.groups) {
+          for (const q of g.questions) {
+            if (this.matchesFilter(q)) {
+              flat.push(this.makeProblemNode(q, q.orderIndex));
+            }
+          }
+        }
+        return flat;
+      }
       return element.groups
         .map((g) => this.makeGroupNode(g))
         .filter((node) => node.filteredCount > 0);

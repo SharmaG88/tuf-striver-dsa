@@ -42,7 +42,7 @@ function sanitizeSegment(name) {
 const SHEET_FOLDERS = {
   a2z: "A2Z",
   sde: "SDE Sheet",
-  "planly-mark": "Planly Mark"
+  "planly-mark": "Mark"
 };
 
 const SEQUENTIAL_FOLDER_SHEETS = new Set(["a2z", "planly-mark"]);
@@ -59,15 +59,21 @@ function buildSolutionPath(workspaceRoot, storageFolder, problem, language = "cp
   const problemFolder = sanitizeSegment(problem.id);
   const rootFolder = sanitizeSegment(storageFolder || "Striver");
 
-  const parts = [workspaceRoot, rootFolder, sheetFolder, groupFolder];
-  if (subtopicFolder) {
-    parts.push(subtopicFolder);
-  }
-  if (SEQUENTIAL_FOLDER_SHEETS.has(problem.sheetType)) {
-    const seqPrefix = problem.orderIndex ? `${String(problem.orderIndex).padStart(2, "0")}. ` : "";
+  const parts = [workspaceRoot, rootFolder, sheetFolder];
+  if (problem.sheetType === "planly-mark") {
+    const seqPrefix = problem.orderIndex ? `${String(problem.orderIndex).padStart(3, "0")}. ` : "";
     parts.push(sanitizeSegment(`${seqPrefix}${problem.id}`), `${problemFolder}.${ext}`);
   } else {
-    parts.push(difficultyFolder, problemFolder, `${problemFolder}.${ext}`);
+    parts.push(groupFolder);
+    if (subtopicFolder) {
+      parts.push(subtopicFolder);
+    }
+    if (SEQUENTIAL_FOLDER_SHEETS.has(problem.sheetType)) {
+      const seqPrefix = problem.orderIndex ? `${String(problem.orderIndex).padStart(2, "0")}. ` : "";
+      parts.push(sanitizeSegment(`${seqPrefix}${problem.id}`), `${problemFolder}.${ext}`);
+    } else {
+      parts.push(difficultyFolder, problemFolder, `${problemFolder}.${ext}`);
+    }
   }
   return path.join(...parts);
 }
