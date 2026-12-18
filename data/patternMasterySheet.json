@@ -22,7 +22,7 @@
         "youtubeUrl": "https://youtu.be/nP_ns3uSh80",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs(Medium)",
+        "topic": "Arrays",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -58,7 +58,7 @@
         "youtubeUrl": "https://youtu.be/AHZpyENo7k4",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs(Medium)",
+        "topic": "Arrays",
         "topicTags": [
           "Array",
           "Divide and Conquer",
@@ -86,7 +86,7 @@
         "youtubeUrl": "https://youtu.be/vwZj1K0e9U8",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs(Hard)",
+        "topic": "Arrays",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -119,7 +119,7 @@
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs(Hard)",
+        "topic": "Arrays",
         "topicTags": [
           "Array",
           "Dynamic Programming",
@@ -148,7 +148,7 @@
         "youtubeUrl": "https://youtu.be/tp8JIuCXBaU",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs(Medium)",
+        "topic": "Arrays",
         "topicTags": [
           "Array",
           "Two Pointers",
@@ -178,7 +178,7 @@
         "youtubeUrl": "https://youtu.be/DhFh8Kw7ymk",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs(Medium)",
+        "topic": "Arrays",
         "topicTags": [
           "Array",
           "Two Pointers",
@@ -209,7 +209,7 @@
         "youtubeUrl": "https://youtu.be/JDOXKqF60RQ",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs(Medium)",
+        "topic": "Arrays",
         "topicTags": [
           "Array",
           "Two Pointers",
@@ -238,7 +238,7 @@
         "youtubeUrl": "https://youtu.be/eD95WRfh81c",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs(Medium)",
+        "topic": "Arrays",
         "topicTags": [
           "Array",
           "Two Pointers",
@@ -267,7 +267,7 @@
         "youtubeUrl": "https://youtu.be/n7uwj04E0I4",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs(Hard)",
+        "topic": "Arrays",
         "topicTags": [
           "Array",
           "Two Pointers",
@@ -298,7 +298,7 @@
         "youtubeUrl": "https://youtu.be/1_5VuquLbXg?si=NFG6df318_6OtGvg",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Stack / Queues",
         "topicTags": [
           "Array",
           "Two Pointers",
@@ -329,7 +329,7 @@
         "youtubeUrl": "https://youtu.be/AseUmwVNaoY",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs(Hard)",
+        "topic": "Arrays",
         "topicTags": [
           "Arrays",
           "Divide and Conquer",
@@ -356,7 +356,7 @@
         "youtubeUrl": "https://youtu.be/0e4bZaP3MDI",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs(Hard)",
+        "topic": "Arrays",
         "topicTags": [
           "Array",
           "Binary Search",
@@ -389,7 +389,7 @@
         "youtubeUrl": "https://youtu.be/UXDSeD9mN-k",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs(Medium)",
+        "topic": "Arrays",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -417,7 +417,7 @@
         "youtubeUrl": "https://youtu.be/oO5uLE7EUlM",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Hashing",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -449,7 +449,7 @@
         "youtubeUrl": "https://youtu.be/frf7qxiN2qU",
         "isPremium": true,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Hashing",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -480,7 +480,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=xvNwoz-ufXA&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=32",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Hashing",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -508,7 +508,7 @@
         "youtubeUrl": "https://youtu.be/eZr-6p0B7ME",
         "isPremium": true,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Hashing",
         "topicTags": [
           "Hashing",
           "Bit Manipulation",
@@ -538,7 +538,7 @@
         "youtubeUrl": "https://youtu.be/cXxmbemS6XM",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Search",
         "topicTags": [
           "Array",
           "Binary Search",
@@ -565,7 +565,7 @@
         "youtubeUrl": "https://youtu.be/nhEMDKMB44g",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Logic Building",
+        "topic": "Binary Search",
         "topicTags": [
           "Array",
           "Binary Search",
@@ -592,7 +592,7 @@
         "youtubeUrl": "https://youtu.be/w2G2W8l__pc",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Logic Building",
+        "topic": "Binary Search",
         "topicTags": [
           "Array",
           "Binary Search",
@@ -619,7 +619,7 @@
         "youtubeUrl": "https://youtu.be/AZOmHuHadxQ",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Logic Building",
+        "topic": "Binary Search",
         "topicTags": [
           "Array",
           "Binary Search",
@@ -646,7 +646,7 @@
         "youtubeUrl": "https://youtu.be/9ZbB397jU4k",
         "isPremium": false,
         "isTrial": false,
-        "topic": "2D Arrays",
+        "topic": "Binary Search",
         "topicTags": [
           "Array",
           "Binary Search",
@@ -675,7 +675,7 @@
         "youtubeUrl": "https://youtu.be/nGGp5XBzC4g?si=WCop5C6Azj5gAELH",
         "isPremium": false,
         "isTrial": false,
-        "topic": "2D Arrays",
+        "topic": "Binary Search",
         "topicTags": [
           "Array",
           "Binary Search",
@@ -702,7 +702,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=WjpswYrS2nY&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=62",
         "isPremium": true,
         "isTrial": false,
-        "topic": "On answers",
+        "topic": "Binary Search",
         "topicTags": [
           "Binary Search",
           "Arrays",
@@ -731,7 +731,7 @@
         "youtubeUrl": "https://youtu.be/qyfekrNni90",
         "isPremium": false,
         "isTrial": false,
-        "topic": "On answers",
+        "topic": "Binary Search",
         "topicTags": [
           "Array",
           "Binary Search",
@@ -757,7 +757,7 @@
         "youtubeUrl": "https://youtu.be/R_Mfw4ew-Vo",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Search",
         "topicTags": [
           "Binary Search",
           "Arrays"
@@ -785,7 +785,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=gYmWHvRHu-s&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=69",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Search",
         "topicTags": [
           "Array",
           "Binary Search",
@@ -819,7 +819,7 @@
         "youtubeUrl": "https://youtu.be/Q9wXgdxJq48?si=ScI_0uzJh7yg8nrX",
         "isPremium": true,
         "isTrial": false,
-        "topic": "2D Arrays",
+        "topic": "Binary Search",
         "topicTags": [
           "Array",
           "Binary Search",
@@ -846,7 +846,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=nv7F4PiLUzo&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=66",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Search",
         "topicTags": [
           "Binary Search",
           "Arrays",
@@ -873,7 +873,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=NTop3VTjmxk&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=65",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Search",
         "topicTags": [
           "Array",
           "Binary Search",
@@ -901,7 +901,7 @@
         "youtubeUrl": "https://youtu.be/-zSxTJkcdAo?si=I2zfR-vlDMg0zU9z",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Longest and Smallest Window Problems",
+        "topic": "Sliding Window / 2 Pointer",
         "topicTags": [
           "Hash Table",
           "String",
@@ -930,7 +930,7 @@
         "youtubeUrl": "https://youtu.be/pBWCOCS636U?si=-X64rY67noxvOwrG",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Constant Window",
+        "topic": "Sliding Window / 2 Pointer",
         "topicTags": [
           "Array",
           "Sliding Window",
@@ -958,7 +958,7 @@
         "youtubeUrl": "https://youtu.be/3E4JBHSLpYk?si=SoOW64pP6otEKxBw",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Longest and Smallest Window Problems",
+        "topic": "Sliding Window / 2 Pointer",
         "topicTags": [
           "Array",
           "Binary Search",
@@ -989,7 +989,7 @@
         "youtubeUrl": "https://youtu.be/_eNhaDCr6P0?si=pBWcEjozF5poom0p",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Longest and Smallest Window Problems",
+        "topic": "Sliding Window / 2 Pointer",
         "topicTags": [
           "Hash Table",
           "String",
@@ -1019,7 +1019,7 @@
         "youtubeUrl": "https://youtu.be/teM9ZsVRQyc?si=Kh0_u6aCkkBU3Q33",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Longest and Smallest Window Problems",
+        "topic": "Sliding Window / 2 Pointer",
         "topicTags": [
           "Hash Table",
           "String",
@@ -1048,7 +1048,7 @@
         "youtubeUrl": "https://youtu.be/WJaij9ffOIY?si=-xnsWIH84zWU0ICd",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Longest and Smallest Window Problems",
+        "topic": "Sliding Window / 2 Pointer",
         "topicTags": [
           "Hash Table",
           "String",
@@ -1077,7 +1077,7 @@
         "youtubeUrl": "https://youtu.be/xtqN4qlgr8s?si=kuaLHVOLXhh5Z2tW",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Counting Subarrays / Substrings Problems",
+        "topic": "Sliding Window / 2 Pointer",
         "topicTags": [
           "Hash Table",
           "String",
@@ -1106,7 +1106,7 @@
         "youtubeUrl": "https://youtu.be/XnMdNUkX6VM?si=Nyt8EveeLUg8lmty",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Counting Subarrays / Substrings Problems",
+        "topic": "Sliding Window / 2 Pointer",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -1136,7 +1136,7 @@
         "youtubeUrl": "https://youtu.be/j_QOv9OT9Og?si=Oq5-5hyFkzVSOZpP",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Counting Subarrays / Substrings Problems",
+        "topic": "Sliding Window / 2 Pointer",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -1170,7 +1170,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=b7AYbpM5YrE&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=67",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Implementation Problems",
+        "topic": "Recursion",
         "topicTags": [
           "Array",
           "Backtracking",
@@ -1202,7 +1202,7 @@
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Implementation Problems",
+        "topic": "Recursion",
         "topicTags": [
           "String",
           "Dynamic Programming",
@@ -1233,7 +1233,7 @@
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Hard",
+        "topic": "Recursion",
         "topicTags": [
           "Hash Table",
           "String",
@@ -1265,7 +1265,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=OyZFFqQtu98&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=49",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Medium)",
+        "topic": "Recursion",
         "topicTags": [
           "Array",
           "Backtracking",
@@ -1296,7 +1296,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=G1fRTGRxXU8&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=50",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Medium)",
+        "topic": "Recursion",
         "topicTags": [
           "Array",
           "Backtracking",
@@ -1325,7 +1325,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=RIn3gOkbhQE&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=53",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Medium)",
+        "topic": "Recursion",
         "topicTags": [
           "Array",
           "Backtracking",
@@ -1354,7 +1354,7 @@
         "youtubeUrl": "https://youtu.be/_H8V5hJUGd0",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Hard)",
+        "topic": "Recursion",
         "topicTags": [
           "String",
           "Dynamic Programming",
@@ -1385,7 +1385,7 @@
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Hard)",
+        "topic": "Recursion",
         "topicTags": [
           "Array",
           "String",
@@ -1420,7 +1420,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=i05Ju7AftcM&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=57",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Hard)",
+        "topic": "Recursion",
         "topicTags": [
           "Array",
           "Backtracking",
@@ -1449,7 +1449,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=FWAIf_EVUKE&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=58",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Hard)",
+        "topic": "Recursion",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -1482,7 +1482,7 @@
         "youtubeUrl": "https://youtu.be/7LjQ57RqgEc?si=ir_rRDio38rhamU_",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Medium)",
+        "topic": "Linked-List",
         "topicTags": [
           "Linked List",
           "Two Pointers"
@@ -1508,7 +1508,7 @@
         "youtubeUrl": "https://youtu.be/0DYoPz2Tpt4?si=L-uJs5yXUxj4VJM2",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Medium)",
+        "topic": "Linked-List",
         "topicTags": [
           "Hash Table",
           "Linked List",
@@ -1535,7 +1535,7 @@
         "youtubeUrl": "https://youtu.be/lRY_G-u_8jk?si=BpM8hRYvXSYyjl-G",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Medium)",
+        "topic": "Linked-List",
         "topicTags": [
           "Linked List",
           "Two Pointers",
@@ -1564,7 +1564,7 @@
         "youtubeUrl": "https://youtu.be/wiOo4DC5GGA?si=zagt6O6tFXc4_3cx",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Medium)",
+        "topic": "Linked-List",
         "topicTags": [
           "Hash Table",
           "Linked List",
@@ -1592,7 +1592,7 @@
         "youtubeUrl": "https://youtu.be/3kMKYQ2wNIU?si=DtFDnPU7z9HMz_GM",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Logic Building",
+        "topic": "Linked-List",
         "topicTags": [
           "Linked List",
           "Two Pointers"
@@ -1618,7 +1618,7 @@
         "youtubeUrl": "https://youtu.be/2Kd0KKmmHFc?si=7UreDPRjRvapeVB0",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Medium)",
+        "topic": "Linked-List",
         "topicTags": [
           "Hash Table",
           "Linked List",
@@ -1643,7 +1643,7 @@
         "youtubeUrl": "https://youtu.be/I4g1qbkTPus?si=ONktpqewvx57T8pF",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Medium)",
+        "topic": "Linked-List",
         "topicTags": [
           "Linked List"
         ],
@@ -1668,7 +1668,7 @@
         "youtubeUrl": "https://youtu.be/D2vI2DNJGd8?si=RCaLSx01qR21IBdh",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Logic Building",
+        "topic": "Linked-List",
         "topicTags": [
           "Linked List",
           "Recursion"
@@ -1694,7 +1694,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=Xb4slcp1U38&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=29",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Hard)",
+        "topic": "Linked-List",
         "topicTags": [
           "Linked List",
           "Recursion",
@@ -1718,7 +1718,7 @@
         "youtubeUrl": "https://youtu.be/gRII7LhdJWc?si=l3qRC7w3NhY7OAqw",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Logic Building",
+        "topic": "Linked-List",
         "topicTags": [
           "Linked List"
         ],
@@ -1743,7 +1743,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=LBVsXSMOIk4&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=32",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Logic Building",
+        "topic": "Linked-List",
         "topicTags": [
           "Linked List",
           "Math",
@@ -1770,7 +1770,7 @@
         "youtubeUrl": "https://youtu.be/uT7YI7XbTY8?si=ZaChW3a68c_v54Is",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Hard)",
+        "topic": "Linked-List",
         "topicTags": [
           "Linked List",
           "Two Pointers",
@@ -1797,7 +1797,7 @@
         "youtubeUrl": "https://youtu.be/8ocB7a_c-Cc?si=Gv-Y8q8-WyARoV35",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Hard)",
+        "topic": "Linked-List",
         "topicTags": [
           "Linked List",
           "Two Pointers",
@@ -1826,7 +1826,7 @@
         "youtubeUrl": "https://youtu.be/q570bKdrnlw?si=epZtpWvtNwuTf23o",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Hard)",
+        "topic": "Linked-List",
         "topicTags": [
           "Hash Table",
           "Linked List"
@@ -1852,7 +1852,7 @@
         "youtubeUrl": "https://youtu.be/lIar1skcQYI?si=_jFghHKX4eaK36a1",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Hard)",
+        "topic": "Linked-List",
         "topicTags": [
           "Linked List",
           "Recursion"
@@ -1878,7 +1878,7 @@
         "youtubeUrl": "https://youtu.be/ykelywHJWLg?si=InMg9MmTHzY22NSR",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs (Hard)",
+        "topic": "Linked-List",
         "topicTags": [
           "Linked List",
           "Divide and Conquer",
@@ -1909,7 +1909,7 @@
         "youtubeUrl": "https://youtu.be/e7XQLtOQM3I?si=QdcHpTtx6gAHsext",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Monotonic Stack",
+        "topic": "Stack / Queues",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -1939,7 +1939,7 @@
         "youtubeUrl": "https://youtu.be/7PrncD7v9YQ?si=UkBc7eVy9HGlBpeW",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Monotonic Stack",
+        "topic": "Stack / Queues",
         "topicTags": [
           "Array",
           "Stack",
@@ -1970,7 +1970,7 @@
         "youtubeUrl": "https://youtu.be/eay-zoSRkVc?si=deNNe5i38BOAntha",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Stack / Queues",
         "topicTags": [
           "Stack",
           "Design",
@@ -2002,7 +2002,7 @@
         "youtubeUrl": "https://youtu.be/v0e8p9JCgRc?si=XAU7ekECgS5nboRw",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Monotonic Stack",
+        "topic": "Stack / Queues",
         "topicTags": [
           "Array",
           "Dynamic Programming",
@@ -2034,7 +2034,7 @@
         "youtubeUrl": "https://youtu.be/gIrMptNPf5M?si=Q_GHuBvzZVs27X_U",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Monotonic Stack",
+        "topic": "Stack / Queues",
         "topicTags": [
           "Array",
           "Stack",
@@ -2065,7 +2065,7 @@
         "youtubeUrl": "https://youtu.be/jmbuRzYPGrg?si=WN387gwQ7aXWkUao",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Monotonic Stack",
+        "topic": "Stack / Queues",
         "topicTags": [
           "String",
           "Stack",
@@ -2096,7 +2096,7 @@
         "youtubeUrl": "https://youtu.be/NwBvene4Imo?si=eU1PY-bcQfk5wdog",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Stack / Queues",
         "topicTags": [
           "Array",
           "Queue",
@@ -2129,7 +2129,7 @@
         "youtubeUrl": "https://youtu.be/Bzat9vgD0fs?si=DiBlLejXcr6EJoyB",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Stack / Queues",
         "topicTags": [
           "Array",
           "Stack",
@@ -2159,7 +2159,7 @@
         "youtubeUrl": "https://youtu.be/tOylVCugy9k",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Stack / Queues",
         "topicTags": [
           "Array",
           "Dynamic Programming",
@@ -2190,7 +2190,7 @@
         "youtubeUrl": "https://youtu.be/NdDIaH91P0g?si=4_Jbsq5trFvfSdUY",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Stack / Queues",
         "topicTags": [
           "Stack",
           "Design",
@@ -2217,7 +2217,7 @@
         "youtubeUrl": "https://youtu.be/_eYGqw_VDR4?si=YyxibcHq800RqgIQ",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Monotonic Stack",
+        "topic": "Stack / Queues",
         "topicTags": [
           "Array",
           "Stack",
@@ -2248,7 +2248,7 @@
         "youtubeUrl": "https://youtu.be/cEadsbTeze4?si=olXYfOs7l-SEn2zl",
         "isPremium": true,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Stack / Queues",
         "topicTags": [
           "Two Pointers",
           "Graph Theory",
@@ -2281,7 +2281,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=z9bJUPxzFOw",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Stack / Queues",
         "topicTags": [
           "Hash Table",
           "Linked List",
@@ -2316,7 +2316,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=0PSB9y8ehbk&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=79",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Stack / Queues",
         "topicTags": [
           "Hash Table",
           "Linked List",
@@ -2351,7 +2351,7 @@
         "youtubeUrl": "https://youtu.be/tZAa_jJ3SwQ?si=voKd7n9VTLDRRNzJ",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Easy",
+        "topic": "Greedy Algorithms",
         "topicTags": [
           "Array",
           "Dynamic Programming",
@@ -2380,7 +2380,7 @@
         "youtubeUrl": "https://youtu.be/cHT6sG_hUZI?si=XRHeyh7jOaLaTy3g",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Hard",
+        "topic": "Greedy Algorithms",
         "topicTags": [
           "String",
           "Dynamic Programming",
@@ -2413,7 +2413,7 @@
         "youtubeUrl": "https://youtu.be/IIqVFvKE6RY?si=EjmuXZJNLQLUkEd7",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Hard",
+        "topic": "Greedy Algorithms",
         "topicTags": [
           "Array",
           "Greedy",
@@ -2441,7 +2441,7 @@
         "youtubeUrl": "https://youtu.be/mKfhTotEguk?si=2RELeq18mpmIIN3Q",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Scheduling and Interval Problems",
+        "topic": "Greedy Algorithms",
         "topicTags": [
           "Greedy Algorithms",
           "Arrays"
@@ -2469,7 +2469,7 @@
         "youtubeUrl": "https://youtu.be/xxRE-46OCC8?si=a7aPuIw16zDx2lAa",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Scheduling and Interval Problems",
+        "topic": "Greedy Algorithms",
         "topicTags": [
           "Array",
           "Greedy Algorithms",
@@ -2500,7 +2500,7 @@
         "youtubeUrl": "https://youtu.be/HDHQ8lAWakY?si=JVtLqboGdpUTOVjf",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Scheduling and Interval Problems",
+        "topic": "Greedy Algorithms",
         "topicTags": [
           "Array",
           "Dynamic Programming",
@@ -2531,7 +2531,7 @@
         "youtubeUrl": "https://youtu.be/AsGzwR_FWok?si=165acXU_dtqOHuo9",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Scheduling and Interval Problems",
+        "topic": "Greedy Algorithms",
         "topicTags": [
           "Array",
           "Two Pointers",
@@ -2562,7 +2562,7 @@
         "youtubeUrl": "https://youtu.be/QbwltemZbRg?si=wvcemJ5BLPlTRmkG",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Scheduling and Interval Problems",
+        "topic": "Greedy Algorithms",
         "topicTags": [
           "Greedy Algorithms",
           "Arrays",
@@ -2587,7 +2587,7 @@
         "youtubeUrl": "",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Theory and Implementation",
+        "topic": "Heaps",
         "topicTags": [
           "Heaps"
         ],
@@ -2609,7 +2609,7 @@
         "youtubeUrl": "",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Theory and Implementation",
+        "topic": "Heaps",
         "topicTags": [
           "Heaps",
           "Arrays"
@@ -2632,7 +2632,7 @@
         "youtubeUrl": "",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Theory and Implementation",
+        "topic": "Heaps",
         "topicTags": [
           "Heaps"
         ],
@@ -2657,7 +2657,7 @@
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Theory and Implementation",
+        "topic": "Heaps",
         "topicTags": [
           "Array",
           "Divide and Conquer",
@@ -2689,7 +2689,7 @@
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Heaps",
         "topicTags": [
           "Two Pointers",
           "Design",
@@ -2722,7 +2722,7 @@
         "youtubeUrl": "https://youtu.be/EoAsWbO7sqg",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Theory/Traversals",
+        "topic": "Binary Trees",
         "topicTags": [
           "Tree",
           "Breadth-First Search",
@@ -2750,7 +2750,7 @@
         "youtubeUrl": "https://youtu.be/ZbybYvcVLks",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Trees",
         "topicTags": [
           "Tree",
           "Depth-First Search",
@@ -2779,7 +2779,7 @@
         "youtubeUrl": "https://youtu.be/KV4mRzTjlAk",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Trees",
         "topicTags": [
           "Tree",
           "Depth-First Search",
@@ -2807,7 +2807,7 @@
         "youtubeUrl": "https://youtu.be/Et9OCDNvJ78",
         "isPremium": true,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Trees",
         "topicTags": [
           "Binary Trees",
           "Tree"
@@ -2833,7 +2833,7 @@
         "youtubeUrl": "https://youtu.be/i9ORlEy6EsI",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Trees",
         "topicTags": [
           "Hash Table",
           "Tree",
@@ -2860,7 +2860,7 @@
         "youtubeUrl": "https://youtu.be/2r5wLmQfD6g",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Trees",
         "topicTags": [
           "Binary Trees"
         ],
@@ -2885,7 +2885,7 @@
         "youtubeUrl": "https://youtu.be/q_a6lpbKJdw",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Trees",
         "topicTags": [
           "Hash Table",
           "Tree",
@@ -2913,7 +2913,7 @@
         "youtubeUrl": "https://youtu.be/fmflMqVOC7k",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Trees",
         "topicTags": [
           "Binary Trees"
         ],
@@ -2940,7 +2940,7 @@
         "youtubeUrl": "https://youtu.be/Rezetez59Nk",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Medium Problems",
+        "topic": "Binary Trees",
         "topicTags": [
           "Tree",
           "Depth-First Search",
@@ -2969,7 +2969,7 @@
         "youtubeUrl": "https://youtu.be/_-QHfMDde90",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Trees",
         "topicTags": [
           "Tree",
           "Depth-First Search",
@@ -2999,7 +2999,7 @@
         "youtubeUrl": "https://youtu.be/0ca1nvR0be4",
         "isPremium": true,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Trees",
         "topicTags": [
           "Tree",
           "Depth-First Search",
@@ -3027,7 +3027,7 @@
         "youtubeUrl": "https://youtu.be/aZNaLrVebKQ",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Construction Problems",
+        "topic": "Binary Trees",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -3058,7 +3058,7 @@
         "youtubeUrl": "https://youtu.be/80Zug6D1_r4",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Traversal in Constant Space",
+        "topic": "Binary Trees",
         "topicTags": [
           "Stack",
           "Tree",
@@ -3089,7 +3089,7 @@
         "youtubeUrl": "https://youtu.be/WszrfSwMz58",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Medium Problems",
+        "topic": "Binary Trees",
         "topicTags": [
           "Dynamic Programming",
           "Tree",
@@ -3119,7 +3119,7 @@
         "youtubeUrl": "https://youtu.be/-YbXySKJsX8",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Construction Problems",
+        "topic": "Binary Trees",
         "topicTags": [
           "String",
           "Tree",
@@ -3150,7 +3150,7 @@
         "youtubeUrl": "https://youtu.be/FiFiNvM29ps",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Medium",
+        "topic": "Binary Search Trees",
         "topicTags": [
           "Tree",
           "Binary Search Tree",
@@ -3178,7 +3178,7 @@
         "youtubeUrl": "https://youtu.be/cX_kPV_foZc",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Medium",
+        "topic": "Binary Search Trees",
         "topicTags": [
           "Tree",
           "Depth-First Search",
@@ -3209,7 +3209,7 @@
         "youtubeUrl": "https://youtu.be/kouxiP_H5WE",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Medium",
+        "topic": "Binary Search Trees",
         "topicTags": [
           "Tree",
           "Binary Search Tree",
@@ -3239,7 +3239,7 @@
         "youtubeUrl": "https://youtu.be/SXKAD2svfmI",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Medium",
+        "topic": "Binary Search Trees",
         "topicTags": [
           "Tree",
           "Depth-First Search",
@@ -3268,7 +3268,7 @@
         "youtubeUrl": "https://youtu.be/9TJYWh0adfk",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Medium",
+        "topic": "Binary Search Trees",
         "topicTags": [
           "Tree",
           "Depth-First Search",
@@ -3297,7 +3297,7 @@
         "youtubeUrl": "https://youtu.be/f-sj7I5oXEI",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Medium",
+        "topic": "Binary Search Trees",
         "topicTags": [
           "Tree",
           "Depth-First Search",
@@ -3327,7 +3327,7 @@
         "youtubeUrl": "https://youtu.be/UmJT3j26t1I",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Medium",
+        "topic": "Binary Search Trees",
         "topicTags": [
           "Array",
           "Stack",
@@ -3358,7 +3358,7 @@
         "youtubeUrl": "https://youtu.be/ssL3sHwPeb4",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Search Trees",
         "topicTags": [
           "Hash Table",
           "Two Pointers",
@@ -3390,7 +3390,7 @@
         "youtubeUrl": "https://youtu.be/ZWGW7FminDM",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Search Trees",
         "topicTags": [
           "Tree",
           "Depth-First Search",
@@ -3419,7 +3419,7 @@
         "youtubeUrl": "https://youtu.be/X0oXMdtUDwo",
         "isPremium": true,
         "isTrial": false,
-        "topic": "FAQs",
+        "topic": "Binary Search Trees",
         "topicTags": [
           "Dynamic Programming",
           "Tree",
@@ -3452,7 +3452,7 @@
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Traversal Problems",
+        "topic": "Graphs",
         "topicTags": [
           "Array",
           "Depth-First Search",
@@ -3486,7 +3486,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=muncqlKJrH0&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=8",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Traversal Problems",
+        "topic": "Graphs",
         "topicTags": [
           "Array",
           "Depth-First Search",
@@ -3519,7 +3519,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=yf3oUhkvqA0",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Traversal Problems",
+        "topic": "Graphs",
         "topicTags": [
           "Array",
           "Breadth-First Search",
@@ -3550,7 +3550,7 @@
         "youtubeUrl": "https://youtu.be/edXdVwkYHF8",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Traversal Problems",
+        "topic": "Graphs",
         "topicTags": [
           "Array",
           "Dynamic Programming",
@@ -3579,7 +3579,7 @@
         "youtubeUrl": "https://youtu.be/BtdgAys4yMk",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Traversal Problems",
+        "topic": "Graphs",
         "topicTags": [
           "Array",
           "Depth-First Search",
@@ -3612,7 +3612,7 @@
         "youtubeUrl": "",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Traversal Problems",
+        "topic": "Graphs",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -3652,7 +3652,7 @@
         "youtubeUrl": "https://youtu.be/zQ3zgFypzX4",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Cycles",
+        "topic": "Graphs",
         "topicTags": [
           "Depth-First Search",
           "Breadth-First Search",
@@ -3687,7 +3687,7 @@
         "youtubeUrl": "https://youtu.be/KG5YFfR0j8A",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Cycles",
+        "topic": "Graphs",
         "topicTags": [
           "Depth-First Search",
           "Breadth-First Search",
@@ -3723,7 +3723,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=uzVUw90ZFIg&list=PLgUwDviBIf0rGEWe64KWas0Nryn7SCRWw&index=12",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Cycles",
+        "topic": "Graphs",
         "topicTags": [
           "Depth-First Search",
           "Breadth-First Search",
@@ -3753,7 +3753,7 @@
         "youtubeUrl": "https://youtu.be/5lZ0iJMrUMk",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Cycles",
+        "topic": "Graphs",
         "topicTags": [
           "Graphs"
         ],
@@ -3778,7 +3778,7 @@
         "youtubeUrl": "https://youtu.be/WAOfKpxYHR8",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Hard Problems",
+        "topic": "Graphs",
         "topicTags": [
           "Depth-First Search",
           "Breadth-First Search",
@@ -3809,7 +3809,7 @@
         "youtubeUrl": "https://youtu.be/U3N_je7tWAs",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Hard Problems",
+        "topic": "Graphs",
         "topicTags": [
           "Array",
           "String",
@@ -3845,7 +3845,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=V8qIqJxCioo&list=PLgUwDviBIf0rGEWe64KWas0Nryn7SCRWw&index=27",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Additional Algorithms",
+        "topic": "Graphs",
         "topicTags": [
           "Hash Table",
           "String",
@@ -3876,7 +3876,7 @@
         "youtubeUrl": "https://youtu.be/qrAub5z8FeA",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Additional Algorithms",
+        "topic": "Graphs",
         "topicTags": [
           "Depth-First Search",
           "Graph Theory",
@@ -3903,7 +3903,7 @@
         "youtubeUrl": "https://youtu.be/j1QDfU21iZk",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Additional Algorithms",
+        "topic": "Graphs",
         "topicTags": [
           "Graphs"
         ],
@@ -3927,7 +3927,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=C4gxoTaI71U&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=28",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Hard Problems",
+        "topic": "Graphs",
         "topicTags": [
           "Graphs",
           "Graph",
@@ -3951,7 +3951,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=ZUFQfFaU-8U&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=27",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Hard Problems",
+        "topic": "Graphs",
         "topicTags": [
           "Graphs"
         ],
@@ -3973,7 +3973,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=rp1SMw7HSO8&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=35",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Shortest Path Algorithms",
+        "topic": "Graphs",
         "topicTags": [
           "Graphs",
           "Heaps"
@@ -4002,7 +4002,7 @@
         "youtubeUrl": "https://youtu.be/0ytpZyiZFhA",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Shortest Path Algorithms",
+        "topic": "Graphs",
         "topicTags": [
           "Array",
           "Binary Search",
@@ -4040,7 +4040,7 @@
         "youtubeUrl": "https://youtu.be/9XybHVqTHcQ",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Shortest Path Algorithms",
+        "topic": "Graphs",
         "topicTags": [
           "Dynamic Programming",
           "Depth-First Search",
@@ -4075,7 +4075,7 @@
         "youtubeUrl": "https://youtu.be/0vVofAhAYjc",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Shortest Path Algorithms",
+        "topic": "Graphs",
         "topicTags": [
           "Graphs",
           "Graph",
@@ -4102,7 +4102,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=YbY8cVwWAvw&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=42",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Shortest Path Algorithms",
+        "topic": "Graphs",
         "topicTags": [
           "Graphs",
           "Graph",
@@ -4131,7 +4131,7 @@
         "youtubeUrl": "https://youtu.be/tRPda0rcf8E",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Hard Problems",
+        "topic": "Graphs",
         "topicTags": [
           "Hash Table",
           "String",
@@ -4166,7 +4166,7 @@
         "youtubeUrl": "https://youtu.be/AD4SFl7tu7I?si=EpcJQTWm2YeURvEG",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Hard Problems",
+        "topic": "Graphs",
         "topicTags": [
           "Hash Table",
           "String",
@@ -4198,7 +4198,7 @@
         "youtubeUrl": "https://youtu.be/aBxjDBC4M1U",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Minimum Spanning Tree",
+        "topic": "Graphs",
         "topicTags": [
           "Graphs"
         ],
@@ -4224,7 +4224,7 @@
         "youtubeUrl": "https://youtu.be/mJcZjjKzeqk",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Minimum Spanning Tree",
+        "topic": "Graphs",
         "topicTags": [
           "Union-Find",
           "Graph Theory",
@@ -4254,7 +4254,7 @@
         "youtubeUrl": "https://youtu.be/FYrl7iz9_ZU",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Hard Problems II",
+        "topic": "Graphs",
         "topicTags": [
           "Depth-First Search",
           "Breadth-First Search",
@@ -4283,7 +4283,7 @@
         "youtubeUrl": "https://youtu.be/Rn6B-Q4SNyA",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Hard Problems II",
+        "topic": "Graphs",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -4313,7 +4313,7 @@
         "youtubeUrl": "https://youtu.be/lgiz0Oup6gM",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Hard Problems II",
+        "topic": "Graphs",
         "topicTags": [
           "Array",
           "Depth-First Search",
@@ -4341,7 +4341,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=Kmh3rhyEtB8",
         "isPremium": true,
         "isTrial": false,
-        "topic": "1D DP",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "Dynamic Programming",
           "Arrays"
@@ -4369,7 +4369,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=3WaxQMELSkw",
         "isPremium": false,
         "isTrial": false,
-        "topic": "1D DP",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "Array",
           "Dynamic Programming",
@@ -4394,7 +4394,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=AE39gJYuRog",
         "isPremium": false,
         "isTrial": false,
-        "topic": "2D DP",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "Dynamic Programming",
           "Arrays"
@@ -4420,7 +4420,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=TmhpgXScLyY",
         "isPremium": false,
         "isTrial": false,
-        "topic": "DP on grids",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "Array",
           "Dynamic Programming",
@@ -4448,7 +4448,7 @@
         "youtubeUrl": "https://youtu.be/k4eK-vEmnKg",
         "isPremium": false,
         "isTrial": false,
-        "topic": "DP on stocks",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "Array",
           "Dynamic Programming",
@@ -4476,7 +4476,7 @@
         "youtubeUrl": "https://youtu.be/IV1dHbk5CDc",
         "isPremium": false,
         "isTrial": false,
-        "topic": "DP on stocks",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "Array",
           "Dynamic Programming",
@@ -4500,7 +4500,7 @@
         "youtubeUrl": "https://youtu.be/GqOmJHQZivw",
         "isPremium": false,
         "isTrial": false,
-        "topic": "DP on subsequences",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "Dynamic Programming",
           "Arrays"
@@ -4526,7 +4526,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=GS_OqZb2CWc",
         "isPremium": false,
         "isTrial": false,
-        "topic": "DP on subsequences",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "Array",
           "Dynamic Programming",
@@ -4556,7 +4556,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=b3GD8263-PQ",
         "isPremium": false,
         "isTrial": false,
-        "topic": "DP on subsequences",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "Array",
           "Dynamic Programming",
@@ -4588,7 +4588,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=HgyouUi11zk",
         "isPremium": false,
         "isTrial": false,
-        "topic": "DP on subsequences",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "Array",
           "Dynamic Programming",
@@ -4619,7 +4619,7 @@
         "youtubeUrl": "https://youtu.be/-zI4mrF2Pb4",
         "isPremium": false,
         "isTrial": false,
-        "topic": "DP on strings",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "String",
           "Dynamic Programming",
@@ -4646,7 +4646,7 @@
         "youtubeUrl": "https://youtu.be/_wP9mWNPL5w",
         "isPremium": false,
         "isTrial": false,
-        "topic": "DP on strings",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "Dynamic Programming",
           "Strings"
@@ -4674,7 +4674,7 @@
         "youtubeUrl": "https://youtu.be/6i_T5kkfv4A",
         "isPremium": false,
         "isTrial": false,
-        "topic": "DP on strings",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "String",
           "Dynamic Programming",
@@ -4703,7 +4703,7 @@
         "youtubeUrl": "https://youtu.be/on2hvxBXJH4",
         "isPremium": false,
         "isTrial": false,
-        "topic": "LIS",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "Array",
           "Binary Search",
@@ -4735,7 +4735,7 @@
         "youtubeUrl": "https://youtu.be/cKVl1TFdNXg",
         "isPremium": false,
         "isTrial": false,
-        "topic": "LIS",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "Array",
           "Dynamic Programming",
@@ -4768,7 +4768,7 @@
         "youtubeUrl": "https://youtu.be/fJaKO8FbDdo",
         "isPremium": false,
         "isTrial": false,
-        "topic": "DP on strings",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "String",
           "Dynamic Programming",
@@ -4795,7 +4795,7 @@
         "youtubeUrl": "https://youtu.be/ZmlQ3vgAOMo",
         "isPremium": false,
         "isTrial": false,
-        "topic": "DP on strings",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "String",
           "Dynamic Programming",
@@ -4824,7 +4824,7 @@
         "youtubeUrl": "https://youtu.be/vRVfmbCFW7Y",
         "isPremium": false,
         "isTrial": false,
-        "topic": "MCM DP",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "Dynamic Programming",
           "Arrays",
@@ -4851,7 +4851,7 @@
         "youtubeUrl": "https://youtu.be/_H8V5hJUGd0",
         "isPremium": false,
         "isTrial": false,
-        "topic": "MCM DP",
+        "topic": "Dynamic Programming",
         "topicTags": [
           "String",
           "Dynamic Programming",
@@ -4878,7 +4878,7 @@
         "youtubeUrl": "",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Theory",
+        "topic": "Tries",
         "topicTags": [
           "Hash Table",
           "String",
@@ -4907,7 +4907,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=AWnBa91lThI&list=PLgUwDviBIf0pcIDCZnxhv0LkHf5KzG9zp&index=3",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Problems",
+        "topic": "Tries",
         "topicTags": [
           "Array",
           "String",
@@ -4938,7 +4938,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=RV0QeTyHZxo&list=PLgUwDviBIf0pcIDCZnxhv0LkHf5KzG9zp&index=4",
         "isPremium": true,
         "isTrial": false,
-        "topic": "Problems",
+        "topic": "Tries",
         "topicTags": [
           "String",
           "Trie",
@@ -4971,7 +4971,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=EIhAwfHubE8&list=PLgUwDviBIf0pcIDCZnxhv0LkHf5KzG9zp&index=6",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Problems",
+        "topic": "Tries",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -5004,7 +5004,7 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=Q8LhG9Pi5KM&list=PLgUwDviBIf0pcIDCZnxhv0LkHf5KzG9zp&index=7",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Problems",
+        "topic": "Tries",
         "topicTags": [
           "Array",
           "Bit Manipulation",
@@ -5033,7 +5033,7 @@
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Advanced Problems (Less asked)",
+        "topic": "Strings (Advanced Algo)",
         "topicTags": [
           "String",
           "String Matching",
@@ -5060,7 +5060,7 @@
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Advanced Problems (Less asked)",
+        "topic": "Strings (Advanced Algo)",
         "topicTags": [
           "Strings"
         ],
@@ -5085,7 +5085,7 @@
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Advanced Problems (Less asked)",
+        "topic": "Strings (Advanced Algo)",
         "topicTags": [
           "Two Pointers",
           "String",
@@ -5116,7 +5116,7 @@
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Advanced Problems (Less asked)",
+        "topic": "Strings (Advanced Algo)",
         "topicTags": [
           "String",
           "Rolling Hash",
@@ -5151,7 +5151,7 @@
         "youtubeUrl": "https://youtu.be/LqKaUv1G3_I?si=UXU_T5OsHiokPRvP",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Problems",
+        "topic": "Bit Manipulation",
         "topicTags": [
           "Array",
           "Backtracking",
@@ -5179,7 +5179,7 @@
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Problems",
+        "topic": "Bit Manipulation",
         "topicTags": [
           "Array",
           "Bit Manipulation",
@@ -5206,7 +5206,7 @@
         "youtubeUrl": "https://youtu.be/UA5JnV1J2sI?si=VFBRJyb3boZvx_r1",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Problems",
+        "topic": "Bit Manipulation",
         "topicTags": [
           "Array",
           "Bit Manipulation",
@@ -5233,7 +5233,7 @@
         "youtubeUrl": "https://youtu.be/2D0D8HE6uak",
         "isPremium": false,
         "isTrial": false,
-        "topic": "FAQs(Hard)",
+        "topic": "Arrays",
         "topicTags": [
           "Array",
           "Hash Table",
@@ -5260,7 +5260,7 @@
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
-        "topic": "Sieve of Eratosthenes",
+        "topic": "Maths",
         "topicTags": [
           "Mathematics",
           "Arrays"

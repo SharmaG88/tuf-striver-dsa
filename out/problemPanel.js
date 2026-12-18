@@ -386,6 +386,7 @@ class ProblemPanel {
     <div class="meta">
       <span class="badge ${diffClass}">${escapeHtml(p.difficulty)}</span>
       <span class="badge">${escapeHtml(sheetLabel)}</span>
+      ${p.sheetType === "pattern-mastery" && p.topic ? `<span class="badge">${escapeHtml(`Topic: ${p.topic}`)}</span>` : ""}
       ${lcId ? `<span class="badge">${escapeHtml(`LC #${lcId}`)}</span>` : ""}
       ${p.gfgUrl ? `<span class="badge">GfG</span>` : ""}
       ${p.codeforcesUrl ? `<span class="badge">${escapeHtml(`CF ${p.contestId || ""}${p.problemIndex || ""}${p.rating ? ` (${p.rating})` : ""}`)}</span>` : ""}

@@ -433,24 +433,35 @@ class ProblemTreeProvider {
     item.problem = problem;
     item.contextValue = "problem";
 
-    const descParts = [problem.difficulty];
+    const descParts = [];
+    if (problem.sheetType === "pattern-mastery") {
+      if (problem.topic) descParts.push(problem.topic);
+      if (Array.isArray(problem.patternTags) && problem.patternTags.length) {
+        descParts.push(problem.patternTags.slice(0, 2).join(", "));
+      }
+      descParts.push(problem.difficulty);
+    } else {
+      descParts.push(problem.difficulty);
+    }
     if (problem.itemType === "theory") descParts.push("Theory");
     if (problem.itemType === "contest") descParts.push("Contest");
     if (problem.leetcodeId) descParts.push(`LC #${problem.leetcodeId}`);
     else if (problem.leetcodeUrl) descParts.push("LC");
     if (problem.gfgUrl) descParts.push("GfG");
     if (problem.codeforcesUrl) descParts.push(`CF ${problem.contestId || ""}${problem.problemIndex || ""}`.trim());
-    if (Array.isArray(problem.topicTags) && problem.topicTags.length) {
-      descParts.push(problem.topicTags.slice(0, 2).join(", "));
-    } else if (problem.duration) {
-      descParts.push(problem.duration);
+    if (problem.sheetType !== "pattern-mastery") {
+      if (Array.isArray(problem.topicTags) && problem.topicTags.length) {
+        descParts.push(problem.topicTags.slice(0, 2).join(", "));
+      } else if (problem.duration) {
+        descParts.push(problem.duration);
+      }
     }
     item.description = descParts.join(" · ");
 
     const tipLines = [
       problem.title,
       problem.leetcodeId ? `LeetCode: #${problem.leetcodeId} (${problem.leetcodeSlug || ""})` : "",
-      `Step: ${problem.stepNumber}. ${problem.groupName}`,
+      problem.sheetType === "pattern-mastery" && problem.topic ? `Topic: ${problem.topic}` : `Step: ${problem.stepNumber}. ${problem.groupName}`,
       problem.subtopicName ? `Subtopic: ${problem.subtopicNumber}. ${problem.subtopicName}` : "",
       `Difficulty: ${problem.difficulty} | Type: ${problem.itemType}`,
       problem.topicTags && problem.topicTags.length ? `Topics: ${problem.topicTags.join(", ")}` : "",
