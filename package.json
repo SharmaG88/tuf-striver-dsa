@@ -1,8 +1,8 @@
 {
 	"name": "tuf-striver-dsa",
 	"displayName": "TUF Striver DSA",
-	"description": "takeUforward Prep Hub Striver A2Z DSA Sheet (20 Steps, 511 items), Striver SDE Sheet (29 Topics), & Planly Mark Study Plan (8 Days, 354 items) for Antigravity IDE & VS Code with LeetCode matching, topic tags, and direct LeetCode submit.",
-	"version": "1.4.2",
+	"description": "takeUforward Striver A2Z (20 Steps), SDE Sheet (29 Topics), Planly Mark (8 Days), GeeksforGeeks DSA (25 Topics), CSES Problem Set (CP Pilot), & Codeforces CP-31 / A2OJ Ladders with LeetCode matching, tags, and direct LeetCode submit.",
+	"version": "1.5.0",
 	"publisher": "SharmaG88",
 	"author": {
 		"name": "SharmaG88"
@@ -50,7 +50,7 @@
 			"tufStriver": [
 				{
 					"id": "tufStriverProblems",
-					"name": "A2Z, SDE & Planly Mark"
+					"name": "A2Z, SDE, Planly & CP/GfG"
 				}
 			]
 		},

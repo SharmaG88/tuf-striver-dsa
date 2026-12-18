@@ -6,6 +6,7 @@ const vscode = require("vscode");
 const { normalizeDifficulty } = require("./solutionFiles");
 
 const DIFFICULTY_BUCKETS = ["Easy", "Medium", "Hard"];
+const SEQUENTIAL_SHEETS = new Set(["a2z", "planly-mark", "cses", "cp31", "a2oj"]);
 
 function escapeRegExp(str) {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -25,12 +26,18 @@ function mapQuestion(q, qIdx, sheetType, stepNumber, groupName, subtopicNumber =
     difficulty: normalizeDifficulty(q.difficulty),
     itemType: q.itemType || "practice",
     duration: String(q.duration || "").trim(),
-    url: String(q.url || q.leetcodeUrl || q.tufUrl || "").trim(),
+    url: String(q.url || q.leetcodeUrl || q.gfgUrl || q.csesUrl || q.codeforcesUrl || q.tufUrl || "").trim(),
     tufUrl: String(q.tufUrl || "").trim(),
     leetcodeUrl: String(q.leetcodeUrl || "").trim(),
     leetcodeSlug: String(q.leetcodeSlug || "").trim(),
     leetcodeId: String(q.leetcodeId || "").trim(),
     leetcodeQuestionId: String(q.leetcodeQuestionId || "").trim(),
+    gfgUrl: String(q.gfgUrl || "").trim(),
+    csesUrl: String(q.csesUrl || "").trim(),
+    codeforcesUrl: String(q.codeforcesUrl || "").trim(),
+    contestId: q.contestId || null,
+    problemIndex: String(q.problemIndex || "").trim(),
+    rating: q.rating || null,
     blogUrl: String(q.blogUrl || "").trim(),
     youtubeUrl: String(q.youtubeUrl || "").trim(),
     isPremium: Boolean(q.isPremium),
@@ -108,6 +115,19 @@ class ProblemTreeProvider {
     this.a2zGroups = loadSheet(path.join(extensionPath, "data", "a2zSheet.json"), "a2z");
     this.sdeGroups = loadSheet(path.join(extensionPath, "data", "sdeSheet.json"), "sde");
     this.planlyMarkGroups = loadSheet(path.join(extensionPath, "data", "planlyMarkSheet.json"), "planly-mark");
+    this.gfgGroups = loadSheet(path.join(extensionPath, "data", "gfgSheet.json"), "gfg");
+    this.csesGroups = loadSheet(path.join(extensionPath, "data", "csesSheet.json"), "cses");
+    this.cp31Groups = loadSheet(path.join(extensionPath, "data", "cp31Sheet.json"), "cp31");
+    this.a2ojGroups = loadSheet(path.join(extensionPath, "data", "a2ojSheet.json"), "a2oj");
+    this.allGroups = [
+      ...this.a2zGroups,
+      ...this.sdeGroups,
+      ...this.planlyMarkGroups,
+      ...this.gfgGroups,
+      ...this.csesGroups,
+      ...this.cp31Groups,
+      ...this.a2ojGroups
+    ];
     this.statuses = {};
   }
 
@@ -157,7 +177,7 @@ class ProblemTreeProvider {
 
   getAllProblems() {
     const list = [];
-    for (const group of [...this.a2zGroups, ...this.sdeGroups, ...this.planlyMarkGroups]) {
+    for (const group of this.allGroups) {
       list.push(...group.questions);
     }
     return list;
@@ -165,7 +185,7 @@ class ProblemTreeProvider {
 
   findProblemById(id) {
     if (!id) return null;
-    for (const group of [...this.a2zGroups, ...this.sdeGroups, ...this.planlyMarkGroups]) {
+    for (const group of this.allGroups) {
       const found = group.questions.find((q) => q.id === id);
       if (found) return found;
     }
@@ -178,15 +198,22 @@ class ProblemTreeProvider {
     const baseName = path.basename(filePath, path.extname(filePath)).toLowerCase();
     const all = this.getAllProblems();
 
-    const isSde = normalized.includes(`${path.sep}sde sheet${path.sep}`);
-    const isA2z = normalized.includes(`${path.sep}a2z${path.sep}`);
-    const isPlanlyMark = normalized.includes(`${path.sep}planly mark${path.sep}`);
-    if (isSde || isA2z || isPlanlyMark) {
-      const targetSheet = isSde ? "sde" : isPlanlyMark ? "planly-mark" : "a2z";
-      const match = all.find(
-        (p) => p.sheetType === targetSheet && p.id.toLowerCase() === baseName
-      );
-      if (match) return match;
+    const folderMap = [
+      ["sde sheet", "sde"],
+      ["planly mark", "planly-mark"],
+      ["a2z", "a2z"],
+      ["gfg dsa", "gfg"],
+      ["cses", "cses"],
+      ["codeforces cp-31", "cp31"],
+      ["codeforces a2oj", "a2oj"]
+    ];
+    for (const [seg, sheetType] of folderMap) {
+      if (normalized.includes(`${path.sep}${seg}${path.sep}`)) {
+        const match = all.find(
+          (p) => p.sheetType === sheetType && p.id.toLowerCase() === baseName
+        );
+        if (match) return match;
+      }
     }
     return all.find((p) => p.id.toLowerCase() === baseName) || null;
   }
@@ -256,7 +283,11 @@ class ProblemTreeProvider {
       return [
         this.makeSheetNode("a2z", `1. Striver's A2Z DSA Sheet (${this.a2zGroups.length} Steps)`, this.a2zGroups),
         this.makeSheetNode("sde", `2. Striver's SDE Sheet (${this.sdeGroups.length} Topics)`, this.sdeGroups),
-        this.makeSheetNode("planly-mark", `3. Planly: Mark (${this.planlyMarkGroups.length} Days)`, this.planlyMarkGroups)
+        this.makeSheetNode("planly-mark", `3. Planly: Mark (${this.planlyMarkGroups.length} Days)`, this.planlyMarkGroups),
+        this.makeSheetNode("gfg", `4. GeeksforGeeks DSA Sheet (${this.gfgGroups.length} Topics)`, this.gfgGroups),
+        this.makeSheetNode("cses", `5. CP Pilot: CSES Problem Set (${this.csesGroups.length} Topics)`, this.csesGroups),
+        this.makeSheetNode("cp31", `6. Codeforces: CP-31 Sheet (${this.cp31Groups.length} Ratings)`, this.cp31Groups),
+        this.makeSheetNode("a2oj", `7. Codeforces: A2OJ Ladders (${this.a2ojGroups.length} Ladders)`, this.a2ojGroups)
       ];
     }
 
@@ -272,7 +303,7 @@ class ProblemTreeProvider {
           .map((sub) => this.makeSubtopicNode(sub))
           .filter((node) => node.filteredCount > 0);
       }
-      if (element.group.sheetType === "planly-mark" || element.group.sheetType === "a2z") {
+      if (SEQUENTIAL_SHEETS.has(element.group.sheetType)) {
         return element.group.questions
           .filter((q) => this.matchesFilter(q))
           .map((p) => this.makeProblemNode(p, p.orderIndex));
@@ -282,7 +313,7 @@ class ProblemTreeProvider {
     }
 
     if (element.nodeType === "subtopic") {
-      if (element.subtopic.sheetType === "planly-mark" || element.subtopic.sheetType === "a2z") {
+      if (SEQUENTIAL_SHEETS.has(element.subtopic.sheetType)) {
         return element.subtopic.questions
           .filter((q) => this.matchesFilter(q))
           .map((p) => this.makeProblemNode(p, p.orderIndex));
@@ -313,10 +344,17 @@ class ProblemTreeProvider {
     item.sheetType = sheetType;
     item.groups = groups;
     item.contextValue = "sheet";
+    const iconBySheet = {
+      a2z: "mortar-board",
+      sde: "briefcase",
+      "planly-mark": "calendar",
+      gfg: "symbol-method",
+      cses: "layers",
+      cp31: "flame",
+      a2oj: "list-ordered"
+    };
     item.description = `${solved}/${total}`;
-    item.iconPath = new vscode.ThemeIcon(
-      sheetType === "a2z" ? "mortar-board" : sheetType === "sde" ? "briefcase" : "calendar"
-    );
+    item.iconPath = new vscode.ThemeIcon(iconBySheet[sheetType] || "folder");
     return item;
   }
 
@@ -388,6 +426,9 @@ class ProblemTreeProvider {
     if (problem.itemType === "contest") descParts.push("Contest");
     if (problem.leetcodeId) descParts.push(`LC #${problem.leetcodeId}`);
     else if (problem.leetcodeUrl) descParts.push("LC");
+    if (problem.gfgUrl) descParts.push("GfG");
+    if (problem.csesUrl) descParts.push("CSES");
+    if (problem.codeforcesUrl && problem.rating) descParts.push(`CF ${problem.rating}`);
     if (Array.isArray(problem.topicTags) && problem.topicTags.length) {
       descParts.push(problem.topicTags.slice(0, 2).join(", "));
     } else if (problem.duration) {

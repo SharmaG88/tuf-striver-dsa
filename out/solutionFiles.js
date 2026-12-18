@@ -39,14 +39,21 @@ function sanitizeSegment(name) {
     .trim() || "General";
 }
 
+const SHEET_FOLDERS = {
+  a2z: "A2Z",
+  sde: "SDE Sheet",
+  "planly-mark": "Planly Mark",
+  gfg: "GfG DSA",
+  cses: "CSES",
+  cp31: "Codeforces CP-31",
+  a2oj: "Codeforces A2OJ"
+};
+
+const SEQUENTIAL_FOLDER_SHEETS = new Set(["a2z", "planly-mark", "cses", "cp31", "a2oj"]);
+
 function buildSolutionPath(workspaceRoot, storageFolder, problem, language = "cpp") {
   const ext = LANGUAGE_EXT[language] || "cpp";
-  const sheetFolder =
-    problem.sheetType === "sde"
-      ? "SDE Sheet"
-      : problem.sheetType === "planly-mark"
-        ? "Planly Mark"
-        : "A2Z";
+  const sheetFolder = SHEET_FOLDERS[problem.sheetType] || "A2Z";
   const stepPrefix = problem.stepNumber ? `${problem.stepNumber}. ` : "";
   const groupFolder = sanitizeSegment(`${stepPrefix}${problem.groupName}`);
   const subtopicFolder = problem.subtopicName
@@ -60,7 +67,7 @@ function buildSolutionPath(workspaceRoot, storageFolder, problem, language = "cp
   if (subtopicFolder) {
     parts.push(subtopicFolder);
   }
-  if (problem.sheetType === "planly-mark" || problem.sheetType === "a2z") {
+  if (SEQUENTIAL_FOLDER_SHEETS.has(problem.sheetType)) {
     const seqPrefix = problem.orderIndex ? `${String(problem.orderIndex).padStart(2, "0")}. ` : "";
     parts.push(sanitizeSegment(`${seqPrefix}${problem.id}`), `${problemFolder}.${ext}`);
   } else {
@@ -97,6 +104,21 @@ function ensureStandaloneCpp(snippet, problem) {
 }`;
 
   if (!raw) {
+    if (problem.sheetType === "cses" || problem.sheetType === "cp31" || problem.sheetType === "a2oj") {
+      return `#include <bits/stdc++.h>
+using namespace std;
+${headerComment}
+int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+    // code here
+
+    return 0;
+}
+`;
+    }
     return `#include <bits/stdc++.h>
 using namespace std;
 ${headerComment}

@@ -66,6 +66,13 @@ function parseUrlInfo(rawUrl) {
     if (host.includes("takeuforward.org")) {
       return { platform: "takeuforward", slug: parts[parts.length - 1] || "" };
     }
+    if (host.includes("cses.fi")) {
+      const idx = parts.indexOf("task");
+      return { platform: "cses", slug: idx >= 0 && parts[idx + 1] ? parts[idx + 1] : parts[parts.length - 1] || "" };
+    }
+    if (host.includes("codeforces.com")) {
+      return { platform: "codeforces", slug: parts.slice(-2).join("-") || "" };
+    }
   } catch {
     return { platform: "other", slug: "" };
   }
@@ -360,6 +367,126 @@ async function fetchTufBlogProblem(blogUrl) {
   };
 }
 
+function decodeEntities(s) {
+  return String(s || "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'");
+}
+
+async function fetchCsesProblem(taskUrl, slug) {
+  const res = await httpsRequest(taskUrl, {
+    headers: { Accept: "text/html,application/xhtml+xml", Referer: "https://cses.fi/problemset/" },
+    timeout: 12000
+  });
+  if (res.status < 200 || res.status >= 300 || !res.text) {
+    throw new Error(`CSES HTTP ${res.status}`);
+  }
+  const html = res.text;
+  const contentMatch = /<div class="content">([\s\S]*?)<\/div>\s*(?:<div class="nav|<\/div>)/i.exec(html);
+  const rawBody = contentMatch ? contentMatch[1] : html;
+  const cleanHtml = rawBody
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?<\/style>/gi, "")
+    .trim();
+
+  const samples = [];
+  const exIdx = rawBody.search(/<h\d[^>]*>\s*Example\s*<\/h\d>/i);
+  if (exIdx >= 0) {
+    const afterEx = rawBody.slice(exIdx);
+    const codeBlocks = [...afterEx.matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/gi)].map((m) =>
+      decodeEntities(m[1].replace(/<[^>]+>/g, "")).replace(/\r\n/g, "\n").trim()
+    );
+    for (let i = 0; i + 1 < codeBlocks.length; i += 2) {
+      samples.push({ input: codeBlocks[i], output: codeBlocks[i + 1] });
+    }
+  }
+
+  return {
+    platform: "cses",
+    slug: String(slug || ""),
+    statementHtml: cleanHtml,
+    statementText: stripHtmlToText(cleanHtml),
+    samples,
+    snippets: {},
+    initialCode: null
+  };
+}
+
+async function fetchCodeforcesProblem(problem, targetUrl, slug) {
+  let cfInfo = null;
+  if (problem.contestId && problem.problemIndex) {
+    try {
+      const apiRes = await httpsRequest("https://codeforces.com/api/problemset.problems", { timeout: 12000 });
+      if (apiRes.status === 200) {
+        const json = JSON.parse(apiRes.text);
+        const found = (json?.result?.problems || []).find(
+          (p) => Number(p.contestId) === Number(problem.contestId) && String(p.index).toUpperCase() === String(problem.problemIndex).toUpperCase()
+        );
+        const stat = (json?.result?.problemStatistics || []).find(
+          (s) => Number(s.contestId) === Number(problem.contestId) && String(s.index).toUpperCase() === String(problem.problemIndex).toUpperCase()
+        );
+        if (found) {
+          cfInfo = {
+            name: found.name,
+            rating: found.rating || problem.rating || null,
+            tags: Array.isArray(found.tags) ? found.tags : [],
+            solvedCount: stat ? stat.solvedCount : null
+          };
+        }
+      }
+    } catch {
+      // ignore CF API errors
+    }
+  }
+
+  let statementHtml = "";
+  let samples = [];
+  let blocked = false;
+  try {
+    const res = await httpsRequest(targetUrl, {
+      headers: { Accept: "text/html,application/xhtml+xml", Referer: "https://codeforces.com/" },
+      timeout: 10000
+    });
+    if (res.status === 200 && res.text.includes("problem-statement")) {
+      const stmtMatch = /<div class="problem-statement">([\s\S]*?)<\/div>\s*<script/i.exec(res.text);
+      statementHtml = stmtMatch ? stmtMatch[1] : "";
+    } else if (res.status === 403 || res.status === 429 || res.status === 503) {
+      blocked = true;
+    }
+  } catch {
+    // ignore HTTP error
+  }
+
+  const tags = (cfInfo && cfInfo.tags.length ? cfInfo.tags : problem.topicTags) || [];
+  if (!statementHtml) {
+    const rows = [
+      problem.contestId ? `<li><strong>Contest / Index:</strong> ${escapeHtml(`${problem.contestId}${problem.problemIndex || ""}`)}</li>` : "",
+      (cfInfo?.rating || problem.rating) ? `<li><strong>Codeforces Rating:</strong> ${escapeHtml(String(cfInfo?.rating || problem.rating))}</li>` : "",
+      cfInfo?.solvedCount !== null && cfInfo?.solvedCount !== undefined ? `<li><strong>Solved Count:</strong> ${escapeHtml(Number(cfInfo.solvedCount).toLocaleString("en-US"))}</li>` : "",
+      tags.length ? `<li><strong>Tags:</strong> ${escapeHtml(tags.join(", "))}</li>` : ""
+    ].filter(Boolean).join("");
+    const note = blocked
+      ? "Codeforces blocked direct HTML download (HTTP 403 Cloudflare check). Use Open Codeforces above to read the statement in your browser or use CF Pilot / Competitive Companion to import testcases."
+      : "Open Codeforces above to view the full problem statement and examples, or run local stdin tests below.";
+    statementHtml = `<p><strong>${escapeHtml(problem.title)}</strong></p><ul>${rows}</ul><p>${escapeHtml(note)}</p>`;
+  }
+
+  return {
+    platform: "codeforces",
+    slug: String(slug || ""),
+    topicTags: tags,
+    statementHtml,
+    statementText: stripHtmlToText(statementHtml),
+    samples,
+    snippets: {},
+    initialCode: null
+  };
+}
+
 function buildFallbackDetails(problem) {
   const targetUrl = problem.leetcodeUrl || problem.tufUrl || problem.url || "";
   const { platform, slug } = parseUrlInfo(targetUrl);
@@ -419,7 +546,13 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
     }
   }
 
-  const targetUrl = effectiveProblem.leetcodeUrl || effectiveProblem.url || "";
+  const targetUrl =
+    effectiveProblem.leetcodeUrl ||
+    effectiveProblem.gfgUrl ||
+    effectiveProblem.csesUrl ||
+    effectiveProblem.codeforcesUrl ||
+    effectiveProblem.url ||
+    "";
   const { platform, slug } = parseUrlInfo(targetUrl);
   let fetched = null;
 
@@ -428,11 +561,26 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
       fetched = await fetchLeetCodeProblem(slug);
     } else if (platform === "gfg" && slug) {
       fetched = await fetchGfgProblem(slug);
+    } else if (platform === "cses" && targetUrl) {
+      fetched = await fetchCsesProblem(targetUrl, slug);
+    } else if (platform === "codeforces" && targetUrl) {
+      fetched = await fetchCodeforcesProblem(effectiveProblem, targetUrl, slug);
     } else if (effectiveProblem.blogUrl) {
       fetched = await fetchTufBlogProblem(effectiveProblem.blogUrl);
     }
   } catch {
     fetched = null;
+  }
+
+  if (!fetched && effectiveProblem.gfgUrl && platform !== "gfg") {
+    try {
+      const gfgInfo = parseUrlInfo(effectiveProblem.gfgUrl);
+      if (gfgInfo.slug) {
+        fetched = await fetchGfgProblem(gfgInfo.slug);
+      }
+    } catch {
+      fetched = null;
+    }
   }
 
   const details = fetched

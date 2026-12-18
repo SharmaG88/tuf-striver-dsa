@@ -25,7 +25,8 @@
         "youtubeUrl": "https://youtu.be/N0MgLvceX7M",
         "patternTags": [
           "Basic Traversal / Scan"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/set-matrix-zeroes/1"
       },
       {
         "id": "pascals-triangle",
@@ -62,7 +63,8 @@
         "youtubeUrl": "https://youtu.be/JDOXKqF60RQ",
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/next-permutation5226/1"
       },
       {
         "id": "maximum-subarray",
@@ -85,7 +87,8 @@
         "youtubeUrl": "https://youtu.be/AHZpyENo7k4",
         "patternTags": [
           "Basic Traversal / Scan"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/kadanes-algorithm-1587115620/1"
       },
       {
         "id": "sort-colors",
@@ -132,7 +135,8 @@
         "youtubeUrl": "https://youtu.be/excAOvwF_Wk",
         "patternTags": [
           "Stock Trading DP"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/stock-buy-and-sell-1587115621/1"
       }
     ]
   },
@@ -814,7 +818,7 @@
       {
         "id": "n-meetings-in-one-room",
         "title": "N meetings in one room",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1",
         "difficulty": "Medium",
         "topic": "Greedy",
         "topicTags": [
@@ -826,7 +830,8 @@
         "youtubeUrl": "https://youtu.be/mKfhTotEguk?si=2RELeq18mpmIIN3Q",
         "patternTags": [
           "Intervals / Scheduling"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1"
       },
       {
         "id": "minimum-number-of-platforms",
@@ -838,26 +843,32 @@
       {
         "id": "job-sequencing-problem",
         "title": "Job sequencing Problem",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1",
         "difficulty": "Medium",
         "topic": "Greedy",
         "topicTags": [
           "Greedy Algorithms",
-          "Arrays"
+          "Arrays",
+          "Greedy"
         ],
         "tufUrl": "https://takeuforward.org/practice/dsa/job-sequencing-problem?source=strivers-a2z-dsa-sheet",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/job-sequencing-problem",
         "youtubeUrl": "https://youtu.be/QbwltemZbRg?si=wvcemJ5BLPlTRmkG",
         "patternTags": [
           "Greedy Choice"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1"
       },
       {
         "id": "fractional-knapsack-problem",
         "title": "Fractional Knapsack Problem",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1",
         "difficulty": "Medium",
-        "topic": "Greedy"
+        "topic": "Greedy",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1",
+        "topicTags": [
+          "Greedy"
+        ]
       },
       {
         "id": "greedy-algorithm-minimum-coins",
@@ -903,9 +914,13 @@
       {
         "id": "subset-sums",
         "title": "Subset Sums",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/subset-sums2234/1",
         "difficulty": "Medium",
-        "topic": "Recursion"
+        "topic": "Recursion",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/subset-sums2234/1",
+        "topicTags": [
+          "Recursion"
+        ]
       },
       {
         "id": "subset-ii",
@@ -1057,35 +1072,39 @@
       {
         "id": "m-coloring-problem",
         "title": "M Coloring Problem",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1",
         "difficulty": "Medium",
         "topic": "Backtracking",
         "topicTags": [
           "Recursion & Backtracking",
-          "Arrays"
+          "Arrays",
+          "Backtracking"
         ],
         "tufUrl": "https://takeuforward.org/practice/dsa/m-coloring-problem?source=strivers-a2z-dsa-sheet",
         "youtubeUrl": "https://www.youtube.com/watch?v=wuVwUK25Rfc&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=59",
         "patternTags": [
           "Constraint Satisfaction"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1"
       },
       {
         "id": "rat-in-a-maze",
         "title": "Rat in a Maze",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
         "difficulty": "Medium",
         "topic": "Backtracking",
         "topicTags": [
           "Recursion & Backtracking",
-          "Arrays"
+          "Arrays",
+          "Backtracking"
         ],
         "tufUrl": "https://takeuforward.org/practice/dsa/rat-in-a-maze?source=strivers-a2z-dsa-sheet",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-and-backtracking/rat-in-a-maze",
         "youtubeUrl": "https://www.youtube.com/watch?v=bLGZhJlt4y0&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=60",
         "patternTags": [
           "Constraint Satisfaction"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1"
       },
       {
         "id": "word-break",
@@ -1147,7 +1166,8 @@
         "youtubeUrl": "https://youtu.be/Q9wXgdxJq48?si=ScI_0uzJh7yg8nrX",
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/median-in-a-row-wise-sorted-matrix1527/1"
       },
       {
         "id": "single-element-in-a-sorted-array",
@@ -1176,8 +1196,10 @@
         "leetcodeQuestionId": "33",
         "topicTags": [
           "Array",
-          "Binary Search"
-        ]
+          "Binary Search",
+          "Searching"
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/search-in-a-rotated-array4618/1"
       },
       {
         "id": "median-of-two-sorted-arrays",
@@ -1218,14 +1240,18 @@
       {
         "id": "allocate-minimum-number-of-pages",
         "title": "Allocate Minimum Number of Pages",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/allocate-minimum-number-of-pages0937/1",
         "difficulty": "Medium",
-        "topic": "Binary Search"
+        "topic": "Binary Search",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/allocate-minimum-number-of-pages0937/1",
+        "topicTags": [
+          "Searching"
+        ]
       },
       {
         "id": "aggressive-cows",
         "title": "Aggressive Cows",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/aggressive-cows/1",
         "difficulty": "Medium",
         "topic": "Binary Search",
         "topicTags": [
@@ -1237,7 +1263,8 @@
         "youtubeUrl": "https://youtu.be/R_Mfw4ew-Vo",
         "patternTags": [
           "Search on Answer"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/aggressive-cows/1"
       }
     ]
   },
@@ -1273,18 +1300,20 @@
       {
         "id": "maximum-sum-combination",
         "title": "Maximum Sum Combination",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/maximum-sum-combination/1",
         "difficulty": "Medium",
         "topic": "Heaps",
         "topicTags": [
           "Heaps",
-          "Mathematics"
+          "Mathematics",
+          "Arrays"
         ],
         "tufUrl": "https://takeuforward.org/practice/dsa/maximum-sum-combination?source=strivers-a2z-dsa-sheet",
         "patternTags": [
           "Top K Elements",
           "Priority Queue"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/maximum-sum-combination/1"
       },
       {
         "id": "find-median-from-data-stream",
@@ -1327,14 +1356,16 @@
           "Heap (Priority Queue)",
           "Merge Sort",
           "Tournament Sort",
-          "Heaps"
+          "Heaps",
+          "Arrays"
         ],
         "tufUrl": "https://takeuforward.org/practice/dsa/merge-k-sorted-lists?source=strivers-a2z-dsa-sheet",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/merge-k-sorted-linked-lists",
         "patternTags": [
           "K-way Merge",
           "Priority Queue"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/merge-k-sorted-arrays/1"
       },
       {
         "id": "top-k-frequent-elements",
@@ -1491,7 +1522,8 @@
         "youtubeUrl": "https://youtu.be/e7XQLtOQM3I?si=QdcHpTtx6gAHsext",
         "patternTags": [
           "Monotonic Stack / Queue"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/next-larger-element-1587115620/1"
       }
     ]
   },
@@ -1502,7 +1534,7 @@
       {
         "id": "next-smaller-element",
         "title": "Next Smaller Element",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/immediate-smaller-element1142/1",
         "difficulty": "Medium",
         "topic": "Stack & Queue",
         "topicTags": [
@@ -1512,7 +1544,8 @@
         "tufUrl": "https://takeuforward.org/practice/dsa/next-smaller-element?source=strivers-a2z-dsa-sheet",
         "patternTags": [
           "Monotonic Stack / Queue"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/immediate-smaller-element1142/1"
       },
       {
         "id": "lru-cache",
@@ -1536,7 +1569,8 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=z9bJUPxzFOw",
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/lru-cache/1"
       },
       {
         "id": "lfu-cache",
@@ -1652,7 +1686,8 @@
         "youtubeUrl": "https://youtu.be/eay-zoSRkVc?si=deNNe5i38BOAntha",
         "patternTags": [
           "Monotonic Stack / Queue"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/stock-span-problem-1587115621/1"
       },
       {
         "id": "find-max-of-mins-of-every-window-size",
@@ -1682,7 +1717,8 @@
         "youtubeUrl": "https://youtu.be/cEadsbTeze4?si=olXYfOs7l-SEn2zl",
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/the-celebrity-problem/1"
       }
     ]
   },
@@ -1929,7 +1965,8 @@
         "youtubeUrl": "https://youtu.be/lxTGsVXjwvM",
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/inorder-traversal/1"
       },
       {
         "id": "binary-tree-preorder-traversal",
@@ -1952,7 +1989,8 @@
         "youtubeUrl": "https://youtu.be/RlUu72JrOCQ",
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/preorder-traversal/1"
       },
       {
         "id": "binary-tree-postorder-traversal",
@@ -1975,7 +2013,8 @@
         "youtubeUrl": "https://youtu.be/2YBhNLodD8Q",
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/postorder-traversal/1"
       },
       {
         "id": "morris-inorder-traversal",
@@ -2028,9 +2067,13 @@
       {
         "id": "left-view-of-binary-tree",
         "title": "Left View of Binary Tree",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/left-view-of-binary-tree/1",
         "difficulty": "Medium",
-        "topic": "Binary Tree"
+        "topic": "Binary Tree",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/left-view-of-binary-tree/1",
+        "topicTags": [
+          "Tree"
+        ]
       }
     ]
   },
@@ -2069,7 +2112,8 @@
           "Depth-First Search",
           "Breadth-First Search",
           "Binary Tree"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/maximum-depth-of-binary-tree/1"
       },
       {
         "id": "diameter-of-binary-tree",
@@ -2093,7 +2137,8 @@
         "youtubeUrl": "https://youtu.be/Rezetez59Nk",
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/diameter-of-binary-tree/1"
       },
       {
         "id": "balanced-binary-tree",
@@ -2214,7 +2259,8 @@
         "youtubeUrl": "https://youtu.be/WszrfSwMz58",
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/maximum-path-sum-from-any-node/1"
       },
       {
         "id": "construct-binary-tree-from-preorder-and-inorder-traversal",
@@ -2267,7 +2313,8 @@
           "Depth-First Search",
           "Breadth-First Search",
           "Binary Tree"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/symmetric-tree/1"
       },
       {
         "id": "flatten-binary-tree-to-linked-list",
@@ -2293,7 +2340,8 @@
         "youtubeUrl": "https://youtu.be/sWf7k1x9XR4",
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/flatten-binary-tree-to-linked-list/1"
       },
       {
         "id": "children-sum-property",
@@ -2413,16 +2461,18 @@
       {
         "id": "floor-in-a-bst",
         "title": "Floor in a BST",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/floor-in-bst/1",
         "difficulty": "Medium",
-        "topic": "BST"
+        "topic": "BST",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/floor-in-bst/1"
       },
       {
         "id": "ceil-in-a-bst",
         "title": "Ceil in a BST",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/ceil-in-bst/1",
         "difficulty": "Medium",
-        "topic": "BST"
+        "topic": "BST",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/ceil-in-bst/1"
       },
       {
         "id": "kth-smallest-element-in-a-bst",
@@ -2615,13 +2665,15 @@
           "Depth-First Search",
           "Breadth-First Search",
           "Matrix",
-          "Graphs"
+          "Graphs",
+          "Recursion"
         ],
         "tufUrl": "https://takeuforward.org/practice/dsa/flood-fill-algorithm?source=strivers-a2z-dsa-sheet",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/flood-fill-algorithm",
         "patternTags": [
           "Graph DFS / Connected Components"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/flood-fill-algorithm1856/1"
       }
     ]
   },
@@ -2643,43 +2695,65 @@
           "Hash Table",
           "Depth-First Search",
           "Breadth-First Search",
-          "Graph Theory"
-        ]
+          "Graph Theory",
+          "Graph"
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/clone-graph/1"
       },
       {
         "id": "dfs",
         "title": "DFS",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1",
         "difficulty": "Medium",
-        "topic": "Graph"
+        "topic": "Graph",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1",
+        "topicTags": [
+          "Graph"
+        ]
       },
       {
         "id": "bfs",
         "title": "BFS",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/bfs-traversal-of-graph/1",
         "difficulty": "Medium",
-        "topic": "Graph"
+        "topic": "Graph",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/bfs-traversal-of-graph/1",
+        "topicTags": [
+          "Graph"
+        ]
       },
       {
         "id": "detect-cycle-in-undirected-graph-bfs",
         "title": "Detect cycle in undirected graph (BFS)",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1",
         "difficulty": "Medium",
-        "topic": "Graph"
+        "topic": "Graph",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1",
+        "topicTags": [
+          "Graph"
+        ]
       },
       {
         "id": "detect-cycle-in-undirected-graph-dfs",
         "title": "Detect cycle in undirected graph (DFS)",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1",
         "difficulty": "Medium",
-        "topic": "Graph"
+        "topic": "Graph",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1",
+        "topicTags": [
+          "Graph"
+        ]
       },
       {
         "id": "detect-cycle-in-directed-graph-dfs",
         "title": "Detect cycle in directed graph (DFS)",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/detect-cycle-in-a-directed-graph/1",
         "difficulty": "Medium",
-        "topic": "Graph"
+        "topic": "Graph",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/detect-cycle-in-a-directed-graph/1",
+        "topicTags": [
+          "Graph"
+        ]
       },
       {
         "id": "number-of-islands",
@@ -2716,19 +2790,24 @@
       {
         "id": "strongly-connected-components",
         "title": "Strongly Connected Components",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/strongly-connected-component-tarjanss-algo-1587115621/1",
         "difficulty": "Medium",
-        "topic": "Graph"
+        "topic": "Graph",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/strongly-connected-component-tarjanss-algo-1587115621/1",
+        "topicTags": [
+          "Graph"
+        ]
       },
       {
         "id": "dijkstra-s-algorithm",
         "title": "Dijkstra’s Algorithm",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1",
         "difficulty": "Medium",
         "topic": "Graph",
         "topicTags": [
           "Graphs",
-          "Heaps"
+          "Heaps",
+          "Graph"
         ],
         "tufUrl": "https://takeuforward.org/practice/dsa/dijkstra's-algorithm?source=strivers-a2z-dsa-sheet",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/dijkstras-algorithm",
@@ -2736,52 +2815,65 @@
         "patternTags": [
           "Shortest Path",
           "Priority Queue"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1"
       },
       {
         "id": "bellman-ford-algorithm",
         "title": "Bellman-Ford Algorithm",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/distance-from-the-source-bellman-ford-algorithm/1",
         "difficulty": "Medium",
         "topic": "Graph",
         "topicTags": [
-          "Graphs"
+          "Graphs",
+          "Graph"
         ],
         "tufUrl": "https://takeuforward.org/practice/dsa/bellman-ford-algorithm?source=strivers-a2z-dsa-sheet",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/bellman-ford-algorithm",
         "youtubeUrl": "https://youtu.be/0vVofAhAYjc",
         "patternTags": [
           "Shortest Path"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/distance-from-the-source-bellman-ford-algorithm/1"
       },
       {
         "id": "floyd-warshall-algorithm",
         "title": "Floyd Warshall Algorithm",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1",
         "difficulty": "Medium",
         "topic": "Graph",
         "topicTags": [
-          "Graphs"
+          "Graphs",
+          "Graph"
         ],
         "tufUrl": "https://takeuforward.org/practice/dsa/floyd-warshall-algorithm?source=strivers-a2z-dsa-sheet",
         "youtubeUrl": "https://www.youtube.com/watch?v=YbY8cVwWAvw&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=42",
         "patternTags": [
           "Shortest Path"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1"
       },
       {
         "id": "mst-prim-s-algo",
         "title": "MST Prim’s Algo",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/minimum-spanning-tree/1",
         "difficulty": "Medium",
-        "topic": "Graph"
+        "topic": "Graph",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/minimum-spanning-tree/1",
+        "topicTags": [
+          "Graph"
+        ]
       },
       {
         "id": "mst-kruskal-s-algo",
         "title": "MST Kruskal’s Algo",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/minimum-spanning-tree-kruskals-algorithm/1",
         "difficulty": "Medium",
-        "topic": "Graph"
+        "topic": "Graph",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/minimum-spanning-tree-kruskals-algorithm/1",
+        "topicTags": [
+          "Graph"
+        ]
       }
     ]
   },
@@ -2801,8 +2893,10 @@
         "leetcodeQuestionId": "152",
         "topicTags": [
           "Array",
-          "Dynamic Programming"
-        ]
+          "Dynamic Programming",
+          "Arrays"
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/maximum-product-subarray3604/1"
       },
       {
         "id": "longest-increasing-subsequence",
@@ -2827,7 +2921,8 @@
         "patternTags": [
           "LIS / Sequence DP",
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-increasing-subsequence-1587115620/1"
       },
       {
         "id": "longest-common-subsequence",
@@ -2850,14 +2945,19 @@
         "youtubeUrl": "https://youtu.be/-zI4mrF2Pb4",
         "patternTags": [
           "String DP"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-common-subsequence-1587115620/1"
       },
       {
         "id": "0-1-knapsack",
         "title": "0-1 Knapsack",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1",
         "difficulty": "Medium",
-        "topic": "DP"
+        "topic": "DP",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1",
+        "topicTags": [
+          "Dynamic Programming"
+        ]
       },
       {
         "id": "edit-distance",
@@ -2878,23 +2978,26 @@
         "youtubeUrl": "https://youtu.be/fJaKO8FbDdo",
         "patternTags": [
           "String DP"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/edit-distance3702/1"
       },
       {
         "id": "matrix-chain-multiplication",
         "title": "Matrix Chain Multiplication",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/matrix-chain-multiplication0303/1",
         "difficulty": "Medium",
         "topic": "DP",
         "topicTags": [
           "Dynamic Programming",
-          "Arrays"
+          "Arrays",
+          "Matrix"
         ],
         "tufUrl": "https://takeuforward.org/practice/dsa/matrix-chain-multiplication?source=strivers-a2z-dsa-sheet",
         "youtubeUrl": "https://youtu.be/vRVfmbCFW7Y",
         "patternTags": [
           "Interval / Partition DP"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/matrix-chain-multiplication0303/1"
       }
     ]
   },
@@ -2955,16 +3058,24 @@
       {
         "id": "rod-cutting",
         "title": "Rod Cutting",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/rod-cutting0840/1",
         "difficulty": "Medium",
-        "topic": "DP"
+        "topic": "DP",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/rod-cutting0840/1",
+        "topicTags": [
+          "Arrays"
+        ]
       },
       {
         "id": "egg-dropping",
         "title": "Egg Dropping",
-        "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+        "url": "https://www.geeksforgeeks.org/problems/egg-dropping-puzzle-1587115620/1",
         "difficulty": "Medium",
-        "topic": "DP"
+        "topic": "DP",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/egg-dropping-puzzle-1587115620/1",
+        "topicTags": [
+          "Dynamic Programming"
+        ]
       },
       {
         "id": "word-break",
@@ -3030,7 +3141,8 @@
           "String",
           "Design",
           "Trie"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/trie-insert-and-search0651/1"
       },
       {
         "id": "implement-trie-2",
@@ -3088,13 +3200,15 @@
           "Array",
           "Backtracking",
           "Bit Manipulation",
-          "Recursion & Backtracking"
+          "Recursion & Backtracking",
+          "Bit Magic"
         ],
         "tufUrl": "https://takeuforward.org/practice/dsa/power-set?source=strivers-a2z-dsa-sheet",
         "youtubeUrl": "https://www.youtube.com/watch?v=b7AYbpM5YrE&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=67",
         "patternTags": [
           "Subsets"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/power-set4302/1"
       },
       {
         "id": "maximum-xor-of-two-numbers-in-an-array",
@@ -3112,14 +3226,16 @@
           "Bit Manipulation",
           "Trie",
           "Tries",
-          "Hashing"
+          "Hashing",
+          "Bit Magic"
         ],
         "tufUrl": "https://takeuforward.org/practice/dsa/maximum-xor-of-two-numbers-in-an-array?source=strivers-a2z-dsa-sheet",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/tries/maximum-xor-of-two-numbers-in-an-array",
         "youtubeUrl": "https://www.youtube.com/watch?v=EIhAwfHubE8&list=PLgUwDviBIf0pcIDCZnxhv0LkHf5KzG9zp&index=6",
         "patternTags": [
           "Bitwise XOR"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/maximum-xor-of-two-numbers-in-an-array/1"
       },
       {
         "id": "maximum-xor-with-an-element-from-array",
@@ -3135,7 +3251,8 @@
           "Array",
           "Bit Manipulation",
           "Trie"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/maximum-xor-with-an-element-from-array/1"
       }
     ]
   }

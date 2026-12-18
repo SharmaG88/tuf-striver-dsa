@@ -1153,7 +1153,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "5 min",
-            "url": "https://takeuforward.org/practice/dsa/lcm-of-two-numbers?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/lcm-of-two-numbers/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/lcm-of-two-numbers?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/lcm-of-two-numbers",
@@ -1166,7 +1166,8 @@
             ],
             "patternTags": [
               "Number Theory"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/lcm-of-two-numbers/1"
           },
           {
             "id": "divisors-of-a-number",
@@ -1271,7 +1272,7 @@
             "difficulty": "Easy",
             "itemType": "practice",
             "duration": "14 min",
-            "url": "https://takeuforward.org/practice/dsa/reverse-an-array?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/reverse-an-array/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/reverse-an-array?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -1285,7 +1286,8 @@
             ],
             "patternTags": [
               "Simulation / Implementation"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/reverse-an-array/1"
           }
         ]
       },
@@ -1517,7 +1519,8 @@
             ],
             "leetcodeSlug": "isomorphic-strings",
             "leetcodeId": "205",
-            "leetcodeQuestionId": "205"
+            "leetcodeQuestionId": "205",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/isomorphic-strings-1587115620/1"
           },
           {
             "id": "rotate-string",
@@ -3000,7 +3003,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "5 min",
-        "url": "https://takeuforward.org/practice/dsa/lcm-of-two-numbers?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/lcm-of-two-numbers/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/lcm-of-two-numbers?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/lcm-of-two-numbers",
@@ -3013,7 +3016,8 @@
         ],
         "patternTags": [
           "Number Theory"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/lcm-of-two-numbers/1"
       },
       {
         "id": "divisors-of-a-number",
@@ -3111,7 +3115,7 @@
         "difficulty": "Easy",
         "itemType": "practice",
         "duration": "14 min",
-        "url": "https://takeuforward.org/practice/dsa/reverse-an-array?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/reverse-an-array/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/reverse-an-array?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -3125,7 +3129,8 @@
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/reverse-an-array/1"
       },
       {
         "id": "highest-occurring-element-in-an-array",
@@ -3343,7 +3348,8 @@
         ],
         "leetcodeSlug": "isomorphic-strings",
         "leetcodeId": "205",
-        "leetcodeQuestionId": "205"
+        "leetcodeQuestionId": "205",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/isomorphic-strings-1587115620/1"
       },
       {
         "id": "rotate-string",
@@ -3739,7 +3745,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "15 min",
-            "url": "https://takeuforward.org/practice/dsa/selection-sort?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/selection-sort/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/selection-sort?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sorting/selection-sort-algorithm",
@@ -3753,7 +3759,8 @@
             ],
             "patternTags": [
               "Sort and Scan"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/selection-sort/1"
           },
           {
             "id": "bubble-sort",
@@ -3762,7 +3769,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "14 min",
-            "url": "https://takeuforward.org/practice/dsa/bubble-sort?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/bubble-sort/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/bubble-sort?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sorting/bubble-sort-algorithm",
@@ -3776,7 +3783,8 @@
             ],
             "patternTags": [
               "Sort and Scan"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/bubble-sort/1"
           },
           {
             "id": "insertion-sorting",
@@ -3906,7 +3914,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "15 min",
-        "url": "https://takeuforward.org/practice/dsa/selection-sort?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/selection-sort/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/selection-sort?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sorting/selection-sort-algorithm",
@@ -3920,7 +3928,8 @@
         ],
         "patternTags": [
           "Sort and Scan"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/selection-sort/1"
       },
       {
         "id": "bubble-sort",
@@ -3929,7 +3938,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "14 min",
-        "url": "https://takeuforward.org/practice/dsa/bubble-sort?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/bubble-sort/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/bubble-sort?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sorting/bubble-sort-algorithm",
@@ -3943,7 +3952,8 @@
         ],
         "patternTags": [
           "Sort and Scan"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/bubble-sort/1"
       },
       {
         "id": "insertion-sorting",
@@ -4321,7 +4331,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "16 min",
-            "url": "https://takeuforward.org/practice/dsa/union-of-two-sorted-arrays?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/union-of-two-sorted-arrays-1587115621/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/union-of-two-sorted-arrays?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/union-of-two-sorted-arrays",
@@ -4334,7 +4344,8 @@
             ],
             "patternTags": [
               "Two Pointer"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/union-of-two-sorted-arrays-1587115621/1"
           },
           {
             "id": "intersection-of-two-sorted-arrays",
@@ -4364,7 +4375,8 @@
             ],
             "leetcodeSlug": "intersection-of-two-arrays",
             "leetcodeId": "349",
-            "leetcodeQuestionId": "349"
+            "leetcodeQuestionId": "349",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/intersection-of-two-sorted-arrays-with-duplicate-elements/1"
           }
         ]
       },
@@ -4627,7 +4639,8 @@
             ],
             "leetcodeSlug": "set-matrix-zeroes",
             "leetcodeId": "73",
-            "leetcodeQuestionId": "73"
+            "leetcodeQuestionId": "73",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/set-matrix-zeroes/1"
           },
           {
             "id": "two-sum",
@@ -4771,7 +4784,8 @@
             ],
             "leetcodeSlug": "maximum-subarray",
             "leetcodeId": "53",
-            "leetcodeQuestionId": "53"
+            "leetcodeQuestionId": "53",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/kadanes-algorithm-1587115620/1"
           },
           {
             "id": "next-permutation",
@@ -4798,7 +4812,8 @@
             ],
             "leetcodeSlug": "next-permutation",
             "leetcodeId": "31",
-            "leetcodeQuestionId": "31"
+            "leetcodeQuestionId": "31",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/next-permutation5226/1"
           }
         ]
       },
@@ -4875,7 +4890,7 @@
             "difficulty": "Hard",
             "itemType": "practice",
             "duration": "23 min",
-            "url": "https://takeuforward.org/practice/dsa/count-inversions?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/count-inversions?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sorting/count-inversions-in-an-array-using-merge-sort",
@@ -4888,7 +4903,8 @@
             ],
             "patternTags": [
               "Divide and Conquer"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1"
           },
           {
             "id": "reverse-pairs",
@@ -5248,7 +5264,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "16 min",
-        "url": "https://takeuforward.org/practice/dsa/union-of-two-sorted-arrays?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/union-of-two-sorted-arrays-1587115621/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/union-of-two-sorted-arrays?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/union-of-two-sorted-arrays",
@@ -5261,7 +5277,8 @@
         ],
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/union-of-two-sorted-arrays-1587115621/1"
       },
       {
         "id": "intersection-of-two-sorted-arrays",
@@ -5291,7 +5308,8 @@
         ],
         "leetcodeSlug": "intersection-of-two-arrays",
         "leetcodeId": "349",
-        "leetcodeQuestionId": "349"
+        "leetcodeQuestionId": "349",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/intersection-of-two-sorted-arrays-with-duplicate-elements/1"
       },
       {
         "id": "majority-element-i",
@@ -5547,7 +5565,8 @@
         ],
         "leetcodeSlug": "set-matrix-zeroes",
         "leetcodeId": "73",
-        "leetcodeQuestionId": "73"
+        "leetcodeQuestionId": "73",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/set-matrix-zeroes/1"
       },
       {
         "id": "two-sum",
@@ -5691,7 +5710,8 @@
         ],
         "leetcodeSlug": "maximum-subarray",
         "leetcodeId": "53",
-        "leetcodeQuestionId": "53"
+        "leetcodeQuestionId": "53",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/kadanes-algorithm-1587115620/1"
       },
       {
         "id": "next-permutation",
@@ -5718,7 +5738,8 @@
         ],
         "leetcodeSlug": "next-permutation",
         "leetcodeId": "31",
-        "leetcodeQuestionId": "31"
+        "leetcodeQuestionId": "31",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/next-permutation5226/1"
       },
       {
         "id": "majority-element-ii",
@@ -5788,7 +5809,7 @@
         "difficulty": "Hard",
         "itemType": "practice",
         "duration": "23 min",
-        "url": "https://takeuforward.org/practice/dsa/count-inversions?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/count-inversions?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sorting/count-inversions-in-an-array-using-merge-sort",
@@ -5801,7 +5822,8 @@
         ],
         "patternTags": [
           "Divide and Conquer"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1"
       },
       {
         "id": "reverse-pairs",
@@ -6004,7 +6026,8 @@
             ],
             "leetcodeSlug": "maximum-size-subarray-sum-equals-k",
             "leetcodeId": "325",
-            "leetcodeQuestionId": "325"
+            "leetcodeQuestionId": "325",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-sub-array-with-sum-k0809/1"
           },
           {
             "id": "largest-subarray-with-sum-0",
@@ -6071,7 +6094,7 @@
             "difficulty": "Hard",
             "itemType": "practice",
             "duration": "23 min",
-            "url": "https://takeuforward.org/practice/dsa/count-subarrays-with-given-xor-k?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/count-subarray-with-given-xor/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/count-subarrays-with-given-xor-k?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/count-subarrays-with-a-given-xor-k",
@@ -6082,11 +6105,13 @@
             "topicTags": [
               "Hashing",
               "Bit Manipulation",
-              "Arrays"
+              "Arrays",
+              "Bit Magic"
             ],
             "patternTags": [
               "Bitwise XOR"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/count-subarray-with-given-xor/1"
           }
         ]
       },
@@ -6192,7 +6217,8 @@
         ],
         "leetcodeSlug": "maximum-size-subarray-sum-equals-k",
         "leetcodeId": "325",
-        "leetcodeQuestionId": "325"
+        "leetcodeQuestionId": "325",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-sub-array-with-sum-k0809/1"
       },
       {
         "id": "largest-subarray-with-sum-0",
@@ -6259,7 +6285,7 @@
         "difficulty": "Hard",
         "itemType": "practice",
         "duration": "23 min",
-        "url": "https://takeuforward.org/practice/dsa/count-subarrays-with-given-xor-k?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/count-subarray-with-given-xor/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/count-subarrays-with-given-xor-k?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/count-subarrays-with-a-given-xor-k",
@@ -6270,11 +6296,13 @@
         "topicTags": [
           "Hashing",
           "Bit Manipulation",
-          "Arrays"
+          "Arrays",
+          "Bit Magic"
         ],
         "patternTags": [
           "Bitwise XOR"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/count-subarray-with-given-xor/1"
       },
       {
         "id": "hashing-contest",
@@ -6340,7 +6368,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "16 min",
-            "url": "https://takeuforward.org/practice/dsa/lower-bound-?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/floor-in-a-sorted-array-1587115620/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/lower-bound-?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search/lower-bound-in-sorted-array",
@@ -6350,11 +6378,13 @@
             "topic": "Fundamentals",
             "topicTags": [
               "Binary Search",
-              "Arrays"
+              "Arrays",
+              "Searching"
             ],
             "patternTags": [
               "Lower Bound / Upper Bound"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/floor-in-a-sorted-array-1587115620/1"
           },
           {
             "id": "upper-bound",
@@ -6363,7 +6393,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "4 min",
-            "url": "https://takeuforward.org/practice/dsa/upper-bound?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/ceil-the-floor2802/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/upper-bound?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search/upper-bound-in-sorted-array",
@@ -6377,7 +6407,8 @@
             ],
             "patternTags": [
               "Lower Bound / Upper Bound"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/ceil-the-floor2802/1"
           }
         ]
       },
@@ -6659,7 +6690,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "20 min",
-            "url": "https://takeuforward.org/practice/dsa/find-nth-root-of-a-number?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/find-nth-root-of-m5843/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/find-nth-root-of-a-number?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -6669,11 +6700,13 @@
             "topic": "On answers",
             "topicTags": [
               "Binary Search",
-              "Arrays"
+              "Arrays",
+              "Mathematics"
             ],
             "patternTags": [
               "Search on Answer"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/find-nth-root-of-m5843/1"
           },
           {
             "id": "find-the-smallest-divisor",
@@ -6727,7 +6760,8 @@
             ],
             "leetcodeSlug": "koko-eating-bananas",
             "leetcodeId": "875",
-            "leetcodeQuestionId": "907"
+            "leetcodeQuestionId": "907",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/koko-eating-bananas/1"
           },
           {
             "id": "minimum-days-to-make-m-bouquets",
@@ -6754,7 +6788,8 @@
             ],
             "leetcodeSlug": "minimum-number-of-days-to-make-m-bouquets",
             "leetcodeId": "1482",
-            "leetcodeQuestionId": "1605"
+            "leetcodeQuestionId": "1605",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/minimum-days-to-make-m-bouquets/1"
           },
           {
             "id": "capacity-to-ship-packages-within-d-days",
@@ -6854,7 +6889,7 @@
             "difficulty": "Hard",
             "itemType": "practice",
             "duration": "26 min",
-            "url": "https://takeuforward.org/practice/dsa/aggressive-cows?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/aggressive-cows/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/aggressive-cows?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search/aggressive-cows",
@@ -6868,7 +6903,8 @@
             ],
             "patternTags": [
               "Search on Answer"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/aggressive-cows/1"
           },
           {
             "id": "book-allocation-problem",
@@ -6891,14 +6927,16 @@
               "Dynamic Programming",
               "Greedy",
               "Prefix Sum",
-              "Arrays"
+              "Arrays",
+              "Searching"
             ],
             "patternTags": [
               "Search on Answer"
             ],
             "leetcodeSlug": "split-array-largest-sum",
             "leetcodeId": "410",
-            "leetcodeQuestionId": "410"
+            "leetcodeQuestionId": "410",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/allocate-minimum-number-of-pages0937/1"
           },
           {
             "id": "find-peak-element",
@@ -6962,7 +7000,7 @@
             "difficulty": "Hard",
             "itemType": "practice",
             "duration": "10 min",
-            "url": "https://takeuforward.org/practice/dsa/kth-element-of-2-sorted-arrays?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/k-th-element-of-two-sorted-array1317/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/kth-element-of-2-sorted-arrays?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/kth-element-of-two-sorted-arrays",
@@ -6976,7 +7014,8 @@
             ],
             "patternTags": [
               "Lower Bound / Upper Bound"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/k-th-element-of-two-sorted-array1317/1"
           },
           {
             "id": "minimise-max-distance-to-gas-stations",
@@ -7033,7 +7072,8 @@
             ],
             "leetcodeSlug": "split-array-largest-sum",
             "leetcodeId": "410",
-            "leetcodeQuestionId": "410"
+            "leetcodeQuestionId": "410",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/split-array-largest-sum--141634/1"
           }
         ]
       },
@@ -7181,7 +7221,8 @@
             ],
             "leetcodeSlug": "median-of-a-row-wise-sorted-matrix",
             "leetcodeId": "2387",
-            "leetcodeQuestionId": "2522"
+            "leetcodeQuestionId": "2522",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/median-in-a-row-wise-sorted-matrix1527/1"
           }
         ]
       },
@@ -7246,7 +7287,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "16 min",
-        "url": "https://takeuforward.org/practice/dsa/lower-bound-?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/floor-in-a-sorted-array-1587115620/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/lower-bound-?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search/lower-bound-in-sorted-array",
@@ -7256,11 +7297,13 @@
         "topic": "Fundamentals",
         "topicTags": [
           "Binary Search",
-          "Arrays"
+          "Arrays",
+          "Searching"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/floor-in-a-sorted-array-1587115620/1"
       },
       {
         "id": "upper-bound",
@@ -7269,7 +7312,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "4 min",
-        "url": "https://takeuforward.org/practice/dsa/upper-bound?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/ceil-the-floor2802/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/upper-bound?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search/upper-bound-in-sorted-array",
@@ -7283,7 +7326,8 @@
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/ceil-the-floor2802/1"
       },
       {
         "id": "search-insert-position",
@@ -7551,7 +7595,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "20 min",
-        "url": "https://takeuforward.org/practice/dsa/find-nth-root-of-a-number?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/find-nth-root-of-m5843/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/find-nth-root-of-a-number?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -7561,11 +7605,13 @@
         "topic": "On answers",
         "topicTags": [
           "Binary Search",
-          "Arrays"
+          "Arrays",
+          "Mathematics"
         ],
         "patternTags": [
           "Search on Answer"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/find-nth-root-of-m5843/1"
       },
       {
         "id": "find-the-smallest-divisor",
@@ -7619,7 +7665,8 @@
         ],
         "leetcodeSlug": "koko-eating-bananas",
         "leetcodeId": "875",
-        "leetcodeQuestionId": "907"
+        "leetcodeQuestionId": "907",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/koko-eating-bananas/1"
       },
       {
         "id": "minimum-days-to-make-m-bouquets",
@@ -7646,7 +7693,8 @@
         ],
         "leetcodeSlug": "minimum-number-of-days-to-make-m-bouquets",
         "leetcodeId": "1482",
-        "leetcodeQuestionId": "1605"
+        "leetcodeQuestionId": "1605",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/minimum-days-to-make-m-bouquets/1"
       },
       {
         "id": "capacity-to-ship-packages-within-d-days",
@@ -7739,7 +7787,7 @@
         "difficulty": "Hard",
         "itemType": "practice",
         "duration": "26 min",
-        "url": "https://takeuforward.org/practice/dsa/aggressive-cows?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/aggressive-cows/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/aggressive-cows?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search/aggressive-cows",
@@ -7753,7 +7801,8 @@
         ],
         "patternTags": [
           "Search on Answer"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/aggressive-cows/1"
       },
       {
         "id": "book-allocation-problem",
@@ -7776,14 +7825,16 @@
           "Dynamic Programming",
           "Greedy",
           "Prefix Sum",
-          "Arrays"
+          "Arrays",
+          "Searching"
         ],
         "patternTags": [
           "Search on Answer"
         ],
         "leetcodeSlug": "split-array-largest-sum",
         "leetcodeId": "410",
-        "leetcodeQuestionId": "410"
+        "leetcodeQuestionId": "410",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/allocate-minimum-number-of-pages0937/1"
       },
       {
         "id": "find-peak-element",
@@ -7847,7 +7898,7 @@
         "difficulty": "Hard",
         "itemType": "practice",
         "duration": "10 min",
-        "url": "https://takeuforward.org/practice/dsa/kth-element-of-2-sorted-arrays?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/k-th-element-of-two-sorted-array1317/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/kth-element-of-2-sorted-arrays?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/kth-element-of-two-sorted-arrays",
@@ -7861,7 +7912,8 @@
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/k-th-element-of-two-sorted-array1317/1"
       },
       {
         "id": "minimise-max-distance-to-gas-stations",
@@ -7918,7 +7970,8 @@
         ],
         "leetcodeSlug": "split-array-largest-sum",
         "leetcodeId": "410",
-        "leetcodeQuestionId": "410"
+        "leetcodeQuestionId": "410",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/split-array-largest-sum--141634/1"
       },
       {
         "id": "find-row-with-maximum-1's",
@@ -8059,7 +8112,8 @@
         ],
         "leetcodeSlug": "median-of-a-row-wise-sorted-matrix",
         "leetcodeId": "2387",
-        "leetcodeQuestionId": "2522"
+        "leetcodeQuestionId": "2522",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/median-in-a-row-wise-sorted-matrix1527/1"
       },
       {
         "id": "binary-search-contest",
@@ -8184,7 +8238,8 @@
             ],
             "leetcodeSlug": "roman-to-integer",
             "leetcodeId": "13",
-            "leetcodeQuestionId": "13"
+            "leetcodeQuestionId": "13",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/roman-number-to-integer3201/1"
           },
           {
             "id": "string-to-integer-atoi",
@@ -8266,7 +8321,8 @@
             ],
             "leetcodeSlug": "longest-palindromic-substring",
             "leetcodeId": "5",
-            "leetcodeQuestionId": "5"
+            "leetcodeQuestionId": "5",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-palindrome-in-a-string1956/1"
           },
           {
             "id": "sum-of-beauty-of-all-substrings",
@@ -8295,7 +8351,8 @@
             ],
             "leetcodeSlug": "sum-of-beauty-of-all-substrings",
             "leetcodeId": "1781",
-            "leetcodeQuestionId": "1890"
+            "leetcodeQuestionId": "1890",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/sum-of-beauty-of-all-substrings-1662962118/1"
           }
         ]
       }
@@ -8387,7 +8444,8 @@
         ],
         "leetcodeSlug": "roman-to-integer",
         "leetcodeId": "13",
-        "leetcodeQuestionId": "13"
+        "leetcodeQuestionId": "13",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/roman-number-to-integer3201/1"
       },
       {
         "id": "string-to-integer-atoi",
@@ -8462,7 +8520,8 @@
         ],
         "leetcodeSlug": "longest-palindromic-substring",
         "leetcodeId": "5",
-        "leetcodeQuestionId": "5"
+        "leetcodeQuestionId": "5",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-palindrome-in-a-string1956/1"
       },
       {
         "id": "sum-of-beauty-of-all-substrings",
@@ -8491,7 +8550,8 @@
         ],
         "leetcodeSlug": "sum-of-beauty-of-all-substrings",
         "leetcodeId": "1781",
-        "leetcodeQuestionId": "1890"
+        "leetcodeQuestionId": "1890",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/sum-of-beauty-of-all-substrings-1662962118/1"
       }
     ]
   },
@@ -8561,7 +8621,8 @@
             ],
             "leetcodeSlug": "generate-parentheses",
             "leetcodeId": "22",
-            "leetcodeQuestionId": "22"
+            "leetcodeQuestionId": "22",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/generate-all-possible-parentheses/1"
           },
           {
             "id": "power-set",
@@ -8582,14 +8643,16 @@
               "Array",
               "Backtracking",
               "Bit Manipulation",
-              "Recursion & Backtracking"
+              "Recursion & Backtracking",
+              "Bit Magic"
             ],
             "patternTags": [
               "Subsets"
             ],
             "leetcodeSlug": "subsets",
             "leetcodeId": "78",
-            "leetcodeQuestionId": "78"
+            "leetcodeQuestionId": "78",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/power-set4302/1"
           },
           {
             "id": "count-good-numbers",
@@ -8617,7 +8680,8 @@
             ],
             "leetcodeSlug": "count-good-numbers",
             "leetcodeId": "1922",
-            "leetcodeQuestionId": "2050"
+            "leetcodeQuestionId": "2050",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/count-good-numbers/1"
           },
           {
             "id": "reverse-a-stack",
@@ -8626,7 +8690,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "",
-            "url": "https://takeuforward.org/practice/dsa/reverse-a-stack?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/reverse-a-stack/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/reverse-a-stack?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -8635,11 +8699,13 @@
             "isTrial": false,
             "topic": "Implementation Problems",
             "topicTags": [
-              "Recursion & Backtracking"
+              "Recursion & Backtracking",
+              "Recursion"
             ],
             "patternTags": [
               "Simulation / Implementation"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/reverse-a-stack/1"
           }
         ]
       },
@@ -8673,7 +8739,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "23 min",
-            "url": "https://takeuforward.org/practice/dsa/check-if-there-exists-a-subsequence-with-sum-k?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/check-if-there-exists-a-subsequence-with-sum-k/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/check-if-there-exists-a-subsequence-with-sum-k?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -8682,11 +8748,13 @@
             "isTrial": false,
             "topic": "Subsequence Pattern Problems",
             "topicTags": [
-              "Recursion & Backtracking"
+              "Recursion & Backtracking",
+              "Dynamic Programming"
             ],
             "patternTags": [
               "Subsets"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/check-if-there-exists-a-subsequence-with-sum-k/1"
           },
           {
             "id": "count-all-subsequences-with-sum-k",
@@ -8978,14 +9046,16 @@
               "Matrix",
               "Recursion & Backtracking",
               "Strings",
-              "Arrays"
+              "Arrays",
+              "Graph"
             ],
             "patternTags": [
               "Constraint Satisfaction"
             ],
             "leetcodeSlug": "word-search",
             "leetcodeId": "79",
-            "leetcodeQuestionId": "79"
+            "leetcodeQuestionId": "79",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/word-search/1"
           },
           {
             "id": "n-queen",
@@ -9023,7 +9093,7 @@
             "difficulty": "Hard",
             "itemType": "practice",
             "duration": "19 min",
-            "url": "https://takeuforward.org/practice/dsa/rat-in-a-maze?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/rat-in-a-maze?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-and-backtracking/rat-in-a-maze",
@@ -9033,11 +9103,13 @@
             "topic": "FAQs (Hard)",
             "topicTags": [
               "Recursion & Backtracking",
-              "Arrays"
+              "Arrays",
+              "Backtracking"
             ],
             "patternTags": [
               "Constraint Satisfaction"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1"
           },
           {
             "id": "m-coloring-problem",
@@ -9046,7 +9118,7 @@
             "difficulty": "Hard",
             "itemType": "practice",
             "duration": "22 min",
-            "url": "https://takeuforward.org/practice/dsa/m-coloring-problem?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/m-coloring-problem?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -9056,11 +9128,13 @@
             "topic": "FAQs (Hard)",
             "topicTags": [
               "Recursion & Backtracking",
-              "Arrays"
+              "Arrays",
+              "Backtracking"
             ],
             "patternTags": [
               "Constraint Satisfaction"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1"
           },
           {
             "id": "sudoko-solver",
@@ -9124,7 +9198,8 @@
             ],
             "leetcodeSlug": "expression-add-operators",
             "leetcodeId": "282",
-            "leetcodeQuestionId": "282"
+            "leetcodeQuestionId": "282",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/expression-add-operators/1"
           }
         ]
       },
@@ -9211,7 +9286,8 @@
         ],
         "leetcodeSlug": "generate-parentheses",
         "leetcodeId": "22",
-        "leetcodeQuestionId": "22"
+        "leetcodeQuestionId": "22",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/generate-all-possible-parentheses/1"
       },
       {
         "id": "power-set",
@@ -9232,14 +9308,16 @@
           "Array",
           "Backtracking",
           "Bit Manipulation",
-          "Recursion & Backtracking"
+          "Recursion & Backtracking",
+          "Bit Magic"
         ],
         "patternTags": [
           "Subsets"
         ],
         "leetcodeSlug": "subsets",
         "leetcodeId": "78",
-        "leetcodeQuestionId": "78"
+        "leetcodeQuestionId": "78",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/power-set4302/1"
       },
       {
         "id": "count-good-numbers",
@@ -9267,7 +9345,8 @@
         ],
         "leetcodeSlug": "count-good-numbers",
         "leetcodeId": "1922",
-        "leetcodeQuestionId": "2050"
+        "leetcodeQuestionId": "2050",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/count-good-numbers/1"
       },
       {
         "id": "reverse-a-stack",
@@ -9276,7 +9355,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "",
-        "url": "https://takeuforward.org/practice/dsa/reverse-a-stack?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/reverse-a-stack/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/reverse-a-stack?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -9285,11 +9364,13 @@
         "isTrial": false,
         "topic": "Implementation Problems",
         "topicTags": [
-          "Recursion & Backtracking"
+          "Recursion & Backtracking",
+          "Recursion"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/reverse-a-stack/1"
       },
       {
         "id": "learn-all-patterns-of-subsequences",
@@ -9316,7 +9397,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "23 min",
-        "url": "https://takeuforward.org/practice/dsa/check-if-there-exists-a-subsequence-with-sum-k?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/check-if-there-exists-a-subsequence-with-sum-k/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/check-if-there-exists-a-subsequence-with-sum-k?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -9325,11 +9406,13 @@
         "isTrial": false,
         "topic": "Subsequence Pattern Problems",
         "topicTags": [
-          "Recursion & Backtracking"
+          "Recursion & Backtracking",
+          "Dynamic Programming"
         ],
         "patternTags": [
           "Subsets"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/check-if-there-exists-a-subsequence-with-sum-k/1"
       },
       {
         "id": "count-all-subsequences-with-sum-k",
@@ -9600,14 +9683,16 @@
           "Matrix",
           "Recursion & Backtracking",
           "Strings",
-          "Arrays"
+          "Arrays",
+          "Graph"
         ],
         "patternTags": [
           "Constraint Satisfaction"
         ],
         "leetcodeSlug": "word-search",
         "leetcodeId": "79",
-        "leetcodeQuestionId": "79"
+        "leetcodeQuestionId": "79",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/word-search/1"
       },
       {
         "id": "n-queen",
@@ -9645,7 +9730,7 @@
         "difficulty": "Hard",
         "itemType": "practice",
         "duration": "19 min",
-        "url": "https://takeuforward.org/practice/dsa/rat-in-a-maze?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/rat-in-a-maze?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-and-backtracking/rat-in-a-maze",
@@ -9655,11 +9740,13 @@
         "topic": "FAQs (Hard)",
         "topicTags": [
           "Recursion & Backtracking",
-          "Arrays"
+          "Arrays",
+          "Backtracking"
         ],
         "patternTags": [
           "Constraint Satisfaction"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1"
       },
       {
         "id": "m-coloring-problem",
@@ -9668,7 +9755,7 @@
         "difficulty": "Hard",
         "itemType": "practice",
         "duration": "22 min",
-        "url": "https://takeuforward.org/practice/dsa/m-coloring-problem?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/m-coloring-problem?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -9678,11 +9765,13 @@
         "topic": "FAQs (Hard)",
         "topicTags": [
           "Recursion & Backtracking",
-          "Arrays"
+          "Arrays",
+          "Backtracking"
         ],
         "patternTags": [
           "Constraint Satisfaction"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1"
       },
       {
         "id": "sudoko-solver",
@@ -9746,7 +9835,8 @@
         ],
         "leetcodeSlug": "expression-add-operators",
         "leetcodeId": "282",
-        "leetcodeQuestionId": "282"
+        "leetcodeQuestionId": "282",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/expression-add-operators/1"
       },
       {
         "id": "recursion-contest",
@@ -10063,7 +10153,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "",
-            "url": "https://takeuforward.org/practice/dsa/search-in-linked-list?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/search-in-linked-list-1664434326/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/search-in-linked-list?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -10076,7 +10166,8 @@
             ],
             "patternTags": [
               "Simulation / Implementation"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/search-in-linked-list-1664434326/1"
           }
         ]
       },
@@ -10945,7 +11036,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "",
-            "url": "https://takeuforward.org/practice/dsa/find-pairs-with-given-sum-in-doubly-linked-list?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/find-pairs-with-given-sum-in-doubly-linked-list/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/find-pairs-with-given-sum-in-doubly-linked-list?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/find-pairs-with-given-sum-in-doubly-linked-list",
@@ -10954,11 +11045,13 @@
             "isTrial": false,
             "topic": "FAQS (DLL)",
             "topicTags": [
-              "Linked List"
+              "Linked List",
+              "Two Pointers"
             ],
             "patternTags": [
               "Two Pointer"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/find-pairs-with-given-sum-in-doubly-linked-list/1"
           }
         ]
       },
@@ -11274,7 +11367,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "",
-        "url": "https://takeuforward.org/practice/dsa/search-in-linked-list?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/search-in-linked-list-1664434326/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/search-in-linked-list?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -11287,7 +11380,8 @@
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/search-in-linked-list-1664434326/1"
       },
       {
         "id": "introduction-to-doubly-ll",
@@ -12121,7 +12215,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "",
-        "url": "https://takeuforward.org/practice/dsa/find-pairs-with-given-sum-in-doubly-linked-list?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/find-pairs-with-given-sum-in-doubly-linked-list/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/find-pairs-with-given-sum-in-doubly-linked-list?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/find-pairs-with-given-sum-in-doubly-linked-list",
@@ -12130,11 +12224,13 @@
         "isTrial": false,
         "topic": "FAQS (DLL)",
         "topicTags": [
-          "Linked List"
+          "Linked List",
+          "Two Pointers"
         ],
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/find-pairs-with-given-sum-in-doubly-linked-list/1"
       },
       {
         "id": "linked-list-contest",
@@ -12981,7 +13077,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "",
-            "url": "https://takeuforward.org/practice/dsa/fractional-knapsack?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/fractional-knapsack?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -12991,11 +13087,13 @@
             "topic": "Easy",
             "topicTags": [
               "Greedy Algorithms",
-              "Mathematics"
+              "Mathematics",
+              "Greedy"
             ],
             "patternTags": [
               "Greedy Choice"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1"
           },
           {
             "id": "jump-game---i",
@@ -13040,7 +13138,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "7 min",
-            "url": "https://takeuforward.org/practice/dsa/shortest-job-first?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/shortest-job-first/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/shortest-job-first?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -13050,11 +13148,13 @@
             "topic": "Scheduling and Interval Problems",
             "topicTags": [
               "Greedy Algorithms",
-              "Arrays"
+              "Arrays",
+              "Greedy"
             ],
             "patternTags": [
               "Greedy Choice"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/shortest-job-first/1"
           },
           {
             "id": "job-sequencing-problem",
@@ -13063,7 +13163,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "16 min",
-            "url": "https://takeuforward.org/practice/dsa/job-sequencing-problem?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/job-sequencing-problem?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/job-sequencing-problem",
@@ -13073,11 +13173,13 @@
             "topic": "Scheduling and Interval Problems",
             "topicTags": [
               "Greedy Algorithms",
-              "Arrays"
+              "Arrays",
+              "Greedy"
             ],
             "patternTags": [
               "Greedy Choice"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1"
           },
           {
             "id": "n-meetings-in-one-room",
@@ -13086,7 +13188,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "13 min",
-            "url": "https://takeuforward.org/practice/dsa/n-meetings-in-one-room?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/n-meetings-in-one-room?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/n-meetings-in-one-room",
@@ -13100,7 +13202,8 @@
             ],
             "patternTags": [
               "Intervals / Scheduling"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1"
           },
           {
             "id": "non-overlapping-intervals",
@@ -13131,7 +13234,8 @@
             ],
             "leetcodeSlug": "non-overlapping-intervals",
             "leetcodeId": "435",
-            "leetcodeQuestionId": "435"
+            "leetcodeQuestionId": "435",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/non-overlapping-intervals/1"
           },
           {
             "id": "insert-interval",
@@ -13158,7 +13262,8 @@
             ],
             "leetcodeSlug": "insert-interval",
             "leetcodeId": "57",
-            "leetcodeQuestionId": "57"
+            "leetcodeQuestionId": "57",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/insert-interval-1666733333/1"
           },
           {
             "id": "merge-intervals",
@@ -13286,7 +13391,8 @@
             ],
             "leetcodeSlug": "candy",
             "leetcodeId": "135",
-            "leetcodeQuestionId": "135"
+            "leetcodeQuestionId": "135",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/candy/1"
           },
           {
             "id": "jump-game-ii",
@@ -13414,7 +13520,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "",
-        "url": "https://takeuforward.org/practice/dsa/fractional-knapsack?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/fractional-knapsack?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -13424,11 +13530,13 @@
         "topic": "Easy",
         "topicTags": [
           "Greedy Algorithms",
-          "Mathematics"
+          "Mathematics",
+          "Greedy"
         ],
         "patternTags": [
           "Greedy Choice"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1"
       },
       {
         "id": "jump-game---i",
@@ -13466,7 +13574,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "7 min",
-        "url": "https://takeuforward.org/practice/dsa/shortest-job-first?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/shortest-job-first/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/shortest-job-first?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -13476,11 +13584,13 @@
         "topic": "Scheduling and Interval Problems",
         "topicTags": [
           "Greedy Algorithms",
-          "Arrays"
+          "Arrays",
+          "Greedy"
         ],
         "patternTags": [
           "Greedy Choice"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/shortest-job-first/1"
       },
       {
         "id": "job-sequencing-problem",
@@ -13489,7 +13599,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "16 min",
-        "url": "https://takeuforward.org/practice/dsa/job-sequencing-problem?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/job-sequencing-problem?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/job-sequencing-problem",
@@ -13499,11 +13609,13 @@
         "topic": "Scheduling and Interval Problems",
         "topicTags": [
           "Greedy Algorithms",
-          "Arrays"
+          "Arrays",
+          "Greedy"
         ],
         "patternTags": [
           "Greedy Choice"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1"
       },
       {
         "id": "n-meetings-in-one-room",
@@ -13512,7 +13624,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "13 min",
-        "url": "https://takeuforward.org/practice/dsa/n-meetings-in-one-room?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/n-meetings-in-one-room?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/n-meetings-in-one-room",
@@ -13526,7 +13638,8 @@
         ],
         "patternTags": [
           "Intervals / Scheduling"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1"
       },
       {
         "id": "non-overlapping-intervals",
@@ -13557,7 +13670,8 @@
         ],
         "leetcodeSlug": "non-overlapping-intervals",
         "leetcodeId": "435",
-        "leetcodeQuestionId": "435"
+        "leetcodeQuestionId": "435",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/non-overlapping-intervals/1"
       },
       {
         "id": "insert-interval",
@@ -13584,7 +13698,8 @@
         ],
         "leetcodeSlug": "insert-interval",
         "leetcodeId": "57",
-        "leetcodeQuestionId": "57"
+        "leetcodeQuestionId": "57",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/insert-interval-1666733333/1"
       },
       {
         "id": "merge-intervals",
@@ -13705,7 +13820,8 @@
         ],
         "leetcodeSlug": "candy",
         "leetcodeId": "135",
-        "leetcodeQuestionId": "135"
+        "leetcodeQuestionId": "135",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/candy/1"
       },
       {
         "id": "jump-game-ii",
@@ -13969,7 +14085,8 @@
             ],
             "leetcodeSlug": "longest-repeating-character-replacement",
             "leetcodeId": "424",
-            "leetcodeQuestionId": "424"
+            "leetcodeQuestionId": "424",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-repeating-character-replacement/1"
           },
           {
             "id": "minimum-window-substring-",
@@ -14019,14 +14136,16 @@
               "String",
               "Dynamic Programming",
               "Sliding Window",
-              "Strings"
+              "Strings",
+              "Arrays"
             ],
             "patternTags": [
               "Sliding Window"
             ],
             "leetcodeSlug": "minimum-window-subsequence",
             "leetcodeId": "727",
-            "leetcodeQuestionId": "727"
+            "leetcodeQuestionId": "727",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/minimum-window-subsequence/1"
           }
         ]
       },
@@ -14374,7 +14493,8 @@
         ],
         "leetcodeSlug": "longest-repeating-character-replacement",
         "leetcodeId": "424",
-        "leetcodeQuestionId": "424"
+        "leetcodeQuestionId": "424",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-repeating-character-replacement/1"
       },
       {
         "id": "minimum-window-substring-",
@@ -14424,14 +14544,16 @@
           "String",
           "Dynamic Programming",
           "Sliding Window",
-          "Strings"
+          "Strings",
+          "Arrays"
         ],
         "patternTags": [
           "Sliding Window"
         ],
         "leetcodeSlug": "minimum-window-subsequence",
         "leetcodeId": "727",
-        "leetcodeQuestionId": "727"
+        "leetcodeQuestionId": "727",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/minimum-window-subsequence/1"
       },
       {
         "id": "number-of-substrings-containing-all-three-characters",
@@ -14835,7 +14957,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "",
-            "url": "https://takeuforward.org/practice/dsa/prefix-to-infix-conversion?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/prefix-to-infix-conversion/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/prefix-to-infix-conversion?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -14844,11 +14966,13 @@
             "isTrial": false,
             "topic": "Prefix, Infix and Postfix Conversions",
             "topicTags": [
-              "Stack & Queues"
+              "Stack & Queues",
+              "Strings"
             ],
             "patternTags": [
               "Expression Evaluation"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/prefix-to-infix-conversion/1"
           },
           {
             "id": "prefix-to-postfix-conversion",
@@ -14857,7 +14981,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "",
-            "url": "https://takeuforward.org/practice/dsa/prefix-to-postfix-conversion?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/prefix-to-postfix-conversion/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/prefix-to-postfix-conversion?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -14866,11 +14990,13 @@
             "isTrial": false,
             "topic": "Prefix, Infix and Postfix Conversions",
             "topicTags": [
-              "Stack & Queues"
+              "Stack & Queues",
+              "Stack"
             ],
             "patternTags": [
               "Expression Evaluation"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/prefix-to-postfix-conversion/1"
           },
           {
             "id": "postfix-to-infix-conversion",
@@ -14879,7 +15005,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "",
-            "url": "https://takeuforward.org/practice/dsa/postfix-to-infix-conversion?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/postfix-to-infix-conversion/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/postfix-to-infix-conversion?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -14888,11 +15014,13 @@
             "isTrial": false,
             "topic": "Prefix, Infix and Postfix Conversions",
             "topicTags": [
-              "Stack & Queues"
+              "Stack & Queues",
+              "Strings"
             ],
             "patternTags": [
               "Expression Evaluation"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/postfix-to-infix-conversion/1"
           },
           {
             "id": "postfix-to-prefix-conversion",
@@ -14901,7 +15029,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "",
-            "url": "https://takeuforward.org/practice/dsa/postfix-to-prefix-conversion?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/postfix-to-prefix-conversion/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/postfix-to-prefix-conversion?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -14910,11 +15038,13 @@
             "isTrial": false,
             "topic": "Prefix, Infix and Postfix Conversions",
             "topicTags": [
-              "Stack & Queues"
+              "Stack & Queues",
+              "Stack"
             ],
             "patternTags": [
               "Expression Evaluation"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/postfix-to-prefix-conversion/1"
           }
         ]
       },
@@ -14951,7 +15081,8 @@
             ],
             "leetcodeSlug": "next-greater-element-i",
             "leetcodeId": "496",
-            "leetcodeQuestionId": "496"
+            "leetcodeQuestionId": "496",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/next-greater-element/1"
           },
           {
             "id": "next-greater-element---2",
@@ -15039,7 +15170,8 @@
             ],
             "leetcodeSlug": "sum-of-subarray-minimums",
             "leetcodeId": "907",
-            "leetcodeQuestionId": "943"
+            "leetcodeQuestionId": "943",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/sum-of-subarray-minimum/1"
           },
           {
             "id": "sum-of-subarray-ranges",
@@ -15068,7 +15200,8 @@
             ],
             "leetcodeSlug": "sum-of-subarray-ranges",
             "leetcodeId": "2104",
-            "leetcodeQuestionId": "2227"
+            "leetcodeQuestionId": "2227",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/sum-of-subarray-ranges--102202/1"
           },
           {
             "id": "remove-k-digits",
@@ -15098,7 +15231,8 @@
             ],
             "leetcodeSlug": "remove-k-digits",
             "leetcodeId": "402",
-            "leetcodeQuestionId": "402"
+            "leetcodeQuestionId": "402",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/remove-k-digits/1"
           },
           {
             "id": "next-smaller-element",
@@ -15107,7 +15241,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "",
-            "url": "https://takeuforward.org/practice/dsa/next-smaller-element?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/immediate-smaller-element1142/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/next-smaller-element?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -15121,7 +15255,8 @@
             ],
             "patternTags": [
               "Monotonic Stack / Queue"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/immediate-smaller-element1142/1"
           }
         ]
       },
@@ -15310,7 +15445,8 @@
             ],
             "leetcodeSlug": "online-stock-span",
             "leetcodeId": "901",
-            "leetcodeQuestionId": "937"
+            "leetcodeQuestionId": "937",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/stock-span-problem-1587115621/1"
           },
           {
             "id": "celebrity-problem",
@@ -15339,7 +15475,8 @@
             ],
             "leetcodeSlug": "find-the-celebrity",
             "leetcodeId": "277",
-            "leetcodeQuestionId": "277"
+            "leetcodeQuestionId": "277",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/the-celebrity-problem/1"
           },
           {
             "id": "lru-cache",
@@ -15369,7 +15506,8 @@
             ],
             "leetcodeSlug": "lru-cache",
             "leetcodeId": "146",
-            "leetcodeQuestionId": "146"
+            "leetcodeQuestionId": "146",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/lru-cache/1"
           },
           {
             "id": "lfu-cache",
@@ -15697,7 +15835,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "",
-        "url": "https://takeuforward.org/practice/dsa/prefix-to-infix-conversion?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/prefix-to-infix-conversion/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/prefix-to-infix-conversion?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -15706,11 +15844,13 @@
         "isTrial": false,
         "topic": "Prefix, Infix and Postfix Conversions",
         "topicTags": [
-          "Stack & Queues"
+          "Stack & Queues",
+          "Strings"
         ],
         "patternTags": [
           "Expression Evaluation"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/prefix-to-infix-conversion/1"
       },
       {
         "id": "prefix-to-postfix-conversion",
@@ -15719,7 +15859,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "",
-        "url": "https://takeuforward.org/practice/dsa/prefix-to-postfix-conversion?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/prefix-to-postfix-conversion/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/prefix-to-postfix-conversion?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -15728,11 +15868,13 @@
         "isTrial": false,
         "topic": "Prefix, Infix and Postfix Conversions",
         "topicTags": [
-          "Stack & Queues"
+          "Stack & Queues",
+          "Stack"
         ],
         "patternTags": [
           "Expression Evaluation"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/prefix-to-postfix-conversion/1"
       },
       {
         "id": "postfix-to-infix-conversion",
@@ -15741,7 +15883,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "",
-        "url": "https://takeuforward.org/practice/dsa/postfix-to-infix-conversion?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/postfix-to-infix-conversion/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/postfix-to-infix-conversion?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -15750,11 +15892,13 @@
         "isTrial": false,
         "topic": "Prefix, Infix and Postfix Conversions",
         "topicTags": [
-          "Stack & Queues"
+          "Stack & Queues",
+          "Strings"
         ],
         "patternTags": [
           "Expression Evaluation"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/postfix-to-infix-conversion/1"
       },
       {
         "id": "postfix-to-prefix-conversion",
@@ -15763,7 +15907,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "",
-        "url": "https://takeuforward.org/practice/dsa/postfix-to-prefix-conversion?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/postfix-to-prefix-conversion/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/postfix-to-prefix-conversion?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -15772,11 +15916,13 @@
         "isTrial": false,
         "topic": "Prefix, Infix and Postfix Conversions",
         "topicTags": [
-          "Stack & Queues"
+          "Stack & Queues",
+          "Stack"
         ],
         "patternTags": [
           "Expression Evaluation"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/postfix-to-prefix-conversion/1"
       },
       {
         "id": "next-greater-element",
@@ -15806,7 +15952,8 @@
         ],
         "leetcodeSlug": "next-greater-element-i",
         "leetcodeId": "496",
-        "leetcodeQuestionId": "496"
+        "leetcodeQuestionId": "496",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/next-greater-element/1"
       },
       {
         "id": "next-greater-element---2",
@@ -15894,7 +16041,8 @@
         ],
         "leetcodeSlug": "sum-of-subarray-minimums",
         "leetcodeId": "907",
-        "leetcodeQuestionId": "943"
+        "leetcodeQuestionId": "943",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/sum-of-subarray-minimum/1"
       },
       {
         "id": "sum-of-subarray-ranges",
@@ -15923,7 +16071,8 @@
         ],
         "leetcodeSlug": "sum-of-subarray-ranges",
         "leetcodeId": "2104",
-        "leetcodeQuestionId": "2227"
+        "leetcodeQuestionId": "2227",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/sum-of-subarray-ranges--102202/1"
       },
       {
         "id": "remove-k-digits",
@@ -15953,7 +16102,8 @@
         ],
         "leetcodeSlug": "remove-k-digits",
         "leetcodeId": "402",
-        "leetcodeQuestionId": "402"
+        "leetcodeQuestionId": "402",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/remove-k-digits/1"
       },
       {
         "id": "next-smaller-element",
@@ -15962,7 +16112,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "",
-        "url": "https://takeuforward.org/practice/dsa/next-smaller-element?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/immediate-smaller-element1142/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/next-smaller-element?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -15976,7 +16126,8 @@
         ],
         "patternTags": [
           "Monotonic Stack / Queue"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/immediate-smaller-element1142/1"
       },
       {
         "id": "implement-min-stack",
@@ -16158,7 +16309,8 @@
         ],
         "leetcodeSlug": "online-stock-span",
         "leetcodeId": "901",
-        "leetcodeQuestionId": "937"
+        "leetcodeQuestionId": "937",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/stock-span-problem-1587115621/1"
       },
       {
         "id": "celebrity-problem",
@@ -16187,7 +16339,8 @@
         ],
         "leetcodeSlug": "find-the-celebrity",
         "leetcodeId": "277",
-        "leetcodeQuestionId": "277"
+        "leetcodeQuestionId": "277",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/the-celebrity-problem/1"
       },
       {
         "id": "lru-cache",
@@ -16217,7 +16370,8 @@
         ],
         "leetcodeSlug": "lru-cache",
         "leetcodeId": "146",
-        "leetcodeQuestionId": "146"
+        "leetcodeQuestionId": "146",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/lru-cache/1"
       },
       {
         "id": "lfu-cache",
@@ -16348,7 +16502,8 @@
             ],
             "leetcodeSlug": "binary-tree-inorder-traversal",
             "leetcodeId": "94",
-            "leetcodeQuestionId": "94"
+            "leetcodeQuestionId": "94",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/inorder-traversal/1"
           },
           {
             "id": "preorder-traversal",
@@ -16377,7 +16532,8 @@
             ],
             "leetcodeSlug": "binary-tree-preorder-traversal",
             "leetcodeId": "144",
-            "leetcodeQuestionId": "144"
+            "leetcodeQuestionId": "144",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/preorder-traversal/1"
           },
           {
             "id": "postorder-traversal",
@@ -16406,7 +16562,8 @@
             ],
             "leetcodeSlug": "binary-tree-postorder-traversal",
             "leetcodeId": "145",
-            "leetcodeQuestionId": "145"
+            "leetcodeQuestionId": "145",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/postorder-traversal/1"
           },
           {
             "id": "level-order-traversal",
@@ -16434,7 +16591,8 @@
             ],
             "leetcodeSlug": "binary-tree-level-order-traversal",
             "leetcodeId": "102",
-            "leetcodeQuestionId": "102"
+            "leetcodeQuestionId": "102",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/level-order-traversal/1"
           },
           {
             "id": "pre,-post,-inorder-in-one-traversal",
@@ -16579,7 +16737,8 @@
             ],
             "leetcodeSlug": "diameter-of-binary-tree",
             "leetcodeId": "543",
-            "leetcodeQuestionId": "543"
+            "leetcodeQuestionId": "543",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/diameter-of-binary-tree/1"
           },
           {
             "id": "maximum-path-sum-",
@@ -16609,7 +16768,8 @@
             ],
             "leetcodeSlug": "binary-tree-maximum-path-sum",
             "leetcodeId": "124",
-            "leetcodeQuestionId": "124"
+            "leetcodeQuestionId": "124",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/maximum-path-sum-from-any-node/1"
           },
           {
             "id": "check-for-symmetrical-bts",
@@ -16764,7 +16924,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "9 min",
-            "url": "https://takeuforward.org/practice/dsa/top-view-of-bt?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/top-view-of-binary-tree/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/top-view-of-bt?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/top-view-of-binary-tree",
@@ -16773,11 +16933,13 @@
             "isTrial": false,
             "topic": "FAQs",
             "topicTags": [
-              "Binary Trees"
+              "Binary Trees",
+              "Tree"
             ],
             "patternTags": [
               "BFS / Level Order"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/top-view-of-binary-tree/1"
           },
           {
             "id": "bottom-view-of-bt",
@@ -16786,7 +16948,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "12 min",
-            "url": "https://takeuforward.org/practice/dsa/bottom-view-of-bt?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/bottom-view-of-bt?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/bottom-view-of-binary-tree",
@@ -16795,11 +16957,13 @@
             "isTrial": false,
             "topic": "FAQs",
             "topicTags": [
-              "Binary Trees"
+              "Binary Trees",
+              "Tree"
             ],
             "patternTags": [
               "BFS / Level Order"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1"
           },
           {
             "id": "right-left-view-of-bt",
@@ -17021,7 +17185,8 @@
             ],
             "leetcodeSlug": "flatten-binary-tree-to-linked-list",
             "leetcodeId": "114",
-            "leetcodeQuestionId": "114"
+            "leetcodeQuestionId": "114",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/flatten-binary-tree-to-linked-list/1"
           }
         ]
       },
@@ -17285,7 +17450,8 @@
         ],
         "leetcodeSlug": "binary-tree-inorder-traversal",
         "leetcodeId": "94",
-        "leetcodeQuestionId": "94"
+        "leetcodeQuestionId": "94",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/inorder-traversal/1"
       },
       {
         "id": "preorder-traversal",
@@ -17314,7 +17480,8 @@
         ],
         "leetcodeSlug": "binary-tree-preorder-traversal",
         "leetcodeId": "144",
-        "leetcodeQuestionId": "144"
+        "leetcodeQuestionId": "144",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/preorder-traversal/1"
       },
       {
         "id": "postorder-traversal",
@@ -17343,7 +17510,8 @@
         ],
         "leetcodeSlug": "binary-tree-postorder-traversal",
         "leetcodeId": "145",
-        "leetcodeQuestionId": "145"
+        "leetcodeQuestionId": "145",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/postorder-traversal/1"
       },
       {
         "id": "level-order-traversal",
@@ -17371,7 +17539,8 @@
         ],
         "leetcodeSlug": "binary-tree-level-order-traversal",
         "leetcodeId": "102",
-        "leetcodeQuestionId": "102"
+        "leetcodeQuestionId": "102",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/level-order-traversal/1"
       },
       {
         "id": "pre,-post,-inorder-in-one-traversal",
@@ -17509,7 +17678,8 @@
         ],
         "leetcodeSlug": "diameter-of-binary-tree",
         "leetcodeId": "543",
-        "leetcodeQuestionId": "543"
+        "leetcodeQuestionId": "543",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/diameter-of-binary-tree/1"
       },
       {
         "id": "maximum-path-sum-",
@@ -17539,7 +17709,8 @@
         ],
         "leetcodeSlug": "binary-tree-maximum-path-sum",
         "leetcodeId": "124",
-        "leetcodeQuestionId": "124"
+        "leetcodeQuestionId": "124",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/maximum-path-sum-from-any-node/1"
       },
       {
         "id": "check-for-symmetrical-bts",
@@ -17687,7 +17858,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "9 min",
-        "url": "https://takeuforward.org/practice/dsa/top-view-of-bt?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/top-view-of-binary-tree/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/top-view-of-bt?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/top-view-of-binary-tree",
@@ -17696,11 +17867,13 @@
         "isTrial": false,
         "topic": "FAQs",
         "topicTags": [
-          "Binary Trees"
+          "Binary Trees",
+          "Tree"
         ],
         "patternTags": [
           "BFS / Level Order"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/top-view-of-binary-tree/1"
       },
       {
         "id": "bottom-view-of-bt",
@@ -17709,7 +17882,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "12 min",
-        "url": "https://takeuforward.org/practice/dsa/bottom-view-of-bt?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/bottom-view-of-bt?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/bottom-view-of-binary-tree",
@@ -17718,11 +17891,13 @@
         "isTrial": false,
         "topic": "FAQs",
         "topicTags": [
-          "Binary Trees"
+          "Binary Trees",
+          "Tree"
         ],
         "patternTags": [
           "BFS / Level Order"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1"
       },
       {
         "id": "right-left-view-of-bt",
@@ -17944,7 +18119,8 @@
         ],
         "leetcodeSlug": "flatten-binary-tree-to-linked-list",
         "leetcodeId": "114",
-        "leetcodeQuestionId": "114"
+        "leetcodeQuestionId": "114",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/flatten-binary-tree-to-linked-list/1"
       },
       {
         "id": "requirements-needed-to-construct-a-unique-bt",
@@ -18193,7 +18369,8 @@
             ],
             "leetcodeSlug": "search-in-a-binary-search-tree",
             "leetcodeId": "700",
-            "leetcodeQuestionId": "783"
+            "leetcodeQuestionId": "783",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/search-a-node-in-bst/1"
           },
           {
             "id": "floor-and-ceil-in-a-bst",
@@ -18654,7 +18831,8 @@
         ],
         "leetcodeSlug": "search-in-a-binary-search-tree",
         "leetcodeId": "700",
-        "leetcodeQuestionId": "783"
+        "leetcodeQuestionId": "783",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/search-a-node-in-bst/1"
       },
       {
         "id": "floor-and-ceil-in-a-bst",
@@ -19216,7 +19394,7 @@
             "difficulty": "Hard",
             "itemType": "practice",
             "duration": "30 min",
-            "url": "https://takeuforward.org/practice/dsa/heap-sort?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/heap-sort/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/heap-sort?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/heaps-and-priority-queues/heap-sort",
@@ -19231,7 +19409,8 @@
             ],
             "patternTags": [
               "Sort and Scan"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/heap-sort/1"
           },
           {
             "id": "k-th-largest-element-in-an-array",
@@ -19418,7 +19597,8 @@
             ],
             "leetcodeSlug": "task-scheduler",
             "leetcodeId": "621",
-            "leetcodeQuestionId": "621"
+            "leetcodeQuestionId": "621",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/task-scheduler/1"
           },
           {
             "id": "hand-of-straights",
@@ -19520,7 +19700,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "",
-            "url": "https://takeuforward.org/practice/dsa/maximum-sum-combination?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/maximum-sum-combination/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/maximum-sum-combination?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -19530,12 +19710,14 @@
             "topic": "FAQs",
             "topicTags": [
               "Heaps",
-              "Mathematics"
+              "Mathematics",
+              "Arrays"
             ],
             "patternTags": [
               "Top K Elements",
               "Priority Queue"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/maximum-sum-combination/1"
           },
           {
             "id": "find-median-from-data-stream",
@@ -19792,7 +19974,7 @@
         "difficulty": "Hard",
         "itemType": "practice",
         "duration": "30 min",
-        "url": "https://takeuforward.org/practice/dsa/heap-sort?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/heap-sort/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/heap-sort?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/heaps-and-priority-queues/heap-sort",
@@ -19807,7 +19989,8 @@
         ],
         "patternTags": [
           "Sort and Scan"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/heap-sort/1"
       },
       {
         "id": "k-th-largest-element-in-an-array",
@@ -19987,7 +20170,8 @@
         ],
         "leetcodeSlug": "task-scheduler",
         "leetcodeId": "621",
-        "leetcodeQuestionId": "621"
+        "leetcodeQuestionId": "621",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/task-scheduler/1"
       },
       {
         "id": "hand-of-straights",
@@ -20089,7 +20273,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "",
-        "url": "https://takeuforward.org/practice/dsa/maximum-sum-combination?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/maximum-sum-combination/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/maximum-sum-combination?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -20099,12 +20283,14 @@
         "topic": "FAQs",
         "topicTags": [
           "Heaps",
-          "Mathematics"
+          "Mathematics",
+          "Arrays"
         ],
         "patternTags": [
           "Top K Elements",
           "Priority Queue"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/maximum-sum-combination/1"
       },
       {
         "id": "find-median-from-data-stream",
@@ -20300,14 +20486,16 @@
               "Breadth-First Search",
               "Union-Find",
               "Graph Theory",
-              "Graphs"
+              "Graphs",
+              "Graph"
             ],
             "patternTags": [
               "Graph DFS / Connected Components"
             ],
             "leetcodeSlug": "number-of-provinces",
             "leetcodeId": "547",
-            "leetcodeQuestionId": "547"
+            "leetcodeQuestionId": "547",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/number-of-provinces/1"
           },
           {
             "id": "number-of-islands",
@@ -20360,14 +20548,16 @@
               "Depth-First Search",
               "Breadth-First Search",
               "Matrix",
-              "Graphs"
+              "Graphs",
+              "Recursion"
             ],
             "patternTags": [
               "Graph DFS / Connected Components"
             ],
             "leetcodeSlug": "flood-fill",
             "leetcodeId": "733",
-            "leetcodeQuestionId": "733"
+            "leetcodeQuestionId": "733",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/flood-fill-algorithm1856/1"
           },
           {
             "id": "number-of-enclaves",
@@ -20427,7 +20617,8 @@
             ],
             "leetcodeSlug": "rotting-oranges",
             "leetcodeId": "994",
-            "leetcodeQuestionId": "1036"
+            "leetcodeQuestionId": "1036",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/rotten-oranges2536/1"
           },
           {
             "id": "distance-of-nearest-cell-having-one",
@@ -20515,14 +20706,16 @@
               "Hash Function",
               "Graphs",
               "Arrays",
-              "Hashing"
+              "Hashing",
+              "Graph"
             ],
             "patternTags": [
               "Graph DFS / Connected Components"
             ],
             "leetcodeSlug": "number-of-distinct-islands",
             "leetcodeId": "694",
-            "leetcodeQuestionId": "694"
+            "leetcodeQuestionId": "694",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/number-of-distinct-islands/1"
           }
         ]
       },
@@ -20583,14 +20776,16 @@
               "Graph Theory",
               "Graph Coloring",
               "Bipartite Graph",
-              "Graphs"
+              "Graphs",
+              "Graph"
             ],
             "patternTags": [
               "Graph DFS / Connected Components"
             ],
             "leetcodeSlug": "is-graph-bipartite",
             "leetcodeId": "785",
-            "leetcodeQuestionId": "801"
+            "leetcodeQuestionId": "801",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/bipartite-graph/1"
           },
           {
             "id": "topological-sort-or-kahns-algorithm",
@@ -20766,14 +20961,16 @@
               "Directed Acyclic Graph",
               "Graphs",
               "Arrays",
-              "Strings"
+              "Strings",
+              "Sorting"
             ],
             "patternTags": [
               "Topological Ordering"
             ],
             "leetcodeSlug": "alien-dictionary",
             "leetcodeId": "269",
-            "leetcodeQuestionId": "269"
+            "leetcodeQuestionId": "269",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/alien-dictionary/1"
           },
           {
             "id": "shortest-path-in-dag",
@@ -20874,14 +21071,16 @@
               "Graphs",
               "Recursion & Backtracking",
               "Strings",
-              "Hashing"
+              "Hashing",
+              "Graph"
             ],
             "patternTags": [
               "BFS / Level Order"
             ],
             "leetcodeSlug": "word-ladder-ii",
             "leetcodeId": "126",
-            "leetcodeQuestionId": "126"
+            "leetcodeQuestionId": "126",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/word-ladder-ii/1"
           }
         ]
       },
@@ -20992,14 +21191,16 @@
               "Dijkstra's Algorithm",
               "Graphs",
               "Arrays",
-              "Heaps"
+              "Heaps",
+              "Graph"
             ],
             "patternTags": [
               "Shortest Path"
             ],
             "leetcodeSlug": "path-with-minimum-effort",
             "leetcodeId": "1631",
-            "leetcodeQuestionId": "1753"
+            "leetcodeQuestionId": "1753",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/path-with-minimum-effort/1"
           },
           {
             "id": "cheapest-flight-within-k-stops",
@@ -21040,7 +21241,7 @@
             "difficulty": "Hard",
             "itemType": "practice",
             "duration": "19 min",
-            "url": "https://takeuforward.org/practice/dsa/minimum-multiplications-to-reach-end?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/minimum-multiplications-to-reach-end/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/minimum-multiplications-to-reach-end?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/minimum-multiplications-to-reach-end",
@@ -21049,11 +21250,13 @@
             "isTrial": false,
             "topic": "Shortest Path Algorithms",
             "topicTags": [
-              "Graphs"
+              "Graphs",
+              "Arrays"
             ],
             "patternTags": [
               "Shortest Path"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/minimum-multiplications-to-reach-end/1"
           },
           {
             "id": "number-of-ways-to-arrive-at-destination",
@@ -21076,14 +21279,16 @@
               "Topological Sort",
               "Shortest Path",
               "Dijkstra's Algorithm",
-              "Graphs"
+              "Graphs",
+              "Graph"
             ],
             "patternTags": [
               "Shortest Path"
             ],
             "leetcodeSlug": "number-of-ways-to-arrive-at-destination",
             "leetcodeId": "1976",
-            "leetcodeQuestionId": "2090"
+            "leetcodeQuestionId": "2090",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/number-of-ways-to-arrive-at-destination/1"
           },
           {
             "id": "bellman-ford-algorithm",
@@ -21092,7 +21297,7 @@
             "difficulty": "Hard",
             "itemType": "practice",
             "duration": "27 min",
-            "url": "https://takeuforward.org/practice/dsa/bellman-ford-algorithm?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/distance-from-the-source-bellman-ford-algorithm/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/bellman-ford-algorithm?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/bellman-ford-algorithm",
@@ -21101,11 +21306,13 @@
             "isTrial": false,
             "topic": "Shortest Path Algorithms",
             "topicTags": [
-              "Graphs"
+              "Graphs",
+              "Graph"
             ],
             "patternTags": [
               "Shortest Path"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/distance-from-the-source-bellman-ford-algorithm/1"
           },
           {
             "id": "floyd-warshall-algorithm",
@@ -21114,7 +21321,7 @@
             "difficulty": "Hard",
             "itemType": "practice",
             "duration": "30 min",
-            "url": "https://takeuforward.org/practice/dsa/floyd-warshall-algorithm?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/floyd-warshall-algorithm?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -21123,11 +21330,13 @@
             "isTrial": false,
             "topic": "Shortest Path Algorithms",
             "topicTags": [
-              "Graphs"
+              "Graphs",
+              "Graph"
             ],
             "patternTags": [
               "Shortest Path"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1"
           },
           {
             "id": "find-the-city-with-the-smallest-number-of-neighbors",
@@ -21525,14 +21734,16 @@
               "Graph Theory",
               "Biconnected Component",
               "Bridge (Graph)",
-              "Graphs"
+              "Graphs",
+              "Graph"
             ],
             "patternTags": [
               "Graph DFS / Connected Components"
             ],
             "leetcodeSlug": "critical-connections-in-a-network",
             "leetcodeId": "1192",
-            "leetcodeQuestionId": "1300"
+            "leetcodeQuestionId": "1300",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/critical-connections/1"
           },
           {
             "id": "articulation-point-in-graph",
@@ -21674,14 +21885,16 @@
           "Breadth-First Search",
           "Union-Find",
           "Graph Theory",
-          "Graphs"
+          "Graphs",
+          "Graph"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
         ],
         "leetcodeSlug": "number-of-provinces",
         "leetcodeId": "547",
-        "leetcodeQuestionId": "547"
+        "leetcodeQuestionId": "547",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/number-of-provinces/1"
       },
       {
         "id": "number-of-islands",
@@ -21734,14 +21947,16 @@
           "Depth-First Search",
           "Breadth-First Search",
           "Matrix",
-          "Graphs"
+          "Graphs",
+          "Recursion"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
         ],
         "leetcodeSlug": "flood-fill",
         "leetcodeId": "733",
-        "leetcodeQuestionId": "733"
+        "leetcodeQuestionId": "733",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/flood-fill-algorithm1856/1"
       },
       {
         "id": "number-of-enclaves",
@@ -21801,7 +22016,8 @@
         ],
         "leetcodeSlug": "rotting-oranges",
         "leetcodeId": "994",
-        "leetcodeQuestionId": "1036"
+        "leetcodeQuestionId": "1036",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/rotten-oranges2536/1"
       },
       {
         "id": "distance-of-nearest-cell-having-one",
@@ -21889,14 +22105,16 @@
           "Hash Function",
           "Graphs",
           "Arrays",
-          "Hashing"
+          "Hashing",
+          "Graph"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
         ],
         "leetcodeSlug": "number-of-distinct-islands",
         "leetcodeId": "694",
-        "leetcodeQuestionId": "694"
+        "leetcodeQuestionId": "694",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/number-of-distinct-islands/1"
       },
       {
         "id": "detect-a-cycle-in-an-undirected-graph",
@@ -21950,14 +22168,16 @@
           "Graph Theory",
           "Graph Coloring",
           "Bipartite Graph",
-          "Graphs"
+          "Graphs",
+          "Graph"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
         ],
         "leetcodeSlug": "is-graph-bipartite",
         "leetcodeId": "785",
-        "leetcodeQuestionId": "801"
+        "leetcodeQuestionId": "801",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/bipartite-graph/1"
       },
       {
         "id": "topological-sort-or-kahns-algorithm",
@@ -22126,14 +22346,16 @@
           "Directed Acyclic Graph",
           "Graphs",
           "Arrays",
-          "Strings"
+          "Strings",
+          "Sorting"
         ],
         "patternTags": [
           "Topological Ordering"
         ],
         "leetcodeSlug": "alien-dictionary",
         "leetcodeId": "269",
-        "leetcodeQuestionId": "269"
+        "leetcodeQuestionId": "269",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/alien-dictionary/1"
       },
       {
         "id": "shortest-path-in-dag",
@@ -22234,14 +22456,16 @@
           "Graphs",
           "Recursion & Backtracking",
           "Strings",
-          "Hashing"
+          "Hashing",
+          "Graph"
         ],
         "patternTags": [
           "BFS / Level Order"
         ],
         "leetcodeSlug": "word-ladder-ii",
         "leetcodeId": "126",
-        "leetcodeQuestionId": "126"
+        "leetcodeQuestionId": "126",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/word-ladder-ii/1"
       },
       {
         "id": "dijkstra's-algorithm",
@@ -22345,14 +22569,16 @@
           "Dijkstra's Algorithm",
           "Graphs",
           "Arrays",
-          "Heaps"
+          "Heaps",
+          "Graph"
         ],
         "patternTags": [
           "Shortest Path"
         ],
         "leetcodeSlug": "path-with-minimum-effort",
         "leetcodeId": "1631",
-        "leetcodeQuestionId": "1753"
+        "leetcodeQuestionId": "1753",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/path-with-minimum-effort/1"
       },
       {
         "id": "cheapest-flight-within-k-stops",
@@ -22393,7 +22619,7 @@
         "difficulty": "Hard",
         "itemType": "practice",
         "duration": "19 min",
-        "url": "https://takeuforward.org/practice/dsa/minimum-multiplications-to-reach-end?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/minimum-multiplications-to-reach-end/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/minimum-multiplications-to-reach-end?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/minimum-multiplications-to-reach-end",
@@ -22402,11 +22628,13 @@
         "isTrial": false,
         "topic": "Shortest Path Algorithms",
         "topicTags": [
-          "Graphs"
+          "Graphs",
+          "Arrays"
         ],
         "patternTags": [
           "Shortest Path"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/minimum-multiplications-to-reach-end/1"
       },
       {
         "id": "number-of-ways-to-arrive-at-destination",
@@ -22429,14 +22657,16 @@
           "Topological Sort",
           "Shortest Path",
           "Dijkstra's Algorithm",
-          "Graphs"
+          "Graphs",
+          "Graph"
         ],
         "patternTags": [
           "Shortest Path"
         ],
         "leetcodeSlug": "number-of-ways-to-arrive-at-destination",
         "leetcodeId": "1976",
-        "leetcodeQuestionId": "2090"
+        "leetcodeQuestionId": "2090",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/number-of-ways-to-arrive-at-destination/1"
       },
       {
         "id": "bellman-ford-algorithm",
@@ -22445,7 +22675,7 @@
         "difficulty": "Hard",
         "itemType": "practice",
         "duration": "27 min",
-        "url": "https://takeuforward.org/practice/dsa/bellman-ford-algorithm?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/distance-from-the-source-bellman-ford-algorithm/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/bellman-ford-algorithm?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/bellman-ford-algorithm",
@@ -22454,11 +22684,13 @@
         "isTrial": false,
         "topic": "Shortest Path Algorithms",
         "topicTags": [
-          "Graphs"
+          "Graphs",
+          "Graph"
         ],
         "patternTags": [
           "Shortest Path"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/distance-from-the-source-bellman-ford-algorithm/1"
       },
       {
         "id": "floyd-warshall-algorithm",
@@ -22467,7 +22699,7 @@
         "difficulty": "Hard",
         "itemType": "practice",
         "duration": "30 min",
-        "url": "https://takeuforward.org/practice/dsa/floyd-warshall-algorithm?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/floyd-warshall-algorithm?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -22476,11 +22708,13 @@
         "isTrial": false,
         "topic": "Shortest Path Algorithms",
         "topicTags": [
-          "Graphs"
+          "Graphs",
+          "Graph"
         ],
         "patternTags": [
           "Shortest Path"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1"
       },
       {
         "id": "find-the-city-with-the-smallest-number-of-neighbors",
@@ -22857,14 +23091,16 @@
           "Graph Theory",
           "Biconnected Component",
           "Bridge (Graph)",
-          "Graphs"
+          "Graphs",
+          "Graph"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
         ],
         "leetcodeSlug": "critical-connections-in-a-network",
         "leetcodeId": "1192",
-        "leetcodeQuestionId": "1300"
+        "leetcodeQuestionId": "1300",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/critical-connections/1"
       },
       {
         "id": "articulation-point-in-graph",
@@ -22978,7 +23214,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "37 min",
-            "url": "https://takeuforward.org/practice/dsa/frog-jump?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/geek-jump/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/frog-jump?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/frog-jump-minimum-energy",
@@ -22992,7 +23228,8 @@
             ],
             "patternTags": [
               "Linear DP"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/geek-jump/1"
           },
           {
             "id": "frog-jump-with-k-distances",
@@ -23061,14 +23298,16 @@
             "topicTags": [
               "Array",
               "Dynamic Programming",
-              "Arrays"
+              "Arrays",
+              "Mathematics"
             ],
             "patternTags": [
               "Linear DP"
             ],
             "leetcodeSlug": "house-robber-ii",
             "leetcodeId": "213",
-            "leetcodeQuestionId": "213"
+            "leetcodeQuestionId": "213",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/maximum-money2855/1"
           }
         ]
       },
@@ -23269,7 +23508,8 @@
             "patternTags": [],
             "leetcodeSlug": "count-square-submatrices-with-all-ones",
             "leetcodeId": "1277",
-            "leetcodeQuestionId": "1402"
+            "leetcodeQuestionId": "1402",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/count-square-submatrices-with-all-ones/1"
           }
         ]
       },
@@ -23498,7 +23738,8 @@
             ],
             "leetcodeSlug": "partition-equal-subset-sum",
             "leetcodeId": "416",
-            "leetcodeQuestionId": "416"
+            "leetcodeQuestionId": "416",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/subset-sum-problem2014/1"
           },
           {
             "id": "partition-a-set-into-two-subsets-with-minimum-absolute-sum-difference",
@@ -23656,7 +23897,8 @@
             ],
             "leetcodeSlug": "target-sum",
             "leetcodeId": "494",
-            "leetcodeQuestionId": "494"
+            "leetcodeQuestionId": "494",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/target-sum-1626326450/1"
           },
           {
             "id": "coin-change-ii",
@@ -23768,7 +24010,8 @@
             ],
             "leetcodeSlug": "longest-increasing-subsequence",
             "leetcodeId": "300",
-            "leetcodeQuestionId": "300"
+            "leetcodeQuestionId": "300",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-increasing-subsequence-1587115620/1"
           },
           {
             "id": "print-longest-increasing-subsequence",
@@ -23820,7 +24063,8 @@
             ],
             "leetcodeSlug": "largest-divisible-subset",
             "leetcodeId": "368",
-            "leetcodeQuestionId": "368"
+            "leetcodeQuestionId": "368",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/largest-divisible-subset--170643/1"
           },
           {
             "id": "longest-string-chain",
@@ -23852,7 +24096,8 @@
             ],
             "leetcodeSlug": "longest-string-chain",
             "leetcodeId": "1048",
-            "leetcodeQuestionId": "1129"
+            "leetcodeQuestionId": "1129",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-string-chain/1"
           },
           {
             "id": "longest-bitonic-subsequence",
@@ -23861,7 +24106,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "13 min",
-            "url": "https://takeuforward.org/practice/dsa/longest-bitonic-subsequence?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/longest-bitonic-subsequence0824/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/longest-bitonic-subsequence?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -23874,7 +24119,8 @@
             ],
             "patternTags": [
               "LIS / Sequence DP"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-bitonic-subsequence0824/1"
           },
           {
             "id": "number-of-longest-increasing-subsequences",
@@ -23940,7 +24186,8 @@
             ],
             "leetcodeSlug": "longest-common-subsequence",
             "leetcodeId": "1143",
-            "leetcodeQuestionId": "1250"
+            "leetcodeQuestionId": "1250",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-common-subsequence-1587115620/1"
           },
           {
             "id": "longest-common-substring",
@@ -23949,7 +24196,7 @@
             "difficulty": "Medium",
             "itemType": "practice",
             "duration": "14 min",
-            "url": "https://takeuforward.org/practice/dsa/longest-common-substring?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/longest-common-substring1452/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/longest-common-substring?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -23963,7 +24210,8 @@
             ],
             "patternTags": [
               "String DP"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-common-substring1452/1"
           },
           {
             "id": "longest-palindromic-subsequence",
@@ -23990,7 +24238,8 @@
             ],
             "leetcodeSlug": "longest-palindromic-subsequence",
             "leetcodeId": "516",
-            "leetcodeQuestionId": "516"
+            "leetcodeQuestionId": "516",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-palindromic-subsequence-1612327878/1"
           },
           {
             "id": "minimum-insertions-to-make-string-palindrome",
@@ -24073,7 +24322,8 @@
             ],
             "leetcodeSlug": "shortest-common-supersequence",
             "leetcodeId": "1092",
-            "leetcodeQuestionId": "1170"
+            "leetcodeQuestionId": "1170",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/shortest-common-supersequence0322/1"
           },
           {
             "id": "distinct-subsequences",
@@ -24127,7 +24377,8 @@
             ],
             "leetcodeSlug": "edit-distance",
             "leetcodeId": "72",
-            "leetcodeQuestionId": "72"
+            "leetcodeQuestionId": "72",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/edit-distance3702/1"
           },
           {
             "id": "wildcard-matching",
@@ -24217,7 +24468,8 @@
             ],
             "leetcodeSlug": "count-palindromic-subsequences",
             "leetcodeId": "2484",
-            "leetcodeQuestionId": "2577"
+            "leetcodeQuestionId": "2577",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/count-palindromic-subsequences/1"
           }
         ]
       },
@@ -24233,7 +24485,7 @@
             "difficulty": "Hard",
             "itemType": "practice",
             "duration": "61 min",
-            "url": "https://takeuforward.org/practice/dsa/matrix-chain-multiplication?source=strivers-a2z-dsa-sheet",
+            "url": "https://www.geeksforgeeks.org/problems/matrix-chain-multiplication0303/1",
             "tufUrl": "https://takeuforward.org/practice/dsa/matrix-chain-multiplication?source=strivers-a2z-dsa-sheet",
             "leetcodeUrl": "",
             "blogUrl": "",
@@ -24243,11 +24495,13 @@
             "topic": "MCM DP",
             "topicTags": [
               "Dynamic Programming",
-              "Arrays"
+              "Arrays",
+              "Matrix"
             ],
             "patternTags": [
               "Interval / Partition DP"
-            ]
+            ],
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/matrix-chain-multiplication0303/1"
           },
           {
             "id": "burst-balloons",
@@ -24328,7 +24582,8 @@
             ],
             "leetcodeSlug": "partition-array-for-maximum-sum",
             "leetcodeId": "1043",
-            "leetcodeQuestionId": "1121"
+            "leetcodeQuestionId": "1121",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/partition-array-for-maximum-sum/1"
           },
           {
             "id": "minimum-cost-to-cut-the-stick",
@@ -24469,7 +24724,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "37 min",
-        "url": "https://takeuforward.org/practice/dsa/frog-jump?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/geek-jump/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/frog-jump?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/frog-jump-minimum-energy",
@@ -24483,7 +24738,8 @@
         ],
         "patternTags": [
           "Linear DP"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/geek-jump/1"
       },
       {
         "id": "frog-jump-with-k-distances",
@@ -24552,14 +24808,16 @@
         "topicTags": [
           "Array",
           "Dynamic Programming",
-          "Arrays"
+          "Arrays",
+          "Mathematics"
         ],
         "patternTags": [
           "Linear DP"
         ],
         "leetcodeSlug": "house-robber-ii",
         "leetcodeId": "213",
-        "leetcodeQuestionId": "213"
+        "leetcodeQuestionId": "213",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/maximum-money2855/1"
       },
       {
         "id": "ninja's-training",
@@ -24746,7 +25004,8 @@
         "patternTags": [],
         "leetcodeSlug": "count-square-submatrices-with-all-ones",
         "leetcodeId": "1277",
-        "leetcodeQuestionId": "1402"
+        "leetcodeQuestionId": "1402",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/count-square-submatrices-with-all-ones/1"
       },
       {
         "id": "best-time-to-buy-and-sell-stock",
@@ -24961,7 +25220,8 @@
         ],
         "leetcodeSlug": "partition-equal-subset-sum",
         "leetcodeId": "416",
-        "leetcodeQuestionId": "416"
+        "leetcodeQuestionId": "416",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/subset-sum-problem2014/1"
       },
       {
         "id": "partition-a-set-into-two-subsets-with-minimum-absolute-sum-difference",
@@ -25119,7 +25379,8 @@
         ],
         "leetcodeSlug": "target-sum",
         "leetcodeId": "494",
-        "leetcodeQuestionId": "494"
+        "leetcodeQuestionId": "494",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/target-sum-1626326450/1"
       },
       {
         "id": "coin-change-ii",
@@ -25224,7 +25485,8 @@
         ],
         "leetcodeSlug": "longest-increasing-subsequence",
         "leetcodeId": "300",
-        "leetcodeQuestionId": "300"
+        "leetcodeQuestionId": "300",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-increasing-subsequence-1587115620/1"
       },
       {
         "id": "print-longest-increasing-subsequence",
@@ -25276,7 +25538,8 @@
         ],
         "leetcodeSlug": "largest-divisible-subset",
         "leetcodeId": "368",
-        "leetcodeQuestionId": "368"
+        "leetcodeQuestionId": "368",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/largest-divisible-subset--170643/1"
       },
       {
         "id": "longest-string-chain",
@@ -25308,7 +25571,8 @@
         ],
         "leetcodeSlug": "longest-string-chain",
         "leetcodeId": "1048",
-        "leetcodeQuestionId": "1129"
+        "leetcodeQuestionId": "1129",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-string-chain/1"
       },
       {
         "id": "longest-bitonic-subsequence",
@@ -25317,7 +25581,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "13 min",
-        "url": "https://takeuforward.org/practice/dsa/longest-bitonic-subsequence?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/longest-bitonic-subsequence0824/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/longest-bitonic-subsequence?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -25330,7 +25594,8 @@
         ],
         "patternTags": [
           "LIS / Sequence DP"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-bitonic-subsequence0824/1"
       },
       {
         "id": "number-of-longest-increasing-subsequences",
@@ -25389,7 +25654,8 @@
         ],
         "leetcodeSlug": "longest-common-subsequence",
         "leetcodeId": "1143",
-        "leetcodeQuestionId": "1250"
+        "leetcodeQuestionId": "1250",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-common-subsequence-1587115620/1"
       },
       {
         "id": "longest-common-substring",
@@ -25398,7 +25664,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "14 min",
-        "url": "https://takeuforward.org/practice/dsa/longest-common-substring?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/longest-common-substring1452/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/longest-common-substring?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -25412,7 +25678,8 @@
         ],
         "patternTags": [
           "String DP"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-common-substring1452/1"
       },
       {
         "id": "longest-palindromic-subsequence",
@@ -25439,7 +25706,8 @@
         ],
         "leetcodeSlug": "longest-palindromic-subsequence",
         "leetcodeId": "516",
-        "leetcodeQuestionId": "516"
+        "leetcodeQuestionId": "516",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/longest-palindromic-subsequence-1612327878/1"
       },
       {
         "id": "minimum-insertions-to-make-string-palindrome",
@@ -25522,7 +25790,8 @@
         ],
         "leetcodeSlug": "shortest-common-supersequence",
         "leetcodeId": "1092",
-        "leetcodeQuestionId": "1170"
+        "leetcodeQuestionId": "1170",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/shortest-common-supersequence0322/1"
       },
       {
         "id": "distinct-subsequences",
@@ -25576,7 +25845,8 @@
         ],
         "leetcodeSlug": "edit-distance",
         "leetcodeId": "72",
-        "leetcodeQuestionId": "72"
+        "leetcodeQuestionId": "72",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/edit-distance3702/1"
       },
       {
         "id": "wildcard-matching",
@@ -25666,7 +25936,8 @@
         ],
         "leetcodeSlug": "count-palindromic-subsequences",
         "leetcodeId": "2484",
-        "leetcodeQuestionId": "2577"
+        "leetcodeQuestionId": "2577",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/count-palindromic-subsequences/1"
       },
       {
         "id": "matrix-chain-multiplication",
@@ -25675,7 +25946,7 @@
         "difficulty": "Hard",
         "itemType": "practice",
         "duration": "61 min",
-        "url": "https://takeuforward.org/practice/dsa/matrix-chain-multiplication?source=strivers-a2z-dsa-sheet",
+        "url": "https://www.geeksforgeeks.org/problems/matrix-chain-multiplication0303/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/matrix-chain-multiplication?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "",
@@ -25685,11 +25956,13 @@
         "topic": "MCM DP",
         "topicTags": [
           "Dynamic Programming",
-          "Arrays"
+          "Arrays",
+          "Matrix"
         ],
         "patternTags": [
           "Interval / Partition DP"
-        ]
+        ],
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/matrix-chain-multiplication0303/1"
       },
       {
         "id": "burst-balloons",
@@ -25770,7 +26043,8 @@
         ],
         "leetcodeSlug": "partition-array-for-maximum-sum",
         "leetcodeId": "1043",
-        "leetcodeQuestionId": "1121"
+        "leetcodeQuestionId": "1121",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/partition-array-for-maximum-sum/1"
       },
       {
         "id": "minimum-cost-to-cut-the-stick",
@@ -26025,14 +26299,16 @@
               "Bit Manipulation",
               "Trie",
               "Tries",
-              "Hashing"
+              "Hashing",
+              "Bit Magic"
             ],
             "patternTags": [
               "Bitwise XOR"
             ],
             "leetcodeSlug": "maximum-xor-of-two-numbers-in-an-array",
             "leetcodeId": "421",
-            "leetcodeQuestionId": "421"
+            "leetcodeQuestionId": "421",
+            "gfgUrl": "https://www.geeksforgeeks.org/problems/maximum-xor-of-two-numbers-in-an-array/1"
           },
           {
             "id": "maximum-xor-with-an-element-from-an-array",
@@ -26226,14 +26502,16 @@
           "Bit Manipulation",
           "Trie",
           "Tries",
-          "Hashing"
+          "Hashing",
+          "Bit Magic"
         ],
         "patternTags": [
           "Bitwise XOR"
         ],
         "leetcodeSlug": "maximum-xor-of-two-numbers-in-an-array",
         "leetcodeId": "421",
-        "leetcodeQuestionId": "421"
+        "leetcodeQuestionId": "421",
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/maximum-xor-of-two-numbers-in-an-array/1"
       },
       {
         "id": "maximum-xor-with-an-element-from-an-array",

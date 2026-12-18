@@ -96,7 +96,12 @@ function activate(context) {
     const a2z = countSheet(treeProvider.a2zGroups);
     const sde = countSheet(treeProvider.sdeGroups);
     const mark = countSheet(treeProvider.planlyMarkGroups);
-    statusBarItem.text = `$(mortar-board) Striver: ${a2z.solved}/${a2z.total} · SDE: ${sde.solved}/${sde.total} · Mark: ${mark.solved}/${mark.total}`;
+    const gfg = countSheet(treeProvider.gfgGroups || []);
+    const cses = countSheet(treeProvider.csesGroups || []);
+    const cp31 = countSheet(treeProvider.cp31Groups || []);
+    const a2oj = countSheet(treeProvider.a2ojGroups || []);
+    const extraSolved = gfg.solved + cses.solved + cp31.solved + a2oj.solved;
+    statusBarItem.text = `$(mortar-board) A2Z: ${a2z.solved}/${a2z.total} · SDE: ${sde.solved}/${sde.total} · Mark: ${mark.solved}/${mark.total}${extraSolved > 0 ? ` · +CP/GfG: ${extraSolved}` : ""}`;
     statusBarItem.show();
   }
 
@@ -179,7 +184,7 @@ function activate(context) {
       async () => fetchProblemDetails(problem, cacheStore, forceRefresh)
     );
 
-    if (details && details.platform === "leetcode") {
+    if (details && (details.platform === "leetcode" || details.platform === "codeforces")) {
       const updated = {};
       if (details.frontendQuestionId && !problem.leetcodeId) updated.leetcodeId = details.frontendQuestionId;
       if (details.questionId && !problem.leetcodeQuestionId) updated.leetcodeQuestionId = details.questionId;
@@ -285,14 +290,23 @@ function activate(context) {
     const editor = vscode.window.activeTextEditor;
     if (editor && editor.document.uri.scheme === "file") {
       const lang = detectLanguageFromPath(editor.document.uri.fsPath);
-      const submissionCode = extractSubmissionCode(editor.document.getText(), lang);
+      const isCpStandalone = problem.sheetType === "cses" || problem.sheetType === "cp31" || problem.sheetType === "a2oj";
+      const submissionCode = isCpStandalone
+        ? editor.document.getText()
+        : extractSubmissionCode(editor.document.getText(), lang);
       await vscode.env.clipboard.writeText(submissionCode);
       vscode.window.showInformationMessage(
         `Copied submission code for "${problem.title}" to clipboard. Opening browser...`
       );
     }
 
-    const targetUrl = problem.leetcodeUrl || problem.tufUrl || problem.url;
+    const targetUrl =
+      problem.leetcodeUrl ||
+      problem.gfgUrl ||
+      problem.csesUrl ||
+      problem.codeforcesUrl ||
+      problem.tufUrl ||
+      problem.url;
     if (targetUrl) {
       await vscode.env.openExternal(vscode.Uri.parse(targetUrl));
     }

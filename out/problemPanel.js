@@ -231,11 +231,24 @@ class ProblemPanel {
     const resourceButtons = [
       p.tufUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.tufUrl)}')">Open TUF Prep Hub</button>` : "",
       p.leetcodeUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.leetcodeUrl)}')">Open LeetCode</button>` : "",
+      p.gfgUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.gfgUrl)}')">Open GeeksforGeeks</button>` : "",
+      p.csesUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.csesUrl)}')">Open CSES</button>` : "",
+      p.codeforcesUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.codeforcesUrl)}')">Open Codeforces</button>` : "",
       p.blogUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.blogUrl)}')">Editorial / Blog</button>` : "",
       p.youtubeUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.youtubeUrl)}')">Striver Video</button>` : ""
     ]
       .filter(Boolean)
       .join("");
+    const sheetLabels = {
+      a2z: "Striver A2Z Sheet",
+      sde: "Striver SDE Sheet",
+      "planly-mark": "Planly: Mark",
+      gfg: "GeeksforGeeks DSA",
+      cses: "CP Pilot: CSES",
+      cp31: "Codeforces CP-31",
+      a2oj: "Codeforces A2OJ"
+    };
+    const sheetLabel = sheetLabels[p.sheetType] || "Striver A2Z Sheet";
 
     return `<!DOCTYPE html>
 <html lang="en">
@@ -371,10 +384,9 @@ class ProblemPanel {
     <h1 class="title">${escapeHtml(p.title)}</h1>
     <div class="meta">
       <span class="badge ${diffClass}">${escapeHtml(p.difficulty)}</span>
-      <span class="badge">${escapeHtml(
-        p.sheetType === "sde" ? "Striver SDE Sheet" : p.sheetType === "planly-mark" ? "Planly: Mark" : "Striver A2Z Sheet"
-      )}</span>
+      <span class="badge">${escapeHtml(sheetLabel)}</span>
       ${lcId ? `<span class="badge">${escapeHtml(`LC #${lcId}`)}</span>` : ""}
+      ${p.rating ? `<span class="badge">${escapeHtml(`CF ${p.rating}`)}</span>` : ""}
       <span class="badge">${escapeHtml(`${p.stepNumber || ""}. ${p.groupName || ""}`)}</span>
       ${p.subtopicName ? `<span class="badge">${escapeHtml(`${p.subtopicNumber ? `${p.subtopicNumber}. ` : ""}${p.subtopicName}`)}</span>` : ""}
       ${p.duration ? `<span class="badge">${escapeHtml(p.duration)}</span>` : ""}
