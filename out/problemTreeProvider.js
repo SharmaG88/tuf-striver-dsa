@@ -272,6 +272,11 @@ class ProblemTreeProvider {
           .map((sub) => this.makeSubtopicNode(sub))
           .filter((node) => node.filteredCount > 0);
       }
+      if (element.group.sheetType === "planly-mark") {
+        return element.group.questions
+          .filter((q) => this.matchesFilter(q))
+          .map((p) => this.makeProblemNode(p, p.orderIndex));
+      }
       return DIFFICULTY_BUCKETS.map((diff) => this.makeDifficultyNode(element.group, diff))
         .filter((node) => node.problems.length > 0);
     }

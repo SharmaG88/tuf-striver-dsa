@@ -2,7 +2,7 @@
 	"name": "tuf-striver-dsa",
 	"displayName": "TUF Striver DSA",
 	"description": "takeUforward Prep Hub Striver A2Z DSA Sheet (20 Steps, 511 items), Striver SDE Sheet (29 Topics), & Planly Mark Study Plan (8 Days, 354 items) for Antigravity IDE & VS Code with LeetCode matching, topic tags, and direct LeetCode submit.",
-	"version": "1.4.0",
+	"version": "1.4.1",
 	"publisher": "SharmaG88",
 	"author": {
 		"name": "SharmaG88"
