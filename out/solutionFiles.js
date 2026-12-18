@@ -42,10 +42,12 @@ function sanitizeSegment(name) {
 const SHEET_FOLDERS = {
   a2z: "A2Z",
   sde: "SDE Sheet",
-  "planly-mark": "Planly"
+  "planly-mark": "Planly",
+  "pattern-mastery": "Pattern Mastery"
 };
 
-const SEQUENTIAL_FOLDER_SHEETS = new Set(["a2z", "planly-mark"]);
+const SEQUENTIAL_FOLDER_SHEETS = new Set(["a2z", "planly-mark", "pattern-mastery"]);
+const FLAT_FOLDER_SHEETS = new Set(["planly-mark", "pattern-mastery"]);
 
 function buildSolutionPath(workspaceRoot, storageFolder, problem, language = "cpp") {
   const ext = LANGUAGE_EXT[language] || "cpp";
@@ -60,7 +62,7 @@ function buildSolutionPath(workspaceRoot, storageFolder, problem, language = "cp
   const rootFolder = sanitizeSegment(storageFolder || "Striver");
 
   const parts = [workspaceRoot, rootFolder, sheetFolder];
-  if (problem.sheetType === "planly-mark") {
+  if (FLAT_FOLDER_SHEETS.has(problem.sheetType)) {
     const seqPrefix = problem.orderIndex ? `${String(problem.orderIndex).padStart(3, "0")}. ` : "";
     parts.push(sanitizeSegment(`${seqPrefix}${problem.id}`), `${problemFolder}.${ext}`);
   } else {

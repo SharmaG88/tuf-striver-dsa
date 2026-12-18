@@ -6,7 +6,8 @@ const vscode = require("vscode");
 const { normalizeDifficulty } = require("./solutionFiles");
 
 const DIFFICULTY_BUCKETS = ["Easy", "Medium", "Hard"];
-const SEQUENTIAL_SHEETS = new Set(["a2z", "planly-mark"]);
+const SEQUENTIAL_SHEETS = new Set(["a2z", "planly-mark", "pattern-mastery"]);
+const FLAT_SHEETS = new Set(["planly-mark", "pattern-mastery"]);
 
 function escapeRegExp(str) {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -116,10 +117,12 @@ class ProblemTreeProvider {
     this.a2zGroups = loadSheet(path.join(extensionPath, "data", "a2zSheet.json"), "a2z");
     this.sdeGroups = loadSheet(path.join(extensionPath, "data", "sdeSheet.json"), "sde");
     this.planlyMarkGroups = loadSheet(path.join(extensionPath, "data", "planlyMarkSheet.json"), "planly-mark");
+    this.patternMasteryGroups = loadSheet(path.join(extensionPath, "data", "patternMasterySheet.json"), "pattern-mastery");
     this.allGroups = [
       ...this.a2zGroups,
       ...this.sdeGroups,
-      ...this.planlyMarkGroups
+      ...this.planlyMarkGroups,
+      ...this.patternMasteryGroups
     ];
     this.statuses = {};
   }
@@ -199,6 +202,7 @@ class ProblemTreeProvider {
 
     const folderMap = [
       ["sde sheet", "sde"],
+      ["pattern mastery", "pattern-mastery"],
       ["planly mark", "planly-mark"],
       ["planly", "planly-mark"],
       ["mark", "planly-mark"],
@@ -278,15 +282,17 @@ class ProblemTreeProvider {
 
     if (!element) {
       const markTotal = this.planlyMarkGroups.reduce((acc, g) => acc + g.questions.length, 0);
+      const pmTotal = this.patternMasteryGroups.reduce((acc, g) => acc + g.questions.length, 0);
       return [
         this.makeSheetNode("a2z", `1. Striver's A2Z DSA Sheet (${this.a2zGroups.length} Steps)`, this.a2zGroups),
         this.makeSheetNode("sde", `2. Striver's SDE Sheet (${this.sdeGroups.length} Topics)`, this.sdeGroups),
-        this.makeSheetNode("planly-mark", `3. Planly (${markTotal} Items)`, this.planlyMarkGroups)
+        this.makeSheetNode("planly-mark", `3. Planly (${markTotal} Items)`, this.planlyMarkGroups),
+        this.makeSheetNode("pattern-mastery", `4. Pattern Mastery (${pmTotal} Items)`, this.patternMasteryGroups)
       ];
     }
 
     if (element.nodeType === "sheet") {
-      if (element.sheetType === "planly-mark") {
+      if (FLAT_SHEETS.has(element.sheetType)) {
         const flat = [];
         for (const g of element.groups) {
           for (const q of g.questions) {
@@ -353,6 +359,7 @@ class ProblemTreeProvider {
       a2z: "mortar-board",
       sde: "briefcase",
       "planly-mark": "calendar",
+      "pattern-mastery": "layers",
       gfg: "symbol-method",
       cses: "layers",
       cp31: "flame",

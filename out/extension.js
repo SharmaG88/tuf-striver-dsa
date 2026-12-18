@@ -89,7 +89,7 @@ function activate(context) {
 
   const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);
   statusBarItem.command = "tufStriver.search";
-  statusBarItem.tooltip = "Search Striver A2Z, SDE Sheet & Planly problems";
+  statusBarItem.tooltip = "Search Striver A2Z, SDE Sheet, Planly & Pattern Mastery problems";
 
   async function updateStatusBar() {
     await treeProvider.reloadStatuses();
@@ -108,7 +108,8 @@ function activate(context) {
     const a2z = countSheet(treeProvider.a2zGroups);
     const sde = countSheet(treeProvider.sdeGroups);
     const mark = countSheet(treeProvider.planlyMarkGroups);
-    statusBarItem.text = `$(mortar-board) Striver: ${a2z.solved}/${a2z.total} · SDE: ${sde.solved}/${sde.total} · Planly: ${mark.solved}/${mark.total}`;
+    const pm = countSheet(treeProvider.patternMasteryGroups);
+    statusBarItem.text = `$(mortar-board) A2Z: ${a2z.solved}/${a2z.total} · SDE: ${sde.solved}/${sde.total} · Planly: ${mark.solved}/${mark.total} · Patterns: ${pm.solved}/${pm.total}`;
     statusBarItem.show();
   }
 
@@ -332,7 +333,7 @@ function activate(context) {
 
   async function handleSearch() {
     const query = await vscode.window.showInputBox({
-      prompt: "Search Striver A2Z, SDE Sheet & Planly problems (leave empty to clear)",
+      prompt: "Search Striver A2Z, SDE Sheet, Planly & Pattern Mastery problems (leave empty to clear)",
       value: treeProvider.searchQuery,
       placeHolder: "e.g. Two Sum, Kadane, Dynamic Programming"
     });
