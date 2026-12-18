@@ -28,12 +28,39 @@ class CacheStore {
 
   async load() {
     if (!this.data) {
-      this.data = await readJsonSafe(this.filePath, { problems: {} });
+      this.data = await readJsonSafe(this.filePath, { problems: {}, customMatches: {} });
       if (!this.data.problems || typeof this.data.problems !== "object") {
         this.data.problems = {};
       }
+      if (!this.data.customMatches || typeof this.data.customMatches !== "object") {
+        this.data.customMatches = {};
+      }
     }
     return this.data;
+  }
+
+  async getAllLeetCodeMatches() {
+    const store = await this.load();
+    return { ...store.customMatches };
+  }
+
+  async getLeetCodeMatch(id) {
+    const store = await this.load();
+    return store.customMatches[id] || null;
+  }
+
+  async setLeetCodeMatch(id, match) {
+    const store = await this.load();
+    if (!match) {
+      delete store.customMatches[id];
+    } else {
+      store.customMatches[id] = {
+        ...match,
+        updatedAt: Date.now()
+      };
+    }
+    await writeJsonAtomic(this.filePath, store);
+    return store.customMatches[id] || null;
   }
 
   async getProblem(id) {

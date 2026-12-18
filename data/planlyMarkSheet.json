@@ -200,11 +200,15 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
           "Arrays"
         ],
         "patternTags": [
           "Basic Traversal / Scan"
-        ]
+        ],
+        "leetcodeSlug": "max-consecutive-ones",
+        "leetcodeId": "485",
+        "leetcodeQuestionId": "485"
       },
       {
         "id": "left-rotate-array-by-one",
@@ -222,11 +226,17 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Math",
+          "Two Pointers",
           "Arrays"
         ],
         "patternTags": [
           "Basic Traversal / Scan"
-        ]
+        ],
+        "leetcodeSlug": "rotate-array",
+        "leetcodeId": "189",
+        "leetcodeQuestionId": "189"
       },
       {
         "id": "left-rotate-array",
@@ -244,11 +254,17 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Math",
+          "Two Pointers",
           "Arrays"
         ],
         "patternTags": [
           "Basic Traversal / Scan"
-        ]
+        ],
+        "leetcodeSlug": "rotate-array",
+        "leetcodeId": "189",
+        "leetcodeQuestionId": "189"
       },
       {
         "id": "move-zeros-to-end",
@@ -266,11 +282,16 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Two Pointers",
           "Arrays"
         ],
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "leetcodeSlug": "move-zeroes",
+        "leetcodeId": "283",
+        "leetcodeQuestionId": "283"
       },
       {
         "id": "remove-duplicates-from-sorted-array",
@@ -288,11 +309,16 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Two Pointers",
           "Arrays"
         ],
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "leetcodeSlug": "remove-duplicates-from-sorted-array",
+        "leetcodeId": "26",
+        "leetcodeQuestionId": "26"
       },
       {
         "id": "find-missing-number",
@@ -310,12 +336,20 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
-          "Arrays",
-          "Bit Manipulation"
+          "Array",
+          "Hash Table",
+          "Math",
+          "Binary Search",
+          "Bit Manipulation",
+          "Sorting",
+          "Arrays"
         ],
         "patternTags": [
           "Bitwise XOR"
-        ]
+        ],
+        "leetcodeSlug": "missing-number",
+        "leetcodeId": "268",
+        "leetcodeQuestionId": "268"
       },
       {
         "id": "union-of-two-sorted-arrays",
@@ -348,18 +382,26 @@
         "duration": "13 min",
         "url": "https://takeuforward.org/practice/dsa/intersection-of-two-sorted-arrays?source=strivers-a2z-dsa-sheet",
         "tufUrl": "https://takeuforward.org/practice/dsa/intersection-of-two-sorted-arrays?source=strivers-a2z-dsa-sheet",
-        "leetcodeUrl": "",
+        "leetcodeUrl": "https://leetcode.com/problems/intersection-of-two-arrays/",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/intersection-of-two-arrays",
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Two Pointers",
+          "Binary Search",
+          "Sorting",
           "Arrays"
         ],
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "leetcodeSlug": "intersection-of-two-arrays",
+        "leetcodeId": "349",
+        "leetcodeQuestionId": "349"
       },
       {
         "id": "majority-element-i",
@@ -377,12 +419,21 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Divide and Conquer",
+          "Sorting",
+          "Counting",
+          "Boyer–Moore Majority Vote Algorithm",
           "Arrays",
           "Hashing"
         ],
         "patternTags": [
           "Basic Traversal / Scan"
-        ]
+        ],
+        "leetcodeSlug": "majority-element",
+        "leetcodeId": "169",
+        "leetcodeQuestionId": "169"
       },
       {
         "id": "leaders-in-an-array",
@@ -400,11 +451,17 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Stack",
+          "Monotonic Stack",
           "Arrays"
         ],
         "patternTags": [
           "Basic Traversal / Scan"
-        ]
+        ],
+        "leetcodeSlug": "buildings-with-an-ocean-view",
+        "leetcodeId": "1762",
+        "leetcodeQuestionId": "1909"
       },
       {
         "id": "rearrange-array-elements-by-sign",
@@ -422,11 +479,17 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Two Pointers",
+          "Simulation",
           "Arrays"
         ],
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "leetcodeSlug": "rearrange-array-elements-by-sign",
+        "leetcodeId": "2149",
+        "leetcodeQuestionId": "2271"
       },
       {
         "id": "print-the-matrix-in-spiral-manner",
@@ -444,11 +507,17 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Matrix",
+          "Simulation",
           "Arrays"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "spiral-matrix",
+        "leetcodeId": "54",
+        "leetcodeQuestionId": "54"
       },
       {
         "id": "pascals-triangle-i",
@@ -466,12 +535,17 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Dynamic Programming",
           "Arrays",
           "Mathematics"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "pascals-triangle",
+        "leetcodeId": "118",
+        "leetcodeQuestionId": "118"
       },
       {
         "id": "pascals-triangle-ii",
@@ -489,12 +563,16 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
-          "Arrays",
-          "Dynamic Programming"
+          "Array",
+          "Dynamic Programming",
+          "Arrays"
         ],
         "patternTags": [
           "Grid DP"
-        ]
+        ],
+        "leetcodeSlug": "pascals-triangle-ii",
+        "leetcodeId": "119",
+        "leetcodeQuestionId": "119"
       },
       {
         "id": "pascals-triangle-iii",
@@ -505,19 +583,24 @@
         "duration": "7 min",
         "url": "https://takeuforward.org/practice/dsa/pascals-triangle-iii?source=strivers-a2z-dsa-sheet",
         "tufUrl": "https://takeuforward.org/practice/dsa/pascals-triangle-iii?source=strivers-a2z-dsa-sheet",
-        "leetcodeUrl": "",
+        "leetcodeUrl": "https://leetcode.com/problems/pascals-triangle/",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/multi-dimensional-arrays/pascals-triangle-first-n-rows",
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Dynamic Programming",
           "Arrays",
           "Mathematics"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "pascals-triangle",
+        "leetcodeId": "118",
+        "leetcodeQuestionId": "118"
       },
       {
         "id": "rotate-matrix-by-90-degrees",
@@ -535,11 +618,17 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Math",
+          "Matrix",
           "Arrays"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "rotate-image",
+        "leetcodeId": "48",
+        "leetcodeQuestionId": "48"
       },
       {
         "id": "two-sum",
@@ -557,12 +646,17 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Hash Table",
           "Arrays",
           "Hashing"
         ],
         "patternTags": [
           "Basic Traversal / Scan"
-        ]
+        ],
+        "leetcodeSlug": "two-sum",
+        "leetcodeId": "1",
+        "leetcodeQuestionId": "1"
       },
       {
         "id": "3-sum",
@@ -580,12 +674,18 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Two Pointers",
+          "Sorting",
           "Arrays"
         ],
         "patternTags": [
           "Two Pointer",
           "Sort and Scan"
-        ]
+        ],
+        "leetcodeSlug": "3sum",
+        "leetcodeId": "15",
+        "leetcodeQuestionId": "15"
       },
       {
         "id": "4-sum",
@@ -603,12 +703,18 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Two Pointers",
+          "Sorting",
           "Arrays"
         ],
         "patternTags": [
           "Two Pointer",
           "Sort and Scan"
-        ]
+        ],
+        "leetcodeSlug": "4sum",
+        "leetcodeId": "18",
+        "leetcodeQuestionId": "18"
       },
       {
         "id": "sort-an-array-of-0's-1's-and-2's",
@@ -626,12 +732,19 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
-          "Arrays",
-          "Sorting"
+          "Array",
+          "Two Pointers",
+          "Sorting",
+          "Quicksort",
+          "Bubble Sort",
+          "Arrays"
         ],
         "patternTags": [
           "Sort and Scan"
-        ]
+        ],
+        "leetcodeSlug": "sort-colors",
+        "leetcodeId": "75",
+        "leetcodeQuestionId": "75"
       },
       {
         "id": "kadane's-algorithm",
@@ -649,11 +762,17 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Divide and Conquer",
+          "Dynamic Programming",
           "Arrays"
         ],
         "patternTags": [
           "Basic Traversal / Scan"
-        ]
+        ],
+        "leetcodeSlug": "maximum-subarray",
+        "leetcodeId": "53",
+        "leetcodeQuestionId": "53"
       },
       {
         "id": "next-permutation",
@@ -671,11 +790,16 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Two Pointers",
           "Arrays"
         ],
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "leetcodeSlug": "next-permutation",
+        "leetcodeId": "31",
+        "leetcodeQuestionId": "31"
       },
       {
         "id": "majority-element-ii",
@@ -693,12 +817,20 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Sorting",
+          "Counting",
+          "Boyer–Moore Majority Vote Algorithm",
           "Arrays",
           "Hashing"
         ],
         "patternTags": [
           "Frequency Counting"
-        ]
+        ],
+        "leetcodeSlug": "majority-element-ii",
+        "leetcodeId": "229",
+        "leetcodeQuestionId": "229"
       },
       {
         "id": "find-the-repeating-and-missing-number",
@@ -709,19 +841,26 @@
         "duration": "41 min",
         "url": "https://takeuforward.org/practice/dsa/find-the-repeating-and-missing-number?source=strivers-a2z-dsa-sheet",
         "tufUrl": "https://takeuforward.org/practice/dsa/find-the-repeating-and-missing-number?source=strivers-a2z-dsa-sheet",
-        "leetcodeUrl": "",
+        "leetcodeUrl": "https://leetcode.com/problems/find-missing-and-repeated-values/",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/find-the-missing-and-repeating-numbers-in-an-array",
         "youtubeUrl": "https://youtu.be/2D0D8HE6uak",
         "isPremium": false,
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Math",
+          "Matrix",
           "Arrays",
           "Sorting"
         ],
         "patternTags": [
           "Sort and Scan"
-        ]
+        ],
+        "leetcodeSlug": "find-missing-and-repeated-values",
+        "leetcodeId": "2965",
+        "leetcodeQuestionId": "3227"
       },
       {
         "id": "count-inversions",
@@ -761,11 +900,22 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Binary Search",
+          "Divide and Conquer",
+          "Binary Indexed Tree",
+          "Segment Tree",
+          "Merge Sort",
+          "Ordered Set",
+          "Treap",
           "Arrays"
         ],
         "patternTags": [
           "Divide and Conquer"
-        ]
+        ],
+        "leetcodeSlug": "reverse-pairs",
+        "leetcodeId": "493",
+        "leetcodeQuestionId": "493"
       },
       {
         "id": "maximum-product-subarray-in-an-array",
@@ -783,11 +933,16 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Dynamic Programming",
           "Arrays"
         ],
         "patternTags": [
           "Basic Traversal / Scan"
-        ]
+        ],
+        "leetcodeSlug": "maximum-product-subarray",
+        "leetcodeId": "152",
+        "leetcodeQuestionId": "152"
       },
       {
         "id": "merge-two-sorted-arrays-without-extra-space",
@@ -805,12 +960,18 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Two Pointers",
+          "Sorting",
           "Arrays"
         ],
         "patternTags": [
           "Two Pointer",
           "Sort and Scan"
-        ]
+        ],
+        "leetcodeSlug": "merge-sorted-array",
+        "leetcodeId": "88",
+        "leetcodeQuestionId": "88"
       },
       {
         "id": "basic-hashing",
@@ -846,13 +1007,19 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Union-Find",
           "Hashing",
           "Arrays",
           "Graphs"
         ],
         "patternTags": [
           "Basic Traversal / Scan"
-        ]
+        ],
+        "leetcodeSlug": "longest-consecutive-sequence",
+        "leetcodeId": "128",
+        "leetcodeQuestionId": "128"
       },
       {
         "id": "longest-subarray-with-sum-k",
@@ -870,12 +1037,18 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Prefix Sum",
           "Hashing",
           "Arrays"
         ],
         "patternTags": [
           "Prefix / Precomputation"
-        ]
+        ],
+        "leetcodeSlug": "maximum-size-subarray-sum-equals-k",
+        "leetcodeId": "325",
+        "leetcodeQuestionId": "325"
       },
       {
         "id": "count-subarrays-with-given-sum",
@@ -893,12 +1066,18 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Prefix Sum",
           "Hashing",
           "Arrays"
         ],
         "patternTags": [
           "Prefix / Precomputation"
-        ]
+        ],
+        "leetcodeSlug": "subarray-sum-equals-k",
+        "leetcodeId": "560",
+        "leetcodeQuestionId": "560"
       },
       {
         "id": "count-subarrays-with-given-xor-k",
@@ -940,11 +1119,16 @@
         "isTrial": false,
         "topic": "Strings",
         "topicTags": [
+          "Two Pointers",
+          "String",
           "Strings"
         ],
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "leetcodeSlug": "reverse-string",
+        "leetcodeId": "344",
+        "leetcodeQuestionId": "344"
       },
       {
         "id": "palindrome-check",
@@ -962,11 +1146,16 @@
         "isTrial": false,
         "topic": "Sliding Window Two Pointers",
         "topicTags": [
+          "Two Pointers",
+          "String",
           "Strings"
         ],
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "leetcodeSlug": "valid-palindrome",
+        "leetcodeId": "125",
+        "leetcodeQuestionId": "125"
       },
       {
         "id": "largest-odd-number-in-a-string",
@@ -984,13 +1173,19 @@
         "isTrial": false,
         "topic": "Strings",
         "topicTags": [
+          "Math",
+          "String",
+          "Greedy",
           "Strings",
           "Greedy Algorithms",
           "Mathematics"
         ],
         "patternTags": [
           "Greedy Choice"
-        ]
+        ],
+        "leetcodeSlug": "largest-odd-number-in-string",
+        "leetcodeId": "1903",
+        "leetcodeQuestionId": "2032"
       },
       {
         "id": "longest-common-prefix",
@@ -1008,13 +1203,19 @@
         "isTrial": false,
         "topic": "Strings",
         "topicTags": [
+          "Array",
+          "String",
+          "Trie",
           "Strings",
           "Tries",
           "Arrays"
         ],
         "patternTags": [
           "Prefix Matching"
-        ]
+        ],
+        "leetcodeSlug": "longest-common-prefix",
+        "leetcodeId": "14",
+        "leetcodeQuestionId": "14"
       },
       {
         "id": "isomorphic-string",
@@ -1032,12 +1233,17 @@
         "isTrial": false,
         "topic": "Hashing",
         "topicTags": [
+          "Hash Table",
+          "String",
           "Strings",
           "Hashing"
         ],
         "patternTags": [
           "Basic Traversal / Scan"
-        ]
+        ],
+        "leetcodeSlug": "isomorphic-strings",
+        "leetcodeId": "205",
+        "leetcodeQuestionId": "205"
       },
       {
         "id": "rotate-string",
@@ -1055,11 +1261,16 @@
         "isTrial": false,
         "topic": "Strings",
         "topicTags": [
+          "String",
+          "String Matching",
           "Strings"
         ],
         "patternTags": [
           "String Matching / Rolling Hash"
-        ]
+        ],
+        "leetcodeSlug": "rotate-string",
+        "leetcodeId": "796",
+        "leetcodeQuestionId": "812"
       },
       {
         "id": "valid-anagram",
@@ -1077,12 +1288,18 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Hash Table",
+          "String",
+          "Sorting",
           "Hashing",
           "Strings"
         ],
         "patternTags": [
           "Frequency Counting"
-        ]
+        ],
+        "leetcodeSlug": "valid-anagram",
+        "leetcodeId": "242",
+        "leetcodeQuestionId": "242"
       },
       {
         "id": "sort-characters-by-frequency",
@@ -1100,13 +1317,22 @@
         "isTrial": false,
         "topic": "Hashing",
         "topicTags": [
+          "Hash Table",
+          "String",
+          "Sorting",
+          "Heap (Priority Queue)",
+          "Bucket Sort",
+          "Counting",
           "Strings",
           "Hashing",
           "Heaps"
         ],
         "patternTags": [
           "Frequency Counting"
-        ]
+        ],
+        "leetcodeSlug": "sort-characters-by-frequency",
+        "leetcodeId": "451",
+        "leetcodeQuestionId": "451"
       }
     ]
   },
@@ -1130,12 +1356,16 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
           "Arrays"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "binary-search",
+        "leetcodeId": "704",
+        "leetcodeQuestionId": "792"
       },
       {
         "id": "lower-bound-",
@@ -1199,12 +1429,16 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
           "Arrays"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "search-insert-position",
+        "leetcodeId": "35",
+        "leetcodeQuestionId": "35"
       },
       {
         "id": "floor-and-ceil-in-sorted-array",
@@ -1245,12 +1479,16 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
           "Arrays"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "find-first-and-last-position-of-element-in-sorted-array",
+        "leetcodeId": "34",
+        "leetcodeQuestionId": "34"
       },
       {
         "id": "search-in-rotated-sorted-array-i",
@@ -1268,12 +1506,16 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
           "Arrays"
         ],
         "patternTags": [
           "Rotated Array Search"
-        ]
+        ],
+        "leetcodeSlug": "search-in-rotated-sorted-array",
+        "leetcodeId": "33",
+        "leetcodeQuestionId": "33"
       },
       {
         "id": "search-in-rotated-sorted-array-2",
@@ -1291,12 +1533,16 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
           "Arrays"
         ],
         "patternTags": [
           "Rotated Array Search"
-        ]
+        ],
+        "leetcodeSlug": "search-in-rotated-sorted-array-ii",
+        "leetcodeId": "81",
+        "leetcodeQuestionId": "81"
       },
       {
         "id": "find-minimum-in-rotated-sorted-array",
@@ -1314,12 +1560,16 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
           "Arrays"
         ],
         "patternTags": [
           "Rotated Array Search"
-        ]
+        ],
+        "leetcodeSlug": "find-minimum-in-rotated-sorted-array",
+        "leetcodeId": "153",
+        "leetcodeQuestionId": "153"
       },
       {
         "id": "find-out-how-many-times-the-array-is-rotated",
@@ -1360,12 +1610,16 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
           "Arrays"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "single-element-in-a-sorted-array",
+        "leetcodeId": "540",
+        "leetcodeQuestionId": "540"
       },
       {
         "id": "find-square-root-of-a-number",
@@ -1383,12 +1637,17 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Math",
           "Binary Search",
+          "Newton's Method",
           "Arrays"
         ],
         "patternTags": [
           "Search on Answer"
-        ]
+        ],
+        "leetcodeSlug": "sqrtx",
+        "leetcodeId": "69",
+        "leetcodeQuestionId": "69"
       },
       {
         "id": "find-nth-root-of-a-number",
@@ -1429,12 +1688,16 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
           "Arrays"
         ],
         "patternTags": [
           "Search on Answer"
-        ]
+        ],
+        "leetcodeSlug": "find-the-smallest-divisor-given-a-threshold",
+        "leetcodeId": "1283",
+        "leetcodeQuestionId": "1408"
       },
       {
         "id": "koko-eating-bananas",
@@ -1452,12 +1715,16 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
           "Arrays"
         ],
         "patternTags": [
           "Search on Answer"
-        ]
+        ],
+        "leetcodeSlug": "koko-eating-bananas",
+        "leetcodeId": "875",
+        "leetcodeQuestionId": "907"
       },
       {
         "id": "minimum-days-to-make-m-bouquets",
@@ -1475,12 +1742,16 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
           "Arrays"
         ],
         "patternTags": [
           "Search on Answer"
-        ]
+        ],
+        "leetcodeSlug": "minimum-number-of-days-to-make-m-bouquets",
+        "leetcodeId": "1482",
+        "leetcodeQuestionId": "1605"
       },
       {
         "id": "aggressive-cows",
@@ -1521,12 +1792,19 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
+          "Dynamic Programming",
+          "Greedy",
+          "Prefix Sum",
           "Arrays"
         ],
         "patternTags": [
           "Search on Answer"
-        ]
+        ],
+        "leetcodeSlug": "split-array-largest-sum",
+        "leetcodeId": "410",
+        "leetcodeQuestionId": "410"
       },
       {
         "id": "find-peak-element",
@@ -1544,12 +1822,16 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
           "Arrays"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "find-peak-element",
+        "leetcodeId": "162",
+        "leetcodeQuestionId": "162"
       },
       {
         "id": "median-of-2-sorted-arrays",
@@ -1567,12 +1849,17 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
+          "Divide and Conquer",
           "Arrays"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "median-of-two-sorted-arrays",
+        "leetcodeId": "4",
+        "leetcodeQuestionId": "4"
       },
       {
         "id": "kth-element-of-2-sorted-arrays",
@@ -1613,12 +1900,16 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
           "Arrays"
         ],
         "patternTags": [
           "Search on Answer"
-        ]
+        ],
+        "leetcodeSlug": "minimize-max-distance-to-gas-station",
+        "leetcodeId": "774",
+        "leetcodeQuestionId": "788"
       },
       {
         "id": "split-array---largest-sum",
@@ -1636,13 +1927,19 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
           "Dynamic Programming",
+          "Greedy",
+          "Prefix Sum",
           "Arrays"
         ],
         "patternTags": [
           "Search on Answer"
-        ]
+        ],
+        "leetcodeSlug": "split-array-largest-sum",
+        "leetcodeId": "410",
+        "leetcodeQuestionId": "410"
       },
       {
         "id": "find-row-with-maximum-1's",
@@ -1653,19 +1950,24 @@
         "duration": "10 min",
         "url": "https://takeuforward.org/practice/dsa/find-row-with-maximum-1's?source=strivers-a2z-dsa-sheet",
         "tufUrl": "https://takeuforward.org/practice/dsa/find-row-with-maximum-1's?source=strivers-a2z-dsa-sheet",
-        "leetcodeUrl": "",
+        "leetcodeUrl": "https://leetcode.com/problems/row-with-maximum-ones/",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/multi-dimensional-arrays/find-the-row-with-maximum-1s-in-a-sorted-binary-matrix",
         "youtubeUrl": "https://youtu.be/SCz-1TtYxDI",
         "isPremium": false,
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
+          "Matrix",
           "Binary Search",
           "Arrays"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "row-with-maximum-ones",
+        "leetcodeId": "2643",
+        "leetcodeQuestionId": "2737"
       },
       {
         "id": "search-in-a-2d-matrix",
@@ -1683,12 +1985,17 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
+          "Matrix",
           "Arrays"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "search-a-2d-matrix",
+        "leetcodeId": "74",
+        "leetcodeQuestionId": "74"
       },
       {
         "id": "search-in-2d-matrix-ii",
@@ -1706,12 +2013,18 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
+          "Divide and Conquer",
+          "Matrix",
           "Arrays"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "search-a-2d-matrix-ii",
+        "leetcodeId": "240",
+        "leetcodeQuestionId": "240"
       },
       {
         "id": "find-peak-element-ii",
@@ -1729,12 +2042,17 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
+          "Matrix",
           "Arrays"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "find-a-peak-element-ii",
+        "leetcodeId": "1901",
+        "leetcodeQuestionId": "2047"
       },
       {
         "id": "matrix-median",
@@ -1752,12 +2070,17 @@
         "isTrial": false,
         "topic": "Binary Search",
         "topicTags": [
+          "Array",
           "Binary Search",
+          "Matrix",
           "Arrays"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "median-of-a-row-wise-sorted-matrix",
+        "leetcodeId": "2387",
+        "leetcodeQuestionId": "2522"
       },
       {
         "id": "recursion-theory",
@@ -1811,12 +2134,17 @@
         "isTrial": false,
         "topic": "Maths Number Theory",
         "topicTags": [
+          "Math",
+          "Recursion",
           "Recursion & Backtracking",
           "Mathematics"
         ],
         "patternTags": [
           "Divide and Conquer"
-        ]
+        ],
+        "leetcodeSlug": "powx-n",
+        "leetcodeId": "50",
+        "leetcodeQuestionId": "50"
       },
       {
         "id": "generate-parentheses",
@@ -1834,13 +2162,19 @@
         "isTrial": false,
         "topic": "Recursion",
         "topicTags": [
-          "Recursion & Backtracking",
+          "String",
           "Dynamic Programming",
+          "Backtracking",
+          "Bracket Sequences",
+          "Recursion & Backtracking",
           "Strings"
         ],
         "patternTags": [
           "Permutations & Combinations"
-        ]
+        ],
+        "leetcodeSlug": "generate-parentheses",
+        "leetcodeId": "22",
+        "leetcodeQuestionId": "22"
       },
       {
         "id": "power-set",
@@ -1858,11 +2192,17 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Backtracking",
+          "Bit Manipulation",
           "Recursion & Backtracking"
         ],
         "patternTags": [
           "Subsets"
-        ]
+        ],
+        "leetcodeSlug": "subsets",
+        "leetcodeId": "78",
+        "leetcodeQuestionId": "78"
       },
       {
         "id": "check-if-there-exists-a-subsequence-with-sum-k",
@@ -1924,12 +2264,17 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Array",
+          "Backtracking",
           "Recursion & Backtracking",
           "Arrays"
         ],
         "patternTags": [
           "Permutations & Combinations"
-        ]
+        ],
+        "leetcodeSlug": "combination-sum",
+        "leetcodeId": "39",
+        "leetcodeQuestionId": "39"
       },
       {
         "id": "combination-sum-ii",
@@ -1947,12 +2292,17 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Backtracking",
           "Recursion & Backtracking",
           "Arrays"
         ],
         "patternTags": [
           "Permutations & Combinations"
-        ]
+        ],
+        "leetcodeSlug": "combination-sum-ii",
+        "leetcodeId": "40",
+        "leetcodeQuestionId": "40"
       },
       {
         "id": "subsets-i",
@@ -1970,12 +2320,18 @@
         "isTrial": false,
         "topic": "Recursion",
         "topicTags": [
+          "Array",
+          "Backtracking",
+          "Bit Manipulation",
           "Recursion & Backtracking",
           "Arrays"
         ],
         "patternTags": [
           "Subsets"
-        ]
+        ],
+        "leetcodeSlug": "subsets",
+        "leetcodeId": "78",
+        "leetcodeQuestionId": "78"
       },
       {
         "id": "subsets-ii",
@@ -1993,13 +2349,18 @@
         "isTrial": false,
         "topic": "Recursion",
         "topicTags": [
+          "Array",
+          "Backtracking",
+          "Bit Manipulation",
           "Recursion & Backtracking",
-          "Arrays",
-          "Bit Manipulation"
+          "Arrays"
         ],
         "patternTags": [
           "Subsets"
-        ]
+        ],
+        "leetcodeSlug": "subsets-ii",
+        "leetcodeId": "90",
+        "leetcodeQuestionId": "90"
       },
       {
         "id": "combination-sum-iii",
@@ -2017,12 +2378,17 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Backtracking",
           "Recursion & Backtracking",
           "Arrays"
         ],
         "patternTags": [
           "Permutations & Combinations"
-        ]
+        ],
+        "leetcodeSlug": "combination-sum-iii",
+        "leetcodeId": "216",
+        "leetcodeQuestionId": "216"
       },
       {
         "id": "letter-combinations-of-a-phone-number",
@@ -2040,13 +2406,19 @@
         "isTrial": false,
         "topic": "Recursion",
         "topicTags": [
+          "Hash Table",
+          "String",
+          "Backtracking",
           "Recursion & Backtracking",
           "Strings",
           "Hashing"
         ],
         "patternTags": [
           "Permutations & Combinations"
-        ]
+        ],
+        "leetcodeSlug": "letter-combinations-of-a-phone-number",
+        "leetcodeId": "17",
+        "leetcodeQuestionId": "17"
       },
       {
         "id": "palindrome-partitioning",
@@ -2064,13 +2436,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
-          "Recursion & Backtracking",
+          "String",
           "Dynamic Programming",
+          "Backtracking",
+          "Recursion & Backtracking",
           "Strings"
         ],
         "patternTags": [
           "Permutations & Combinations"
-        ]
+        ],
+        "leetcodeSlug": "palindrome-partitioning",
+        "leetcodeId": "131",
+        "leetcodeQuestionId": "131"
       },
       {
         "id": "word-search",
@@ -2088,13 +2465,21 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Array",
+          "String",
+          "Backtracking",
+          "Depth-First Search",
+          "Matrix",
           "Recursion & Backtracking",
           "Strings",
           "Arrays"
         ],
         "patternTags": [
           "Constraint Satisfaction"
-        ]
+        ],
+        "leetcodeSlug": "word-search",
+        "leetcodeId": "79",
+        "leetcodeQuestionId": "79"
       },
       {
         "id": "n-queen",
@@ -2112,12 +2497,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Backtracking",
+          "Algorithm X",
           "Recursion & Backtracking",
           "Arrays"
         ],
         "patternTags": [
           "Constraint Satisfaction"
-        ]
+        ],
+        "leetcodeSlug": "n-queens",
+        "leetcodeId": "51",
+        "leetcodeQuestionId": "51"
       },
       {
         "id": "rat-in-a-maze",
@@ -2181,13 +2572,22 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Backtracking",
+          "Matrix",
+          "Algorithm X",
+          "Dancing Links",
           "Recursion & Backtracking",
           "Arrays",
           "Hashing"
         ],
         "patternTags": [
           "Constraint Satisfaction"
-        ]
+        ],
+        "leetcodeSlug": "sudoku-solver",
+        "leetcodeId": "37",
+        "leetcodeQuestionId": "37"
       },
       {
         "id": "introduction-to-singly-linkedlist",
@@ -2291,7 +2691,10 @@
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "delete-node-in-a-linked-list",
+        "leetcodeId": "237",
+        "leetcodeQuestionId": "237"
       },
       {
         "id": "deletion-of-the-tail-of-ll",
@@ -2694,11 +3097,16 @@
         "isTrial": false,
         "topic": "Linked Lists",
         "topicTags": [
-          "Linked List"
+          "Linked List",
+          "Math",
+          "Recursion"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "add-two-numbers",
+        "leetcodeId": "2",
+        "leetcodeQuestionId": "2"
       },
       {
         "id": "segregate-odd-and-even-nodes-in-ll",
@@ -2720,7 +3128,10 @@
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "odd-even-linked-list",
+        "leetcodeId": "328",
+        "leetcodeQuestionId": "328"
       },
       {
         "id": "sort-a-ll-of-0's-1's-and-2's",
@@ -2760,11 +3171,15 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
-          "Linked List"
+          "Linked List",
+          "Two Pointers"
         ],
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "leetcodeSlug": "remove-nth-node-from-end-of-list",
+        "leetcodeId": "19",
+        "leetcodeQuestionId": "19"
       },
       {
         "id": "reverse-a-ll",
@@ -2782,11 +3197,15 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
-          "Linked List"
+          "Linked List",
+          "Recursion"
         ],
         "patternTags": [
           "In-place Reversal"
-        ]
+        ],
+        "leetcodeSlug": "reverse-linked-list",
+        "leetcodeId": "206",
+        "leetcodeQuestionId": "206"
       },
       {
         "id": "add-one-to-a-number-represented-by-ll",
@@ -2804,11 +3223,15 @@
         "isTrial": false,
         "topic": "Linked Lists",
         "topicTags": [
-          "Linked List"
+          "Linked List",
+          "Math"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "plus-one-linked-list",
+        "leetcodeId": "369",
+        "leetcodeQuestionId": "369"
       },
       {
         "id": "find-middle-of-linked-list",
@@ -2826,11 +3249,15 @@
         "isTrial": false,
         "topic": "Linked Lists",
         "topicTags": [
-          "Linked List"
+          "Linked List",
+          "Two Pointers"
         ],
         "patternTags": [
           "Fast & Slow Pointers"
-        ]
+        ],
+        "leetcodeSlug": "middle-of-the-linked-list",
+        "leetcodeId": "876",
+        "leetcodeQuestionId": "908"
       },
       {
         "id": "delete-the-middle-node-in-ll",
@@ -2848,11 +3275,15 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
-          "Linked List"
+          "Linked List",
+          "Two Pointers"
         ],
         "patternTags": [
           "Fast & Slow Pointers"
-        ]
+        ],
+        "leetcodeSlug": "delete-the-middle-node-of-a-linked-list",
+        "leetcodeId": "2095",
+        "leetcodeQuestionId": "2216"
       },
       {
         "id": "check-if-ll-is-palindrome-or-not",
@@ -2870,12 +3301,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
-          "Linked List"
+          "Linked List",
+          "Two Pointers",
+          "Stack",
+          "Recursion"
         ],
         "patternTags": [
           "Fast & Slow Pointers",
           "In-place Reversal"
-        ]
+        ],
+        "leetcodeSlug": "palindrome-linked-list",
+        "leetcodeId": "234",
+        "leetcodeQuestionId": "234"
       },
       {
         "id": "find-the-intersection-point-of-y-ll",
@@ -2893,11 +3330,16 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
-          "Linked List"
+          "Hash Table",
+          "Linked List",
+          "Two Pointers"
         ],
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "leetcodeSlug": "intersection-of-two-linked-lists",
+        "leetcodeId": "160",
+        "leetcodeQuestionId": "160"
       },
       {
         "id": "detect-a-loop-in-ll",
@@ -2915,11 +3357,17 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
-          "Linked List"
+          "Hash Table",
+          "Linked List",
+          "Two Pointers",
+          "Floyd's Cycle Finding Algorithm"
         ],
         "patternTags": [
           "Fast & Slow Pointers"
-        ]
+        ],
+        "leetcodeSlug": "linked-list-cycle",
+        "leetcodeId": "141",
+        "leetcodeQuestionId": "141"
       },
       {
         "id": "find-the-starting-point-in-ll",
@@ -2937,11 +3385,17 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
-          "Linked List"
+          "Hash Table",
+          "Linked List",
+          "Two Pointers",
+          "Floyd's Cycle Finding Algorithm"
         ],
         "patternTags": [
           "Fast & Slow Pointers"
-        ]
+        ],
+        "leetcodeSlug": "linked-list-cycle-ii",
+        "leetcodeId": "142",
+        "leetcodeQuestionId": "142"
       },
       {
         "id": "length-of-loop-in-ll",
@@ -2981,11 +3435,15 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
-          "Linked List"
+          "Linked List",
+          "Recursion"
         ],
         "patternTags": [
           "In-place Reversal"
-        ]
+        ],
+        "leetcodeSlug": "reverse-nodes-in-k-group",
+        "leetcodeId": "25",
+        "leetcodeQuestionId": "25"
       },
       {
         "id": "rotate-a-ll",
@@ -3004,11 +3462,15 @@
         "topic": "Linked Lists",
         "topicTags": [
           "Linked List",
+          "Two Pointers",
           "Arrays"
         ],
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "leetcodeSlug": "rotate-list",
+        "leetcodeId": "61",
+        "leetcodeQuestionId": "61"
       },
       {
         "id": "merge-sorted-lists-",
@@ -3027,11 +3489,15 @@
         "topic": "Blind 75",
         "topicTags": [
           "Linked List",
+          "Recursion",
           "Recursion & Backtracking"
         ],
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "leetcodeSlug": "merge-two-sorted-lists",
+        "leetcodeId": "21",
+        "leetcodeQuestionId": "21"
       },
       {
         "id": "flattening-of-ll",
@@ -3049,11 +3515,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
-          "Linked List"
+          "Linked List",
+          "Divide and Conquer",
+          "Heap (Priority Queue)",
+          "Merge Sort",
+          "Tournament Sort"
         ],
         "patternTags": [
           "K-way Merge"
-        ]
+        ],
+        "leetcodeSlug": "merge-k-sorted-lists",
+        "leetcodeId": "23",
+        "leetcodeQuestionId": "23"
       },
       {
         "id": "sort-ll",
@@ -3071,11 +3544,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
-          "Linked List"
+          "Linked List",
+          "Two Pointers",
+          "Divide and Conquer",
+          "Sorting",
+          "Merge Sort"
         ],
         "patternTags": [
           "Divide and Conquer"
-        ]
+        ],
+        "leetcodeSlug": "sort-list",
+        "leetcodeId": "148",
+        "leetcodeQuestionId": "148"
       },
       {
         "id": "clone-a-ll-with-random-and-next-pointer",
@@ -3093,11 +3573,15 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Hash Table",
           "Linked List"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "copy-list-with-random-pointer",
+        "leetcodeId": "138",
+        "leetcodeQuestionId": "138"
       },
       {
         "id": "delete-all-occurrences-of-a-key-in-dll",
@@ -3181,7 +3665,10 @@
         ],
         "patternTags": [
           "Bitwise XOR"
-        ]
+        ],
+        "leetcodeSlug": "minimum-bit-flips-to-convert-number",
+        "leetcodeId": "2220",
+        "leetcodeQuestionId": "2323"
       },
       {
         "id": "single-number---i",
@@ -3199,11 +3686,15 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
           "Bit Manipulation"
         ],
         "patternTags": [
           "Bitwise XOR"
-        ]
+        ],
+        "leetcodeSlug": "single-number",
+        "leetcodeId": "136",
+        "leetcodeQuestionId": "136"
       },
       {
         "id": "single-number---ii",
@@ -3221,12 +3712,16 @@
         "isTrial": false,
         "topic": "Bit Manipulation",
         "topicTags": [
+          "Array",
           "Bit Manipulation",
           "Arrays"
         ],
         "patternTags": [
           "Basic Traversal / Scan"
-        ]
+        ],
+        "leetcodeSlug": "single-number-ii",
+        "leetcodeId": "137",
+        "leetcodeQuestionId": "137"
       },
       {
         "id": "single-number---iii",
@@ -3244,12 +3739,16 @@
         "isTrial": false,
         "topic": "Bit Manipulation",
         "topicTags": [
+          "Array",
           "Bit Manipulation",
           "Arrays"
         ],
         "patternTags": [
           "Bitwise XOR"
-        ]
+        ],
+        "leetcodeSlug": "single-number-iii",
+        "leetcodeId": "260",
+        "leetcodeQuestionId": "260"
       },
       {
         "id": "divide-two-numbers-without-multiplication-and-division",
@@ -3267,11 +3766,15 @@
         "isTrial": false,
         "topic": "Bit Manipulation",
         "topicTags": [
+          "Math",
           "Bit Manipulation"
         ],
         "patternTags": [
           "Basic Traversal / Scan"
-        ]
+        ],
+        "leetcodeSlug": "divide-two-integers",
+        "leetcodeId": "29",
+        "leetcodeQuestionId": "29"
       },
       {
         "id": "power-set-bit-manipulation",
@@ -3289,11 +3792,16 @@
         "isTrial": false,
         "topic": "Bit Manipulation",
         "topicTags": [
+          "Array",
+          "Backtracking",
           "Bit Manipulation"
         ],
         "patternTags": [
           "Bitmask Enumeration"
-        ]
+        ],
+        "leetcodeSlug": "subsets",
+        "leetcodeId": "78",
+        "leetcodeQuestionId": "78"
       },
       {
         "id": "xor-of-numbers-in-a-given-range",
@@ -3351,11 +3859,17 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Sliding Window",
+          "Prefix Sum",
           "Arrays"
         ],
         "patternTags": [
           "Sliding Window"
-        ]
+        ],
+        "leetcodeSlug": "maximum-points-you-can-obtain-from-cards",
+        "leetcodeId": "1423",
+        "leetcodeQuestionId": "1538"
       },
       {
         "id": "longest-substring-without-repeating-characters",
@@ -3373,12 +3887,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Hash Table",
+          "String",
+          "Sliding Window",
           "Strings",
           "Hashing"
         ],
         "patternTags": [
           "Sliding Window"
-        ]
+        ],
+        "leetcodeSlug": "longest-substring-without-repeating-characters",
+        "leetcodeId": "3",
+        "leetcodeQuestionId": "3"
       },
       {
         "id": "max-consecutive-ones-iii",
@@ -3396,11 +3916,18 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Binary Search",
+          "Sliding Window",
+          "Prefix Sum",
           "Arrays"
         ],
         "patternTags": [
           "Sliding Window"
-        ]
+        ],
+        "leetcodeSlug": "max-consecutive-ones-iii",
+        "leetcodeId": "1004",
+        "leetcodeQuestionId": "1046"
       },
       {
         "id": "fruit-into-baskets",
@@ -3418,12 +3945,18 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Sliding Window",
           "Arrays",
           "Hashing"
         ],
         "patternTags": [
           "Sliding Window"
-        ]
+        ],
+        "leetcodeSlug": "fruit-into-baskets",
+        "leetcodeId": "904",
+        "leetcodeQuestionId": "940"
       }
     ]
   },
@@ -3447,12 +3980,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Hash Table",
+          "String",
+          "Sliding Window",
           "Strings",
           "Hashing"
         ],
         "patternTags": [
           "Sliding Window"
-        ]
+        ],
+        "leetcodeSlug": "longest-substring-with-at-most-k-distinct-characters",
+        "leetcodeId": "340",
+        "leetcodeQuestionId": "340"
       },
       {
         "id": "longest-repeating-character-replacement",
@@ -3470,12 +4009,18 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Hash Table",
+          "String",
+          "Sliding Window",
           "Strings",
           "Hashing"
         ],
         "patternTags": [
           "Sliding Window"
-        ]
+        ],
+        "leetcodeSlug": "longest-repeating-character-replacement",
+        "leetcodeId": "424",
+        "leetcodeQuestionId": "424"
       },
       {
         "id": "minimum-window-substring-",
@@ -3493,12 +4038,18 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Hash Table",
+          "String",
+          "Sliding Window",
           "Strings",
           "Hashing"
         ],
         "patternTags": [
           "Sliding Window"
-        ]
+        ],
+        "leetcodeSlug": "minimum-window-substring",
+        "leetcodeId": "76",
+        "leetcodeQuestionId": "76"
       },
       {
         "id": "number-of-substrings-containing-all-three-characters",
@@ -3516,12 +4067,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Hash Table",
+          "String",
+          "Sliding Window",
           "Strings",
           "Hashing"
         ],
         "patternTags": [
           "Sliding Window"
-        ]
+        ],
+        "leetcodeSlug": "number-of-substrings-containing-all-three-characters",
+        "leetcodeId": "1358",
+        "leetcodeQuestionId": "1460"
       },
       {
         "id": "binary-subarrays-with-sum",
@@ -3539,12 +4096,19 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Sliding Window",
+          "Prefix Sum",
           "Arrays",
           "Hashing"
         ],
         "patternTags": [
           "Sliding Window"
-        ]
+        ],
+        "leetcodeSlug": "binary-subarrays-with-sum",
+        "leetcodeId": "930",
+        "leetcodeQuestionId": "966"
       },
       {
         "id": "count-number-of-nice-subarrays",
@@ -3562,13 +4126,21 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Math",
+          "Sliding Window",
+          "Prefix Sum",
           "Arrays",
           "Hashing",
           "Mathematics"
         ],
         "patternTags": [
           "Sliding Window"
-        ]
+        ],
+        "leetcodeSlug": "count-number-of-nice-subarrays",
+        "leetcodeId": "1248",
+        "leetcodeQuestionId": "1370"
       },
       {
         "id": "implementation-using-different-ds",
@@ -3650,11 +4222,17 @@
         "isTrial": false,
         "topic": "Stack And Queue",
         "topicTags": [
+          "Stack",
+          "Design",
+          "Queue",
           "Stack & Queues"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "implement-stack-using-queues",
+        "leetcodeId": "225",
+        "leetcodeQuestionId": "225"
       },
       {
         "id": "implement-queue-using-stack",
@@ -3672,11 +4250,17 @@
         "isTrial": false,
         "topic": "Stack And Queue",
         "topicTags": [
+          "Stack",
+          "Design",
+          "Queue",
           "Stack & Queues"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "implement-queue-using-stacks",
+        "leetcodeId": "232",
+        "leetcodeQuestionId": "232"
       },
       {
         "id": "implement-stack-using-linkedlist",
@@ -3738,12 +4322,18 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "String",
+          "Stack",
+          "Bracket Sequences",
           "Stack & Queues",
           "Strings"
         ],
         "patternTags": [
           "Parentheses Matching"
-        ]
+        ],
+        "leetcodeSlug": "valid-parentheses",
+        "leetcodeId": "20",
+        "leetcodeQuestionId": "20"
       },
       {
         "id": "next-greater-element",
@@ -3761,12 +4351,19 @@
         "isTrial": false,
         "topic": "Dsa Quick Revision",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Stack",
+          "Monotonic Stack",
           "Stack & Queues",
           "Arrays"
         ],
         "patternTags": [
           "Monotonic Stack / Queue"
-        ]
+        ],
+        "leetcodeSlug": "next-greater-element-i",
+        "leetcodeId": "496",
+        "leetcodeQuestionId": "496"
       },
       {
         "id": "next-greater-element---2",
@@ -3784,12 +4381,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Stack",
+          "Monotonic Stack",
           "Stack & Queues",
           "Arrays"
         ],
         "patternTags": [
           "Monotonic Stack / Queue"
-        ]
+        ],
+        "leetcodeSlug": "next-greater-element-ii",
+        "leetcodeId": "503",
+        "leetcodeQuestionId": "503"
       },
       {
         "id": "asteroid-collision",
@@ -3807,12 +4410,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Stack",
+          "Simulation",
           "Stack & Queues",
           "Arrays"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "asteroid-collision",
+        "leetcodeId": "735",
+        "leetcodeQuestionId": "735"
       },
       {
         "id": "sum-of-subarray-minimums",
@@ -3830,13 +4439,19 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
-          "Stack & Queues",
+          "Array",
           "Dynamic Programming",
+          "Stack",
+          "Monotonic Stack",
+          "Stack & Queues",
           "Arrays"
         ],
         "patternTags": [
           "Monotonic Stack / Queue"
-        ]
+        ],
+        "leetcodeSlug": "sum-of-subarray-minimums",
+        "leetcodeId": "907",
+        "leetcodeQuestionId": "943"
       },
       {
         "id": "sum-of-subarray-ranges",
@@ -3854,12 +4469,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Stack",
+          "Monotonic Stack",
           "Stack & Queues",
           "Arrays"
         ],
         "patternTags": [
           "Monotonic Stack / Queue"
-        ]
+        ],
+        "leetcodeSlug": "sum-of-subarray-ranges",
+        "leetcodeId": "2104",
+        "leetcodeQuestionId": "2227"
       },
       {
         "id": "remove-k-digits",
@@ -3877,12 +4498,19 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "String",
+          "Stack",
+          "Greedy",
+          "Monotonic Stack",
           "Stack & Queues",
           "Strings"
         ],
         "patternTags": [
           "Monotonic Stack / Queue"
-        ]
+        ],
+        "leetcodeSlug": "remove-k-digits",
+        "leetcodeId": "402",
+        "leetcodeQuestionId": "402"
       },
       {
         "id": "implement-min-stack",
@@ -3900,11 +4528,16 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Stack",
+          "Design",
           "Stack & Queues"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "min-stack",
+        "leetcodeId": "155",
+        "leetcodeQuestionId": "155"
       },
       {
         "id": "sliding-window-maximum",
@@ -3922,13 +4555,22 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Queue",
+          "Sliding Window",
+          "Heap (Priority Queue)",
+          "Monotonic Queue",
+          "Range Minimum/Maximum Query",
           "Stack & Queues",
           "Arrays",
           "Heaps"
         ],
         "patternTags": [
           "Monotonic Stack / Queue"
-        ]
+        ],
+        "leetcodeSlug": "sliding-window-maximum",
+        "leetcodeId": "239",
+        "leetcodeQuestionId": "239"
       },
       {
         "id": "trapping-rainwater",
@@ -3946,12 +4588,20 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
+          "Two Pointers",
+          "Dynamic Programming",
+          "Stack",
+          "Monotonic Stack",
           "Stack & Queues",
           "Arrays"
         ],
         "patternTags": [
           "Monotonic Stack / Queue"
-        ]
+        ],
+        "leetcodeSlug": "trapping-rain-water",
+        "leetcodeId": "42",
+        "leetcodeQuestionId": "42"
       },
       {
         "id": "largest-rectangle-in-a-histogram",
@@ -3969,12 +4619,19 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Stack",
+          "Monotonic Stack",
+          "Range Minimum/Maximum Query",
           "Stack & Queues",
           "Arrays"
         ],
         "patternTags": [
           "Monotonic Stack / Queue"
-        ]
+        ],
+        "leetcodeSlug": "largest-rectangle-in-histogram",
+        "leetcodeId": "84",
+        "leetcodeQuestionId": "84"
       },
       {
         "id": "maximum-rectangles",
@@ -3992,12 +4649,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Dynamic Programming",
+          "Stack",
+          "Matrix",
+          "Monotonic Stack",
           "Stack & Queues",
           "Arrays"
         ],
         "patternTags": [
           "Monotonic Stack / Queue"
-        ]
+        ],
+        "leetcodeSlug": "maximal-rectangle",
+        "leetcodeId": "85",
+        "leetcodeQuestionId": "85"
       },
       {
         "id": "stock-span-problem",
@@ -4015,12 +4680,19 @@
         "isTrial": false,
         "topic": "Stack And Queue",
         "topicTags": [
+          "Stack",
+          "Design",
+          "Monotonic Stack",
+          "Data Stream",
           "Stack & Queues",
           "Arrays"
         ],
         "patternTags": [
           "Monotonic Stack / Queue"
-        ]
+        ],
+        "leetcodeSlug": "online-stock-span",
+        "leetcodeId": "901",
+        "leetcodeQuestionId": "937"
       },
       {
         "id": "celebrity-problem",
@@ -4038,12 +4710,18 @@
         "isTrial": false,
         "topic": "Stack And Queue",
         "topicTags": [
+          "Two Pointers",
+          "Graph Theory",
+          "Interactive",
           "Stack & Queues",
           "Arrays"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "find-the-celebrity",
+        "leetcodeId": "277",
+        "leetcodeQuestionId": "277"
       },
       {
         "id": "lru-cache",
@@ -4061,13 +4739,19 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
-          "Stack & Queues",
+          "Hash Table",
           "Linked List",
+          "Design",
+          "Doubly-Linked List",
+          "Stack & Queues",
           "Hashing"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "lru-cache",
+        "leetcodeId": "146",
+        "leetcodeQuestionId": "146"
       },
       {
         "id": "lfu-cache",
@@ -4085,13 +4769,19 @@
         "isTrial": false,
         "topic": "Stack And Queue",
         "topicTags": [
-          "Stack & Queues",
+          "Hash Table",
           "Linked List",
+          "Design",
+          "Doubly-Linked List",
+          "Stack & Queues",
           "Hashing"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "lfu-cache",
+        "leetcodeId": "460",
+        "leetcodeQuestionId": "460"
       },
       {
         "id": "assign-cookies",
@@ -4109,6 +4799,11 @@
         "isTrial": false,
         "topic": "Greedy",
         "topicTags": [
+          "Array",
+          "Two Pointers",
+          "Greedy",
+          "Sorting",
+          "Quicksort",
           "Greedy Algorithms",
           "Dynamic Programming",
           "Arrays"
@@ -4116,7 +4811,10 @@
         "patternTags": [
           "Greedy Choice",
           "Sort and Scan"
-        ]
+        ],
+        "leetcodeSlug": "assign-cookies",
+        "leetcodeId": "455",
+        "leetcodeQuestionId": "455"
       },
       {
         "id": "lemonade-change",
@@ -4134,12 +4832,17 @@
         "isTrial": false,
         "topic": "Greedy",
         "topicTags": [
+          "Array",
+          "Greedy",
           "Greedy Algorithms",
           "Arrays"
         ],
         "patternTags": [
           "Greedy Choice"
-        ]
+        ],
+        "leetcodeSlug": "lemonade-change",
+        "leetcodeId": "860",
+        "leetcodeQuestionId": "890"
       },
       {
         "id": "jump-game---i",
@@ -4157,13 +4860,18 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
-          "Greedy Algorithms",
+          "Array",
           "Dynamic Programming",
+          "Greedy",
+          "Greedy Algorithms",
           "Arrays"
         ],
         "patternTags": [
           "Greedy Choice"
-        ]
+        ],
+        "leetcodeSlug": "jump-game",
+        "leetcodeId": "55",
+        "leetcodeQuestionId": "55"
       },
       {
         "id": "shortest-job-first",
@@ -4250,13 +4958,20 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Array",
+          "Dynamic Programming",
+          "Greedy",
+          "Sorting",
           "Greedy Algorithms",
           "Arrays"
         ],
         "patternTags": [
           "Intervals / Scheduling",
           "Sort and Scan"
-        ]
+        ],
+        "leetcodeSlug": "non-overlapping-intervals",
+        "leetcodeId": "435",
+        "leetcodeQuestionId": "435"
       },
       {
         "id": "insert-interval",
@@ -4274,12 +4989,16 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Array",
           "Greedy Algorithms",
           "Arrays"
         ],
         "patternTags": [
           "Intervals / Scheduling"
-        ]
+        ],
+        "leetcodeSlug": "insert-interval",
+        "leetcodeId": "57",
+        "leetcodeQuestionId": "57"
       },
       {
         "id": "minimum-number-of-platforms-required-for-a-railway",
@@ -4297,12 +5016,21 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Two Pointers",
+          "Greedy",
+          "Sorting",
+          "Heap (Priority Queue)",
+          "Prefix Sum",
           "Greedy Algorithms",
           "Mathematics"
         ],
         "patternTags": [
           "Intervals / Scheduling"
-        ]
+        ],
+        "leetcodeSlug": "divide-intervals-into-minimum-number-of-groups",
+        "leetcodeId": "2406",
+        "leetcodeQuestionId": "2488"
       },
       {
         "id": "valid-paranthesis-checker",
@@ -4320,12 +5048,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "String",
+          "Dynamic Programming",
+          "Stack",
+          "Greedy",
+          "Bracket Sequences",
           "Greedy Algorithms",
           "Arrays"
         ],
         "patternTags": [
           "Greedy Choice"
-        ]
+        ],
+        "leetcodeSlug": "valid-parenthesis-string",
+        "leetcodeId": "678",
+        "leetcodeQuestionId": "678"
       },
       {
         "id": "candy",
@@ -4343,12 +5079,17 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Greedy",
           "Greedy Algorithms",
           "Arrays"
         ],
         "patternTags": [
           "Greedy Choice"
-        ]
+        ],
+        "leetcodeSlug": "candy",
+        "leetcodeId": "135",
+        "leetcodeQuestionId": "135"
       },
       {
         "id": "introduction-",
@@ -4384,12 +5125,19 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Stack",
+          "Tree",
+          "Depth-First Search",
+          "Binary Tree",
           "Binary Trees",
           "Recursion & Backtracking"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "binary-tree-inorder-traversal",
+        "leetcodeId": "94",
+        "leetcodeQuestionId": "94"
       },
       {
         "id": "preorder-traversal",
@@ -4407,11 +5155,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Stack",
+          "Tree",
+          "Depth-First Search",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "binary-tree-preorder-traversal",
+        "leetcodeId": "144",
+        "leetcodeQuestionId": "144"
       },
       {
         "id": "postorder-traversal",
@@ -4429,11 +5184,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Stack",
+          "Tree",
+          "Depth-First Search",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "binary-tree-postorder-traversal",
+        "leetcodeId": "145",
+        "leetcodeQuestionId": "145"
       },
       {
         "id": "level-order-traversal",
@@ -4451,11 +5213,17 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Tree",
+          "Breadth-First Search",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "BFS / Level Order"
-        ]
+        ],
+        "leetcodeSlug": "binary-tree-level-order-traversal",
+        "leetcodeId": "102",
+        "leetcodeQuestionId": "102"
       },
       {
         "id": "pre,-post,-inorder-in-one-traversal",
@@ -4495,12 +5263,19 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Tree",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Binary Tree",
           "Binary Trees",
           "Recursion & Backtracking"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "maximum-depth-of-binary-tree",
+        "leetcodeId": "104",
+        "leetcodeQuestionId": "104"
       },
       {
         "id": "check-if-two-trees-are-identical-or-not",
@@ -4518,11 +5293,18 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Tree",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "same-tree",
+        "leetcodeId": "100",
+        "leetcodeQuestionId": "100"
       },
       {
         "id": "check-for-balanced-binary-tree",
@@ -4540,11 +5322,17 @@
         "isTrial": false,
         "topic": "Strivers 150 Master Patterns In Dsa",
         "topicTags": [
+          "Tree",
+          "Depth-First Search",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "balanced-binary-tree",
+        "leetcodeId": "110",
+        "leetcodeQuestionId": "110"
       },
       {
         "id": "diameter-of-binary-tree",
@@ -4562,11 +5350,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Tree",
+          "Depth-First Search",
+          "Binary Tree",
+          "DP on Trees",
           "Binary Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "diameter-of-binary-tree",
+        "leetcodeId": "543",
+        "leetcodeQuestionId": "543"
       },
       {
         "id": "maximum-path-sum-",
@@ -4584,11 +5379,19 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Dynamic Programming",
+          "Tree",
+          "Depth-First Search",
+          "Binary Tree",
+          "DP on Trees",
           "Binary Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "binary-tree-maximum-path-sum",
+        "leetcodeId": "124",
+        "leetcodeQuestionId": "124"
       },
       {
         "id": "check-for-symmetrical-bts",
@@ -4606,12 +5409,19 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Tree",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Binary Tree",
           "Binary Trees",
           "Recursion & Backtracking"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "symmetric-tree",
+        "leetcodeId": "101",
+        "leetcodeQuestionId": "101"
       },
       {
         "id": "zig-zag-or-spiral-traversal",
@@ -4629,11 +5439,17 @@
         "isTrial": false,
         "topic": "Strivers 150 Master Patterns In Dsa",
         "topicTags": [
+          "Tree",
+          "Breadth-First Search",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "BFS / Level Order"
-        ]
+        ],
+        "leetcodeSlug": "binary-tree-zigzag-level-order-traversal",
+        "leetcodeId": "103",
+        "leetcodeQuestionId": "103"
       },
       {
         "id": "boundary-traversal",
@@ -4651,11 +5467,17 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Tree",
+          "Depth-First Search",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "boundary-of-binary-tree",
+        "leetcodeId": "545",
+        "leetcodeQuestionId": "545"
       },
       {
         "id": "vertical-order-traversal",
@@ -4673,11 +5495,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Hash Table",
+          "Tree",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Sorting",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "BFS / Level Order"
-        ]
+        ],
+        "leetcodeSlug": "vertical-order-traversal-of-a-binary-tree",
+        "leetcodeId": "987",
+        "leetcodeQuestionId": "1029"
       },
       {
         "id": "top-view-of-bt",
@@ -4745,11 +5576,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Tree",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "BFS / Level Order"
-        ]
+        ],
+        "leetcodeSlug": "binary-tree-right-side-view",
+        "leetcodeId": "199",
+        "leetcodeQuestionId": "199"
       },
       {
         "id": "print-root-to-leaf-path-in-bt",
@@ -4789,11 +5627,19 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Tree",
+          "Depth-First Search",
+          "Binary Tree",
+          "Binary Lifting",
+          "Lowest Common Ancestor",
           "Binary Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "lowest-common-ancestor-of-a-binary-tree",
+        "leetcodeId": "236",
+        "leetcodeQuestionId": "236"
       },
       {
         "id": "maximum-width-of-bt",
@@ -4811,11 +5657,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Tree",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "BFS / Level Order"
-        ]
+        ],
+        "leetcodeSlug": "maximum-width-of-binary-tree",
+        "leetcodeId": "662",
+        "leetcodeQuestionId": "662"
       },
       {
         "id": "print-all-nodes-at-a-distance-of-k-in-bt",
@@ -4833,11 +5686,19 @@
         "isTrial": false,
         "topic": "Strivers 180 Master Dsa Patterns",
         "topicTags": [
+          "Hash Table",
+          "Tree",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "all-nodes-distance-k-in-binary-tree",
+        "leetcodeId": "863",
+        "leetcodeQuestionId": "893"
       },
       {
         "id": "minimum-time-taken-to-burn-the-bt-from-a-given-node",
@@ -4877,11 +5738,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Binary Search",
+          "Bit Manipulation",
+          "Tree",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "count-complete-tree-nodes",
+        "leetcodeId": "222",
+        "leetcodeQuestionId": "222"
       },
       {
         "id": "requirements-needed-to-construct-a-unique-bt",
@@ -4921,12 +5789,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Divide and Conquer",
+          "Tree",
+          "Binary Tree",
           "Binary Trees",
           "Hashing"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+        "leetcodeId": "105",
+        "leetcodeQuestionId": "105"
       },
       {
         "id": "construct-a-bt-from-postorder-and-inorder",
@@ -4944,12 +5820,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Divide and Conquer",
+          "Tree",
+          "Binary Tree",
           "Binary Trees",
           "Hashing"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "construct-binary-tree-from-inorder-and-postorder-traversal",
+        "leetcodeId": "106",
+        "leetcodeQuestionId": "106"
       },
       {
         "id": "serialize-and-de-serialize-bt",
@@ -4967,11 +5851,20 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "String",
+          "Tree",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Design",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "serialize-and-deserialize-binary-tree",
+        "leetcodeId": "297",
+        "leetcodeQuestionId": "297"
       },
       {
         "id": "morris-inorder-traversal-",
@@ -4989,11 +5882,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Stack",
+          "Tree",
+          "Depth-First Search",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "binary-tree-inorder-traversal",
+        "leetcodeId": "94",
+        "leetcodeQuestionId": "94"
       },
       {
         "id": "morris-preorder-traversal-",
@@ -5011,11 +5911,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Stack",
+          "Tree",
+          "Depth-First Search",
+          "Binary Tree",
           "Binary Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "binary-tree-preorder-traversal",
+        "leetcodeId": "144",
+        "leetcodeQuestionId": "144"
       },
       {
         "id": "introduction-to-bst",
@@ -5051,11 +5958,17 @@
         "isTrial": false,
         "topic": "Strivers 150 Master Patterns In Dsa",
         "topicTags": [
+          "Tree",
+          "Binary Search Tree",
+          "Binary Tree",
           "Binary Search Trees"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "search-in-a-binary-search-tree",
+        "leetcodeId": "700",
+        "leetcodeQuestionId": "783"
       },
       {
         "id": "floor-and-ceil-in-a-bst",
@@ -5095,11 +6008,17 @@
         "isTrial": false,
         "topic": "Strivers 150 Master Patterns In Dsa",
         "topicTags": [
+          "Tree",
+          "Binary Search Tree",
+          "Binary Tree",
           "Binary Search Trees"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "insert-into-a-binary-search-tree",
+        "leetcodeId": "701",
+        "leetcodeQuestionId": "784"
       },
       {
         "id": "delete-a-node-in-bst",
@@ -5117,11 +6036,17 @@
         "isTrial": false,
         "topic": "Strivers 150 Master Patterns In Dsa",
         "topicTags": [
+          "Tree",
+          "Binary Search Tree",
+          "Binary Tree",
           "Binary Search Trees"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "delete-node-in-a-bst",
+        "leetcodeId": "450",
+        "leetcodeQuestionId": "450"
       },
       {
         "id": "kth-smallest-and-largest-element-in-bst",
@@ -5139,11 +6064,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Tree",
+          "Depth-First Search",
+          "Binary Search Tree",
+          "Binary Tree",
           "Binary Search Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "kth-smallest-element-in-a-bst",
+        "leetcodeId": "230",
+        "leetcodeQuestionId": "230"
       },
       {
         "id": "check-if-a-tree-is-a-bst-or-not",
@@ -5161,12 +6093,19 @@
         "isTrial": false,
         "topic": "All Dsa Problems",
         "topicTags": [
+          "Tree",
+          "Depth-First Search",
+          "Binary Search Tree",
+          "Binary Tree",
           "Binary Search Trees",
           "Binary Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "validate-binary-search-tree",
+        "leetcodeId": "98",
+        "leetcodeQuestionId": "98"
       },
       {
         "id": "lca-in-bst",
@@ -5184,11 +6123,20 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Tree",
+          "Depth-First Search",
+          "Binary Search Tree",
+          "Binary Tree",
+          "Binary Lifting",
+          "Lowest Common Ancestor",
           "Binary Search Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "lowest-common-ancestor-of-a-binary-search-tree",
+        "leetcodeId": "235",
+        "leetcodeQuestionId": "235"
       },
       {
         "id": "construct-a-bst-from-a-preorder-traversal",
@@ -5206,11 +6154,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Stack",
+          "Tree",
+          "Binary Search Tree",
+          "Monotonic Stack",
+          "Binary Tree",
           "Binary Search Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "construct-binary-search-tree-from-preorder-traversal",
+        "leetcodeId": "1008",
+        "leetcodeQuestionId": "1050"
       },
       {
         "id": "inorder-successor-and-predecessor-in-bst",
@@ -5228,11 +6185,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Tree",
+          "Depth-First Search",
+          "Binary Search Tree",
+          "Binary Tree",
           "Binary Search Trees"
         ],
         "patternTags": [
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "inorder-successor-in-bst",
+        "leetcodeId": "285",
+        "leetcodeQuestionId": "285"
       },
       {
         "id": "bst-iterator",
@@ -5250,12 +6214,21 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Stack",
+          "Tree",
+          "Design",
+          "Binary Search Tree",
+          "Binary Tree",
+          "Iterator",
           "Binary Search Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition",
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "binary-search-tree-iterator",
+        "leetcodeId": "173",
+        "leetcodeQuestionId": "173"
       },
       {
         "id": "two-sum-in-bst",
@@ -5273,11 +6246,21 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Hash Table",
+          "Two Pointers",
+          "Tree",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Binary Search Tree",
+          "Binary Tree",
           "Binary Search Trees"
         ],
         "patternTags": [
           "Two Pointer"
-        ]
+        ],
+        "leetcodeSlug": "two-sum-iv-input-is-a-bst",
+        "leetcodeId": "653",
+        "leetcodeQuestionId": "653"
       },
       {
         "id": "correct-bst-with-two-nodes-swapped",
@@ -5295,11 +6278,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Tree",
+          "Depth-First Search",
+          "Binary Search Tree",
+          "Binary Tree",
           "Binary Search Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "recover-binary-search-tree",
+        "leetcodeId": "99",
+        "leetcodeQuestionId": "99"
       },
       {
         "id": "largest-bst-in-binary-tree",
@@ -5317,11 +6307,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Dynamic Programming",
+          "Tree",
+          "Depth-First Search",
+          "Binary Search Tree",
+          "Binary Tree",
+          "DP on Trees",
           "Binary Search Trees"
         ],
         "patternTags": [
           "Tree DFS / Recursive Decomposition"
-        ]
+        ],
+        "leetcodeSlug": "largest-bst-subtree",
+        "leetcodeId": "333",
+        "leetcodeQuestionId": "333"
       },
       {
         "id": "heaps-theory",
@@ -5514,13 +6513,21 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Divide and Conquer",
+          "Sorting",
+          "Heap (Priority Queue)",
+          "Quickselect",
           "Heaps",
           "Arrays"
         ],
         "patternTags": [
           "Top K Elements",
           "Priority Queue"
-        ]
+        ],
+        "leetcodeSlug": "kth-largest-element-in-an-array",
+        "leetcodeId": "215",
+        "leetcodeQuestionId": "215"
       },
       {
         "id": "kth-largest-element-in-a-stream-of-running-integers",
@@ -5538,13 +6545,22 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Tree",
+          "Design",
+          "Binary Search Tree",
+          "Heap (Priority Queue)",
+          "Binary Tree",
+          "Data Stream",
           "Heaps",
           "Binary Search Trees"
         ],
         "patternTags": [
           "Top K Elements",
           "Priority Queue"
-        ]
+        ],
+        "leetcodeSlug": "kth-largest-element-in-a-stream",
+        "leetcodeId": "703",
+        "leetcodeQuestionId": "789"
       },
       {
         "id": "introduction-to-graph",
@@ -5602,11 +6618,18 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Union-Find",
+          "Graph Theory",
           "Graphs"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
-        ]
+        ],
+        "leetcodeSlug": "number-of-connected-components-in-an-undirected-graph",
+        "leetcodeId": "323",
+        "leetcodeQuestionId": "323"
       },
       {
         "id": "number-of-provinces",
@@ -5624,11 +6647,18 @@
         "isTrial": false,
         "topic": "Graphs",
         "topicTags": [
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Union-Find",
+          "Graph Theory",
           "Graphs"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
-        ]
+        ],
+        "leetcodeSlug": "number-of-provinces",
+        "leetcodeId": "547",
+        "leetcodeQuestionId": "547"
       },
       {
         "id": "number-of-islands",
@@ -5646,12 +6676,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Union-Find",
+          "Matrix",
           "Graphs",
           "Arrays"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
-        ]
+        ],
+        "leetcodeSlug": "number-of-islands",
+        "leetcodeId": "200",
+        "leetcodeQuestionId": "200"
       },
       {
         "id": "flood-fill-algorithm",
@@ -5669,11 +6707,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Matrix",
           "Graphs"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
-        ]
+        ],
+        "leetcodeSlug": "flood-fill",
+        "leetcodeId": "733",
+        "leetcodeQuestionId": "733"
       },
       {
         "id": "number-of-enclaves",
@@ -5691,12 +6736,20 @@
         "isTrial": false,
         "topic": "Graphs",
         "topicTags": [
+          "Array",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Union-Find",
+          "Matrix",
           "Graphs",
           "Arrays"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
-        ]
+        ],
+        "leetcodeSlug": "number-of-enclaves",
+        "leetcodeId": "1020",
+        "leetcodeQuestionId": "1073"
       },
       {
         "id": "rotten-oranges",
@@ -5714,12 +6767,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Breadth-First Search",
+          "Matrix",
           "Graphs",
           "Arrays"
         ],
         "patternTags": [
           "BFS / Level Order"
-        ]
+        ],
+        "leetcodeSlug": "rotting-oranges",
+        "leetcodeId": "994",
+        "leetcodeQuestionId": "1036"
       },
       {
         "id": "distance-of-nearest-cell-having-one",
@@ -5737,11 +6796,18 @@
         "isTrial": false,
         "topic": "Graphs",
         "topicTags": [
+          "Array",
+          "Dynamic Programming",
+          "Breadth-First Search",
+          "Matrix",
           "Graphs"
         ],
         "patternTags": [
           "BFS / Level Order"
-        ]
+        ],
+        "leetcodeSlug": "01-matrix",
+        "leetcodeId": "542",
+        "leetcodeQuestionId": "542"
       },
       {
         "id": "surrounded-regions",
@@ -5759,12 +6825,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Union-Find",
+          "Matrix",
           "Graphs",
           "Arrays"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
-        ]
+        ],
+        "leetcodeSlug": "surrounded-regions",
+        "leetcodeId": "130",
+        "leetcodeQuestionId": "130"
       },
       {
         "id": "number-of-distinct-islands",
@@ -5782,13 +6856,24 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Union-Find",
+          "Sorting",
+          "Matrix",
+          "Hash Function",
           "Graphs",
           "Arrays",
           "Hashing"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
-        ]
+        ],
+        "leetcodeSlug": "number-of-distinct-islands",
+        "leetcodeId": "694",
+        "leetcodeQuestionId": "694"
       },
       {
         "id": "detect-a-cycle-in-an-undirected-graph",
@@ -5806,11 +6891,19 @@
         "isTrial": false,
         "topic": "Graphs",
         "topicTags": [
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Graph Theory",
+          "Topological Sort",
+          "Directed Acyclic Graph",
           "Graphs"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
-        ]
+        ],
+        "leetcodeSlug": "course-schedule",
+        "leetcodeId": "207",
+        "leetcodeQuestionId": "207"
       },
       {
         "id": "bipartite-graph",
@@ -5828,11 +6921,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Union-Find",
+          "Graph Theory",
+          "Graph Coloring",
+          "Bipartite Graph",
           "Graphs"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
-        ]
+        ],
+        "leetcodeSlug": "is-graph-bipartite",
+        "leetcodeId": "785",
+        "leetcodeQuestionId": "801"
       },
       {
         "id": "topological-sort-or-kahns-algorithm",
@@ -5872,11 +6974,19 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Graph Theory",
+          "Topological Sort",
+          "Directed Acyclic Graph",
           "Graphs"
         ],
         "patternTags": [
           "Topological Ordering"
-        ]
+        ],
+        "leetcodeSlug": "course-schedule",
+        "leetcodeId": "207",
+        "leetcodeQuestionId": "207"
       },
       {
         "id": "find-eventual-safe-states",
@@ -5894,11 +7004,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Graph Theory",
+          "Topological Sort",
+          "Kosaraju's Algorithm",
+          "Tarjan's SCC Algorithm",
           "Graphs"
         ],
         "patternTags": [
           "Topological Ordering"
-        ]
+        ],
+        "leetcodeSlug": "find-eventual-safe-states",
+        "leetcodeId": "802",
+        "leetcodeQuestionId": "820"
       },
       {
         "id": "course-schedule-i",
@@ -5916,11 +7035,19 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Graph Theory",
+          "Topological Sort",
+          "Directed Acyclic Graph",
           "Graphs"
         ],
         "patternTags": [
           "Topological Ordering"
-        ]
+        ],
+        "leetcodeSlug": "course-schedule",
+        "leetcodeId": "207",
+        "leetcodeQuestionId": "207"
       }
     ]
   },
@@ -5944,11 +7071,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Graph Theory",
+          "Topological Sort",
           "Graphs"
         ],
         "patternTags": [
           "Topological Ordering"
-        ]
+        ],
+        "leetcodeSlug": "course-schedule-ii",
+        "leetcodeId": "210",
+        "leetcodeQuestionId": "210"
       },
       {
         "id": "alient-dictionary",
@@ -5966,13 +7100,23 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Array",
+          "String",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Graph Theory",
+          "Topological Sort",
+          "Directed Acyclic Graph",
           "Graphs",
           "Arrays",
           "Strings"
         ],
         "patternTags": [
           "Topological Ordering"
-        ]
+        ],
+        "leetcodeSlug": "alien-dictionary",
+        "leetcodeId": "269",
+        "leetcodeQuestionId": "269"
       },
       {
         "id": "shortest-path-in-dag",
@@ -6034,13 +7178,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Hash Table",
+          "String",
+          "Breadth-First Search",
+          "Bidirectional Search",
           "Graphs",
           "Strings",
           "Hashing"
         ],
         "patternTags": [
           "BFS / Level Order"
-        ]
+        ],
+        "leetcodeSlug": "word-ladder",
+        "leetcodeId": "127",
+        "leetcodeQuestionId": "127"
       },
       {
         "id": "word-ladder-ii",
@@ -6058,6 +7209,11 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Hash Table",
+          "String",
+          "Backtracking",
+          "Breadth-First Search",
+          "Bidirectional Search",
           "Graphs",
           "Recursion & Backtracking",
           "Strings",
@@ -6065,7 +7221,10 @@
         ],
         "patternTags": [
           "BFS / Level Order"
-        ]
+        ],
+        "leetcodeSlug": "word-ladder-ii",
+        "leetcodeId": "126",
+        "leetcodeQuestionId": "126"
       },
       {
         "id": "dijkstra's-algorithm",
@@ -6130,12 +7289,18 @@
         "isTrial": false,
         "topic": "Graphs",
         "topicTags": [
+          "Array",
+          "Breadth-First Search",
+          "Matrix",
           "Graphs",
           "Arrays"
         ],
         "patternTags": [
           "Shortest Path"
-        ]
+        ],
+        "leetcodeSlug": "shortest-path-in-binary-matrix",
+        "leetcodeId": "1091",
+        "leetcodeQuestionId": "1171"
       },
       {
         "id": "path-with-minimum-effort",
@@ -6153,13 +7318,24 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Binary Search",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Union-Find",
+          "Heap (Priority Queue)",
+          "Matrix",
+          "Dijkstra's Algorithm",
           "Graphs",
           "Arrays",
           "Heaps"
         ],
         "patternTags": [
           "Shortest Path"
-        ]
+        ],
+        "leetcodeSlug": "path-with-minimum-effort",
+        "leetcodeId": "1631",
+        "leetcodeQuestionId": "1753"
       },
       {
         "id": "cheapest-flight-within-k-stops",
@@ -6177,13 +7353,21 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
-          "Graphs",
           "Dynamic Programming",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Graph Theory",
+          "Heap (Priority Queue)",
+          "Shortest Path",
+          "Graphs",
           "Heaps"
         ],
         "patternTags": [
           "Shortest Path"
-        ]
+        ],
+        "leetcodeSlug": "cheapest-flights-within-k-stops",
+        "leetcodeId": "787",
+        "leetcodeQuestionId": "803"
       },
       {
         "id": "minimum-multiplications-to-reach-end",
@@ -6223,12 +7407,19 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
-          "Graphs",
-          "Dynamic Programming"
+          "Dynamic Programming",
+          "Graph Theory",
+          "Topological Sort",
+          "Shortest Path",
+          "Dijkstra's Algorithm",
+          "Graphs"
         ],
         "patternTags": [
           "Shortest Path"
-        ]
+        ],
+        "leetcodeSlug": "number-of-ways-to-arrive-at-destination",
+        "leetcodeId": "1976",
+        "leetcodeQuestionId": "2090"
       },
       {
         "id": "bellman-ford-algorithm",
@@ -6290,12 +7481,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
-          "Graphs",
-          "Dynamic Programming"
+          "Dynamic Programming",
+          "Graph Theory",
+          "Shortest Path",
+          "Dijkstra's Algorithm",
+          "Bellman–Ford Algorithm",
+          "Floyd–Warshall Algorithm",
+          "Graphs"
         ],
         "patternTags": [
           "Shortest Path"
-        ]
+        ],
+        "leetcodeSlug": "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",
+        "leetcodeId": "1334",
+        "leetcodeQuestionId": "1456"
       },
       {
         "id": "mst-theory",
@@ -6354,12 +7553,19 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Union-Find",
+          "Graph Theory",
+          "Heap (Priority Queue)",
+          "Minimum Spanning Tree",
           "Graphs"
         ],
         "patternTags": [
           "Disjoint Set Union",
           "Greedy Choice"
-        ]
+        ],
+        "leetcodeSlug": "connecting-cities-with-minimum-cost",
+        "leetcodeId": "1135",
+        "leetcodeQuestionId": "1100"
       },
       {
         "id": "number-of-operations-to-make-network-connected",
@@ -6377,11 +7583,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Union-Find",
+          "Graph Theory",
           "Graphs"
         ],
         "patternTags": [
           "Disjoint Set Union"
-        ]
+        ],
+        "leetcodeSlug": "number-of-operations-to-make-network-connected",
+        "leetcodeId": "1319",
+        "leetcodeQuestionId": "1442"
       },
       {
         "id": "accounts-merge",
@@ -6399,13 +7612,23 @@
         "isTrial": false,
         "topic": "Graphs",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "String",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Union-Find",
+          "Sorting",
           "Graphs",
           "Strings",
           "Hashing"
         ],
         "patternTags": [
           "Disjoint Set Union"
-        ]
+        ],
+        "leetcodeSlug": "accounts-merge",
+        "leetcodeId": "721",
+        "leetcodeQuestionId": "721"
       },
       {
         "id": "number-of-islands-ii",
@@ -6423,13 +7646,19 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Union-Find",
           "Graphs",
           "Arrays",
           "Hashing"
         ],
         "patternTags": [
           "Disjoint Set Union"
-        ]
+        ],
+        "leetcodeSlug": "number-of-islands-ii",
+        "leetcodeId": "305",
+        "leetcodeQuestionId": "305"
       },
       {
         "id": "making-a-large-island",
@@ -6447,12 +7676,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Depth-First Search",
+          "Breadth-First Search",
+          "Union-Find",
+          "Matrix",
           "Graphs",
           "Arrays"
         ],
         "patternTags": [
           "Disjoint Set Union"
-        ]
+        ],
+        "leetcodeSlug": "making-a-large-island",
+        "leetcodeId": "827",
+        "leetcodeQuestionId": "854"
       },
       {
         "id": "most-stones-removed-with-same-row-or-column",
@@ -6470,12 +7707,20 @@
         "isTrial": false,
         "topic": "Graphs",
         "topicTags": [
+          "Hash Table",
+          "Depth-First Search",
+          "Union-Find",
+          "Graph Theory",
+          "Bipartite Graph",
           "Graphs",
           "Hashing"
         ],
         "patternTags": [
           "Disjoint Set Union"
-        ]
+        ],
+        "leetcodeSlug": "most-stones-removed-with-same-row-or-column",
+        "leetcodeId": "947",
+        "leetcodeQuestionId": "984"
       },
       {
         "id": "kosaraju's-algorithm",
@@ -6486,18 +7731,25 @@
         "duration": "22 min",
         "url": "https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/discuss/766485/kosaraju-algorithm-on",
         "tufUrl": "https://takeuforward.org/practice/dsa/kosaraju's-algorithm?source=strivers-a2z-dsa-sheet",
-        "leetcodeUrl": "https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/discuss/766485/kosaraju-algorithm-on",
+        "leetcodeUrl": "https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/kosarajus-algorithm",
         "youtubeUrl": "https://www.youtube.com/watch?v=V8qIqJxCioo&list=PLgUwDviBIf0rGEWe64KWas0Nryn7SCRWw&index=27",
         "isPremium": true,
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Hash Table",
+          "String",
+          "Greedy",
+          "Sorting",
           "Graphs"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
-        ]
+        ],
+        "leetcodeSlug": "maximum-number-of-non-overlapping-substrings",
+        "leetcodeId": "1520",
+        "leetcodeQuestionId": "1644"
       },
       {
         "id": "bridges-in-graph",
@@ -6515,11 +7767,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Depth-First Search",
+          "Graph Theory",
+          "Biconnected Component",
+          "Bridge (Graph)",
           "Graphs"
         ],
         "patternTags": [
           "Graph DFS / Connected Components"
-        ]
+        ],
+        "leetcodeSlug": "critical-connections-in-a-network",
+        "leetcodeId": "1192",
+        "leetcodeQuestionId": "1300"
       },
       {
         "id": "articulation-point-in-graph",
@@ -6577,12 +7836,17 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Math",
           "Dynamic Programming",
+          "Memoization",
           "Mathematics"
         ],
         "patternTags": [
           "Linear DP"
-        ]
+        ],
+        "leetcodeSlug": "climbing-stairs",
+        "leetcodeId": "70",
+        "leetcodeQuestionId": "70"
       },
       {
         "id": "frog-jump",
@@ -6646,11 +7910,15 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Array",
           "Dynamic Programming"
         ],
         "patternTags": [
           "Linear DP"
-        ]
+        ],
+        "leetcodeSlug": "house-robber",
+        "leetcodeId": "198",
+        "leetcodeQuestionId": "198"
       },
       {
         "id": "house-robber",
@@ -6668,12 +7936,16 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
           "Arrays"
         ],
         "patternTags": [
           "Linear DP"
-        ]
+        ],
+        "leetcodeSlug": "house-robber-ii",
+        "leetcodeId": "213",
+        "leetcodeQuestionId": "213"
       },
       {
         "id": "ninja's-training",
@@ -6714,12 +7986,17 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Math",
           "Dynamic Programming",
+          "Combinatorics",
           "Arrays"
         ],
         "patternTags": [
           "Grid DP"
-        ]
+        ],
+        "leetcodeSlug": "unique-paths",
+        "leetcodeId": "62",
+        "leetcodeQuestionId": "62"
       },
       {
         "id": "unique-paths-ii",
@@ -6737,12 +8014,17 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
+          "Matrix",
           "Arrays"
         ],
         "patternTags": [
           "Grid DP"
-        ]
+        ],
+        "leetcodeSlug": "unique-paths-ii",
+        "leetcodeId": "63",
+        "leetcodeQuestionId": "63"
       },
       {
         "id": "minimum-falling-path-sum",
@@ -6760,12 +8042,17 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
+          "Matrix",
           "Arrays"
         ],
         "patternTags": [
           "Grid DP"
-        ]
+        ],
+        "leetcodeSlug": "minimum-falling-path-sum",
+        "leetcodeId": "931",
+        "leetcodeQuestionId": "967"
       }
     ]
   },
@@ -6789,12 +8076,16 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
           "Arrays"
         ],
         "patternTags": [
           "Grid DP"
-        ]
+        ],
+        "leetcodeSlug": "triangle",
+        "leetcodeId": "120",
+        "leetcodeQuestionId": "120"
       },
       {
         "id": "cherry-pickup-ii",
@@ -6812,12 +8103,17 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
+          "Matrix",
           "Arrays"
         ],
         "patternTags": [
           "Grid DP"
-        ]
+        ],
+        "leetcodeSlug": "cherry-pickup-ii",
+        "leetcodeId": "1463",
+        "leetcodeQuestionId": "1559"
       },
       {
         "id": "best-time-to-buy-and-sell-stock",
@@ -6835,12 +8131,16 @@
         "isTrial": false,
         "topic": "Array",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
           "Arrays"
         ],
         "patternTags": [
           "Stock Trading DP"
-        ]
+        ],
+        "leetcodeSlug": "best-time-to-buy-and-sell-stock",
+        "leetcodeId": "121",
+        "leetcodeQuestionId": "121"
       },
       {
         "id": "best-time-to-buy-and-sell-stock-ii",
@@ -6858,12 +8158,17 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
+          "Greedy",
           "Arrays"
         ],
         "patternTags": [
           "Stock Trading DP"
-        ]
+        ],
+        "leetcodeSlug": "best-time-to-buy-and-sell-stock-ii",
+        "leetcodeId": "122",
+        "leetcodeQuestionId": "122"
       },
       {
         "id": "best-time-to-buy-and-sell-stock-iii",
@@ -6881,12 +8186,16 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
           "Arrays"
         ],
         "patternTags": [
           "Stock Trading DP"
-        ]
+        ],
+        "leetcodeSlug": "best-time-to-buy-and-sell-stock-iii",
+        "leetcodeId": "123",
+        "leetcodeQuestionId": "123"
       },
       {
         "id": "best-time-to-buy-and-sell-stock-iv",
@@ -6904,12 +8213,16 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
           "Arrays"
         ],
         "patternTags": [
           "Stock Trading DP"
-        ]
+        ],
+        "leetcodeSlug": "best-time-to-buy-and-sell-stock-iv",
+        "leetcodeId": "188",
+        "leetcodeQuestionId": "188"
       },
       {
         "id": "best-time-to-buy-and-sell-stock-with-cooldown-and-transaction-fees",
@@ -6927,12 +8240,17 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
+          "Greedy",
           "Arrays"
         ],
         "patternTags": [
           "Stock Trading DP"
-        ]
+        ],
+        "leetcodeSlug": "best-time-to-buy-and-sell-stock-with-transaction-fee",
+        "leetcodeId": "714",
+        "leetcodeQuestionId": "714"
       },
       {
         "id": "subset-sum-equals-to-target",
@@ -6972,12 +8290,18 @@
         "isTrial": false,
         "topic": "Dynamic Programming",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
+          "Knapsack Problem",
+          "0-1 Knapsack",
           "Arrays"
         ],
         "patternTags": [
           "Knapsack / Subset DP"
-        ]
+        ],
+        "leetcodeSlug": "partition-equal-subset-sum",
+        "leetcodeId": "416",
+        "leetcodeQuestionId": "416"
       },
       {
         "id": "partition-a-set-into-two-subsets-with-minimum-absolute-sum-difference",
@@ -6995,11 +8319,17 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
-          "Dynamic Programming"
+          "Array",
+          "Dynamic Programming",
+          "Knapsack Problem",
+          "0-1 Knapsack"
         ],
         "patternTags": [
           "Knapsack / Subset DP"
-        ]
+        ],
+        "leetcodeSlug": "last-stone-weight-ii",
+        "leetcodeId": "1049",
+        "leetcodeQuestionId": "1130"
       },
       {
         "id": "count-subsets-with-sum-k",
@@ -7085,13 +8415,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
+          "Breadth-First Search",
+          "Knapsack Problem",
+          "Complete Knapsack",
           "Greedy Algorithms",
           "Mathematics"
         ],
         "patternTags": [
           "Greedy Choice"
-        ]
+        ],
+        "leetcodeSlug": "coin-change",
+        "leetcodeId": "322",
+        "leetcodeQuestionId": "322"
       },
       {
         "id": "target-sum",
@@ -7109,13 +8446,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
+          "Backtracking",
+          "Knapsack Problem",
+          "0-1 Knapsack",
           "Recursion & Backtracking",
           "Arrays"
         ],
         "patternTags": [
           "Knapsack / Subset DP"
-        ]
+        ],
+        "leetcodeSlug": "target-sum",
+        "leetcodeId": "494",
+        "leetcodeQuestionId": "494"
       },
       {
         "id": "coin-change-ii",
@@ -7133,12 +8477,18 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
+          "Knapsack Problem",
+          "Complete Knapsack",
           "Arrays"
         ],
         "patternTags": [
           "Knapsack / Subset DP"
-        ]
+        ],
+        "leetcodeSlug": "coin-change-ii",
+        "leetcodeId": "518",
+        "leetcodeQuestionId": "518"
       },
       {
         "id": "unbounded-knapsack",
@@ -7202,14 +8552,19 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Array",
+          "Binary Search",
           "Dynamic Programming",
-          "Arrays",
-          "Binary Search"
+          "Longest Increasing Subsequence",
+          "Arrays"
         ],
         "patternTags": [
           "LIS / Sequence DP",
           "Lower Bound / Upper Bound"
-        ]
+        ],
+        "leetcodeSlug": "longest-increasing-subsequence",
+        "leetcodeId": "300",
+        "leetcodeQuestionId": "300"
       },
       {
         "id": "print-longest-increasing-subsequence",
@@ -7249,13 +8604,19 @@
         "isTrial": false,
         "topic": "Dynamic Programming",
         "topicTags": [
+          "Array",
+          "Math",
           "Dynamic Programming",
+          "Sorting",
           "Arrays",
           "Mathematics"
         ],
         "patternTags": [
           "LIS / Sequence DP"
-        ]
+        ],
+        "leetcodeSlug": "largest-divisible-subset",
+        "leetcodeId": "368",
+        "leetcodeQuestionId": "368"
       },
       {
         "id": "longest-string-chain",
@@ -7273,13 +8634,21 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Two Pointers",
+          "String",
           "Dynamic Programming",
+          "Sorting",
           "Strings",
           "Hashing"
         ],
         "patternTags": [
           "LIS / Sequence DP"
-        ]
+        ],
+        "leetcodeSlug": "longest-string-chain",
+        "leetcodeId": "1048",
+        "leetcodeQuestionId": "1129"
       },
       {
         "id": "longest-bitonic-subsequence",
@@ -7319,13 +8688,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
+          "Binary Indexed Tree",
+          "Segment Tree",
+          "Longest Increasing Subsequence",
           "Advanced Range Data Structures",
           "Arrays"
         ],
         "patternTags": [
           "LIS / Sequence DP"
-        ]
+        ],
+        "leetcodeSlug": "number-of-longest-increasing-subsequence",
+        "leetcodeId": "673",
+        "leetcodeQuestionId": "673"
       },
       {
         "id": "longest-common-subsequence",
@@ -7343,12 +8719,17 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "String",
           "Dynamic Programming",
+          "Longest Common Subsequence",
           "Strings"
         ],
         "patternTags": [
           "String DP"
-        ]
+        ],
+        "leetcodeSlug": "longest-common-subsequence",
+        "leetcodeId": "1143",
+        "leetcodeQuestionId": "1250"
       },
       {
         "id": "longest-common-substring",
@@ -7389,12 +8770,16 @@
         "isTrial": false,
         "topic": "Dynamic Programming",
         "topicTags": [
+          "String",
           "Dynamic Programming",
           "Strings"
         ],
         "patternTags": [
           "String DP"
-        ]
+        ],
+        "leetcodeSlug": "longest-palindromic-subsequence",
+        "leetcodeId": "516",
+        "leetcodeQuestionId": "516"
       },
       {
         "id": "minimum-insertions-to-make-string-palindrome",
@@ -7412,12 +8797,16 @@
         "isTrial": false,
         "topic": "Dynamic Programming",
         "topicTags": [
+          "String",
           "Dynamic Programming",
           "Strings"
         ],
         "patternTags": [
           "String DP"
-        ]
+        ],
+        "leetcodeSlug": "minimum-insertion-steps-to-make-a-string-palindrome",
+        "leetcodeId": "1312",
+        "leetcodeQuestionId": "1437"
       },
       {
         "id": "minimum-insertions-or-deletions-to-convert-string-a-to-b",
@@ -7435,12 +8824,17 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "String",
           "Dynamic Programming",
+          "Longest Common Subsequence",
           "Strings"
         ],
         "patternTags": [
           "String DP"
-        ]
+        ],
+        "leetcodeSlug": "delete-operation-for-two-strings",
+        "leetcodeId": "583",
+        "leetcodeQuestionId": "583"
       },
       {
         "id": "shortest-common-supersequence",
@@ -7458,12 +8852,17 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "String",
           "Dynamic Programming",
+          "Longest Common Subsequence",
           "Strings"
         ],
         "patternTags": [
           "String DP"
-        ]
+        ],
+        "leetcodeSlug": "shortest-common-supersequence",
+        "leetcodeId": "1092",
+        "leetcodeQuestionId": "1170"
       },
       {
         "id": "distinct-subsequences",
@@ -7481,12 +8880,16 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "String",
           "Dynamic Programming",
           "Strings"
         ],
         "patternTags": [
           "String DP"
-        ]
+        ],
+        "leetcodeSlug": "distinct-subsequences",
+        "leetcodeId": "115",
+        "leetcodeQuestionId": "115"
       },
       {
         "id": "edit-distance",
@@ -7504,12 +8907,16 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "String",
           "Dynamic Programming",
           "Strings"
         ],
         "patternTags": [
           "String DP"
-        ]
+        ],
+        "leetcodeSlug": "edit-distance",
+        "leetcodeId": "72",
+        "leetcodeQuestionId": "72"
       },
       {
         "id": "wildcard-matching",
@@ -7527,13 +8934,19 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "String",
           "Dynamic Programming",
+          "Greedy",
+          "Recursion",
           "Strings",
           "Recursion & Backtracking"
         ],
         "patternTags": [
           "String DP"
-        ]
+        ],
+        "leetcodeSlug": "wildcard-matching",
+        "leetcodeId": "44",
+        "leetcodeQuestionId": "44"
       },
       {
         "id": "matrix-chain-multiplication",
@@ -7574,12 +8987,16 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
           "Dynamic Programming",
           "Arrays"
         ],
         "patternTags": [
           "Interval / Partition DP"
-        ]
+        ],
+        "leetcodeSlug": "burst-balloons",
+        "leetcodeId": "312",
+        "leetcodeQuestionId": "312"
       },
       {
         "id": "palindrome-partitioning-ii-",
@@ -7597,12 +9014,16 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "String",
           "Dynamic Programming",
           "Strings"
         ],
         "patternTags": [
           "Interval / Partition DP"
-        ]
+        ],
+        "leetcodeSlug": "palindrome-partitioning-ii",
+        "leetcodeId": "132",
+        "leetcodeQuestionId": "132"
       },
       {
         "id": "trie-implementation-and-operations",
@@ -7620,11 +9041,18 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Hash Table",
+          "String",
+          "Design",
+          "Trie",
           "Tries"
         ],
         "patternTags": [
           "Prefix Matching"
-        ]
+        ],
+        "leetcodeSlug": "implement-trie-prefix-tree",
+        "leetcodeId": "208",
+        "leetcodeQuestionId": "208"
       }
     ]
   },
@@ -7648,11 +9076,18 @@
         "isTrial": false,
         "topic": "Blind 75",
         "topicTags": [
+          "Hash Table",
+          "String",
+          "Design",
+          "Trie",
           "Tries"
         ],
         "patternTags": [
           "Prefix Matching"
-        ]
+        ],
+        "leetcodeSlug": "implement-trie-ii-prefix-tree",
+        "leetcodeId": "1804",
+        "leetcodeQuestionId": "1949"
       },
       {
         "id": "longest-word-with-all-prefixes",
@@ -7670,13 +9105,20 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "String",
+          "Depth-First Search",
+          "Trie",
           "Tries",
           "Arrays",
           "Strings"
         ],
         "patternTags": [
           "Prefix Matching"
-        ]
+        ],
+        "leetcodeSlug": "longest-word-with-all-prefixes",
+        "leetcodeId": "1858",
+        "leetcodeQuestionId": "2009"
       },
       {
         "id": "number-of-distinct-substrings-in-a-string",
@@ -7694,12 +9136,20 @@
         "isTrial": false,
         "topic": "Dsa Quick Revision",
         "topicTags": [
+          "String",
+          "Trie",
+          "Rolling Hash",
+          "Suffix Array",
+          "Hash Function",
           "Tries",
           "Strings"
         ],
         "patternTags": [
           "Prefix Matching"
-        ]
+        ],
+        "leetcodeSlug": "number-of-distinct-substrings-in-a-string",
+        "leetcodeId": "1698",
+        "leetcodeQuestionId": "1838"
       },
       {
         "id": "maximum-xor-of-two-numbers-in-an-array",
@@ -7717,13 +9167,19 @@
         "isTrial": false,
         "topic": "Dsa Quick Revision",
         "topicTags": [
+          "Array",
+          "Hash Table",
+          "Bit Manipulation",
+          "Trie",
           "Tries",
-          "Hashing",
-          "Bit Manipulation"
+          "Hashing"
         ],
         "patternTags": [
           "Bitwise XOR"
-        ]
+        ],
+        "leetcodeSlug": "maximum-xor-of-two-numbers-in-an-array",
+        "leetcodeId": "421",
+        "leetcodeQuestionId": "421"
       },
       {
         "id": "maximum-xor-with-an-element-from-an-array",
@@ -7741,13 +9197,18 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Bit Manipulation",
+          "Trie",
           "Tries",
-          "Arrays",
-          "Bit Manipulation"
+          "Arrays"
         ],
         "patternTags": [
           "Bitwise XOR"
-        ]
+        ],
+        "leetcodeSlug": "maximum-xor-with-an-element-from-array",
+        "leetcodeId": "1707",
+        "leetcodeQuestionId": "1826"
       },
       {
         "id": "reverse-every-word-in-a-string",
@@ -7765,11 +9226,16 @@
         "isTrial": false,
         "topic": "Strings",
         "topicTags": [
+          "Two Pointers",
+          "String",
           "Strings"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "reverse-words-in-a-string",
+        "leetcodeId": "151",
+        "leetcodeQuestionId": "151"
       },
       {
         "id": "minimum-number-of-bracket-reversals-to-make-an-expression-balanced",
@@ -7787,12 +9253,19 @@
         "isTrial": false,
         "topic": "Strings",
         "topicTags": [
+          "String",
+          "Stack",
+          "Greedy",
+          "Bracket Sequences",
           "Strings",
           "Stack & Queues"
         ],
         "patternTags": [
           "Parentheses Matching"
-        ]
+        ],
+        "leetcodeSlug": "minimum-add-to-make-parentheses-valid",
+        "leetcodeId": "921",
+        "leetcodeQuestionId": "957"
       },
       {
         "id": "count-and-say",
@@ -7810,11 +9283,15 @@
         "isTrial": false,
         "topic": "Strings",
         "topicTags": [
+          "String",
           "Strings"
         ],
         "patternTags": [
           "Simulation / Implementation"
-        ]
+        ],
+        "leetcodeSlug": "count-and-say",
+        "leetcodeId": "38",
+        "leetcodeQuestionId": "38"
       },
       {
         "id": "rabin-karp-algorithm",
@@ -7825,18 +9302,26 @@
         "duration": "34 min",
         "url": "https://leetcode.com/problems/repeated-string-match/discuss/416144/Rabin-Karp-algorithm-C%2B%2B-implementation",
         "tufUrl": "https://takeuforward.org/practice/dsa/rabin-karp-algorithm?source=strivers-a2z-dsa-sheet",
-        "leetcodeUrl": "https://leetcode.com/problems/repeated-string-match/discuss/416144/Rabin-Karp-algorithm-C%2B%2B-implementation",
+        "leetcodeUrl": "https://leetcode.com/problems/repeated-string-match/",
         "blogUrl": "",
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "String",
+          "String Matching",
+          "Z Algorithm",
+          "Knuth–Morris–Pratt Algorithm",
+          "Boyer–Moore String-Search Algorithm",
           "Strings"
         ],
         "patternTags": [
           "String Matching / Rolling Hash"
-        ]
+        ],
+        "leetcodeSlug": "repeated-string-match",
+        "leetcodeId": "686",
+        "leetcodeQuestionId": "686"
       },
       {
         "id": "z-function",
@@ -7869,18 +9354,27 @@
         "duration": "29 min",
         "url": "https://leetcode.com/problems/implement-strstr/",
         "tufUrl": "https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array?source=strivers-a2z-dsa-sheet",
-        "leetcodeUrl": "https://leetcode.com/problems/implement-strstr/",
+        "leetcodeUrl": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
         "blogUrl": "",
         "youtubeUrl": "",
         "isPremium": false,
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Two Pointers",
+          "String",
+          "String Matching",
+          "Z Algorithm",
+          "Knuth–Morris–Pratt Algorithm",
+          "Boyer–Moore String-Search Algorithm",
           "Strings"
         ],
         "patternTags": [
           "String Matching / Rolling Hash"
-        ]
+        ],
+        "leetcodeSlug": "find-the-index-of-the-first-occurrence-in-a-string",
+        "leetcodeId": "28",
+        "leetcodeQuestionId": "28"
       },
       {
         "id": "shortest-palindrome",
@@ -7898,12 +9392,22 @@
         "isTrial": false,
         "topic": "Strings",
         "topicTags": [
+          "String",
+          "Rolling Hash",
+          "String Matching",
+          "Hash Function",
+          "Manacher",
+          "Z Algorithm",
+          "Knuth–Morris–Pratt Algorithm",
           "Strings",
           "Hashing"
         ],
         "patternTags": [
           "String Matching / Rolling Hash"
-        ]
+        ],
+        "leetcodeSlug": "shortest-palindrome",
+        "leetcodeId": "214",
+        "leetcodeQuestionId": "214"
       },
       {
         "id": "longest-happy-prefix",
@@ -7921,12 +9425,21 @@
         "isTrial": false,
         "topic": "Dsa Quick Revision",
         "topicTags": [
+          "String",
+          "Rolling Hash",
+          "String Matching",
+          "Hash Function",
+          "Z Algorithm",
+          "Knuth–Morris–Pratt Algorithm",
           "Strings",
           "Hashing"
         ],
         "patternTags": [
           "String Matching / Rolling Hash"
-        ]
+        ],
+        "leetcodeSlug": "longest-happy-prefix",
+        "leetcodeId": "1392",
+        "leetcodeQuestionId": "1508"
       },
       {
         "id": "print-all-primes-till-n",
@@ -7990,12 +9503,22 @@
         "isTrial": false,
         "topic": "Dsa Concept Revision",
         "topicTags": [
+          "Array",
+          "Math",
+          "Enumeration",
+          "Number Theory",
+          "Primality Test",
+          "Sieve Theory",
+          "Prime Number Sieve",
           "Mathematics",
           "Bit Manipulation"
         ],
         "patternTags": [
           "Number Theory"
-        ]
+        ],
+        "leetcodeSlug": "count-primes",
+        "leetcodeId": "204",
+        "leetcodeQuestionId": "204"
       }
     ]
   }

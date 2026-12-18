@@ -4,7 +4,12 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const vscode = require("vscode");
 const { CacheStore, ProgressStore } = require("./stores");
-const { fetchProblemDetails } = require("./problemFetcher");
+const { fetchProblemDetails, searchLeetCodeCandidates, parseUrlInfo } = require("./problemFetcher");
+const {
+  signInToLeetCode,
+  signOutFromLeetCode,
+  submitSolutionToLeetCode
+} = require("./leetcodeSubmit");
 const {
   ensureSolutionFile,
   extractSubmissionCode,
@@ -58,6 +63,12 @@ function activate(context) {
       if (rawUrl) {
         await vscode.env.openExternal(vscode.Uri.parse(rawUrl));
       }
+    },
+    onSubmitLeetCode: async (problem) => {
+      await handleSubmitToLeetCode(problem);
+    },
+    onMatchLeetCode: async (problem) => {
+      await handleMatchLeetCode(problem);
     },
     onRunCustom: async (problem, customInput, customExpected) => {
       await handleRunSample(problem, [{ input: customInput, output: customExpected }]);
@@ -167,6 +178,15 @@ function activate(context) {
       },
       async () => fetchProblemDetails(problem, cacheStore, forceRefresh)
     );
+
+    if (details && details.platform === "leetcode") {
+      const updated = {};
+      if (details.frontendQuestionId && !problem.leetcodeId) updated.leetcodeId = details.frontendQuestionId;
+      if (details.questionId && !problem.leetcodeQuestionId) updated.leetcodeQuestionId = details.questionId;
+      if (details.slug && !problem.leetcodeSlug) updated.leetcodeSlug = details.slug;
+      if (Array.isArray(details.topicTags) && details.topicTags.length) updated.topicTags = details.topicTags;
+      if (Object.keys(updated).length) treeProvider.applyCustomMatch(problem.id, updated);
+    }
 
     const { filePath } = await ensureSolutionFile(
       workspaceRoot,
@@ -303,6 +323,206 @@ function activate(context) {
     treeProvider.setSearchQuery(query);
   }
 
+  async function handleMatchLeetCode(arg) {
+    const problem = resolveProblemFromContext(arg);
+    if (!problem) {
+      vscode.window.showWarningMessage("Select or open a TUF Striver problem first.");
+      return null;
+    }
+
+    const query = await vscode.window.showInputBox({
+      prompt: `Search LeetCode for "${problem.title}" (title, #ID, or slug)`,
+      value: problem.title,
+      placeHolder: "e.g. Missing Number or 268"
+    });
+    if (query === undefined) return null;
+
+    let candidates = [];
+    try {
+      candidates = await vscode.window.withProgress(
+        {
+          location: vscode.ProgressLocation.Notification,
+          title: `Searching LeetCode for "${query}"...`,
+          cancellable: false
+        },
+        async () => searchLeetCodeCandidates(query, 15)
+      );
+    } catch (err) {
+      vscode.window.showErrorMessage(`TUF Striver: LeetCode search failed (${err.message}).`);
+      return null;
+    }
+
+    if (!candidates.length) {
+      vscode.window.showWarningMessage(`No LeetCode matches found for "${query}".`);
+      return null;
+    }
+
+    const picked = await vscode.window.showQuickPick(
+      candidates.map((c) => ({
+        label: `#${c.frontendQuestionId}. ${c.title}${c.isPaidOnly ? " $(lock)" : ""}`,
+        description: `${c.difficulty} · ${c.titleSlug}`,
+        detail: c.topicTags.length ? `Tags: ${c.topicTags.join(", ")}` : undefined,
+        candidate: c
+      })),
+      { placeHolder: `Pick LeetCode match for "${problem.title}"` }
+    );
+    if (!picked) return null;
+
+    const c = picked.candidate;
+    const match = {
+      leetcodeUrl: `https://leetcode.com/problems/${c.titleSlug}/`,
+      leetcodeSlug: c.titleSlug,
+      leetcodeId: c.frontendQuestionId,
+      leetcodeQuestionId: c.questionId,
+      topicTags: c.topicTags
+    };
+
+    await cacheStore.setLeetCodeMatch(problem.id, match);
+    treeProvider.applyCustomMatch(problem.id, match);
+    Object.assign(problem, match);
+
+    const details = await fetchProblemDetails(problem, cacheStore, true);
+    const status = await progressStore.getStatus(problem.id);
+    panel.show(problem, details, status);
+    vscode.window.showInformationMessage(`Linked "${problem.title}" -> LeetCode #${c.frontendQuestionId} (${c.titleSlug}).`);
+    return match;
+  }
+
+  async function handleSubmitToLeetCode(arg) {
+    let problem = resolveProblemFromContext(arg);
+    const editor = vscode.window.activeTextEditor;
+    if (!problem && !editor) {
+      vscode.window.showWarningMessage("Open a solution file or TUF Striver problem first.");
+      return;
+    }
+
+    let targetEditor = editor && editor.document.uri.scheme === "file" ? editor : null;
+    if (!targetEditor && problem) {
+      const wsRoot = getWorkspaceRoot();
+      if (wsRoot) {
+        const cfg = getConfig();
+        const details = await fetchProblemDetails(problem, cacheStore, false);
+        const { filePath } = await ensureSolutionFile(
+          wsRoot,
+          cfg.workspaceStorageFolder,
+          problem,
+          details,
+          cfg.defaultLanguage
+        );
+        problemByFile.set(path.resolve(filePath).toLowerCase(), problem);
+        const doc = await vscode.workspace.openTextDocument(filePath);
+        targetEditor = await vscode.window.showTextDocument(doc, vscode.ViewColumn.One);
+      }
+    }
+
+    if (!targetEditor) {
+      vscode.window.showWarningMessage("Focus your solution file editor before submitting to LeetCode.");
+      return;
+    }
+
+    if (problem && !problem.leetcodeUrl) {
+      const matched = await handleMatchLeetCode(problem);
+      if (!matched) return;
+    }
+
+    const lcUrl = problem ? (problem.leetcodeUrl || problem.url) : "";
+    const parsedUrl = parseUrlInfo(lcUrl);
+    if (parsedUrl.platform !== "leetcode" || !parsedUrl.slug) {
+      vscode.window.showWarningMessage("No LeetCode problem linked yet. Run 'TUF: Find / Link LeetCode Match' first.");
+      return;
+    }
+
+    await targetEditor.document.save();
+    const filePath = targetEditor.document.uri.fsPath;
+    const lang = detectLanguageFromPath(filePath);
+    const submissionCode = extractSubmissionCode(targetEditor.document.getText(), lang);
+
+    const details = problem ? await fetchProblemDetails(problem, cacheStore, false) : null;
+    const questionId = (problem && problem.leetcodeQuestionId) || (details && details.questionId);
+    if (!questionId) {
+      const refreshed = await fetchProblemDetails(problem, cacheStore, true);
+      if (!refreshed.questionId) {
+        vscode.window.showErrorMessage("Could not resolve LeetCode numeric questionId for submission.");
+        return;
+      }
+      problem.leetcodeQuestionId = refreshed.questionId;
+    }
+
+    const runSubmit = async () => submitSolutionToLeetCode({
+      slug: parsedUrl.slug,
+      questionId: (problem && problem.leetcodeQuestionId) || (details && details.questionId),
+      language: lang,
+      code: submissionCode,
+      secrets: context.secrets
+    });
+
+    let result;
+    try {
+      result = await vscode.window.withProgress(
+        {
+          location: vscode.ProgressLocation.Notification,
+          title: `Submitting ${parsedUrl.slug} to LeetCode...`,
+          cancellable: false
+        },
+        runSubmit
+      );
+    } catch (err) {
+      if (err && err.code === "AUTH_REQUIRED") {
+        const creds = await signInToLeetCode(context.secrets);
+        if (!creds) return;
+        try {
+          result = await vscode.window.withProgress(
+            {
+              location: vscode.ProgressLocation.Notification,
+              title: `Submitting ${parsedUrl.slug} to LeetCode...`,
+              cancellable: false
+            },
+            runSubmit
+          );
+        } catch (retryErr) {
+          vscode.window.showErrorMessage(`LeetCode submit error: ${retryErr.message}`);
+          return;
+        }
+      } else {
+        vscode.window.showErrorMessage(`LeetCode submit error: ${err.message}`);
+        return;
+      }
+    }
+
+    if (problem) {
+      if (result.accepted) {
+        await progressStore.setStatus(problem.id, "solved");
+        treeProvider.refresh();
+        await updateStatusBar();
+      } else if ((await progressStore.getStatus(problem.id)) === "unsolved") {
+        await progressStore.setStatus(problem.id, "attempted");
+        treeProvider.refresh();
+        await updateStatusBar();
+      }
+      const latestStatus = await progressStore.getStatus(problem.id);
+      panel.show(problem, details, latestStatus, null, result);
+    }
+
+    if (result.accepted) {
+      vscode.window.showInformationMessage(`LeetCode Accepted! Runtime: ${result.runtimeDisplay || "N/A"}`);
+    } else {
+      vscode.window.showWarningMessage(`LeetCode: ${result.statusMsg}`);
+    }
+  }
+
+  async function handleFilterByTag() {
+    const tags = treeProvider.getAvailableTags();
+    const picked = await vscode.window.showQuickPick(
+      [
+        { label: "All Tags", description: "Clear tag filter", value: "All" },
+        ...tags.map((t) => ({ label: t.tag, description: `${t.count} problem(s)`, value: t.tag }))
+      ],
+      { placeHolder: `Current tag filter: ${treeProvider.tagFilter}` }
+    );
+    if (!picked) return;
+    treeProvider.setTagFilter(picked.value);
+  }
+
   async function handleFilterByDifficulty() {
     const picked = await vscode.window.showQuickPick(["All", "Easy", "Medium", "Hard"], {
       placeHolder: `Current difficulty filter: ${treeProvider.difficultyFilter}`
@@ -397,15 +617,28 @@ function activate(context) {
     vscode.commands.registerCommand("tufStriver.openProblem", (arg) => handleOpenProblem(arg)),
     vscode.commands.registerCommand("tufStriver.search", () => handleSearch()),
     vscode.commands.registerCommand("tufStriver.filterByDifficulty", () => handleFilterByDifficulty()),
+    vscode.commands.registerCommand("tufStriver.filterByTag", () => handleFilterByTag()),
     vscode.commands.registerCommand("tufStriver.setStatusFilter", () => handleSetStatusFilter()),
     vscode.commands.registerCommand("tufStriver.clearFilters", () => treeProvider.clearFilters()),
     vscode.commands.registerCommand("tufStriver.runSample", (arg) => handleRunSample(arg)),
+    vscode.commands.registerCommand("tufStriver.submitToLeetCode", (arg) => handleSubmitToLeetCode(arg)),
+    vscode.commands.registerCommand("tufStriver.matchLeetCode", (arg) => handleMatchLeetCode(arg)),
+    vscode.commands.registerCommand("tufStriver.leetcodeSignIn", () => signInToLeetCode(context.secrets)),
+    vscode.commands.registerCommand("tufStriver.leetcodeSignOut", () => signOutFromLeetCode(context.secrets)),
     vscode.commands.registerCommand("tufStriver.openInBrowser", (arg) => handleOpenInBrowser(arg)),
     vscode.commands.registerCommand("tufStriver.markSolved", (arg) => setProblemStatus(arg, "solved")),
     vscode.commands.registerCommand("tufStriver.markUnsolved", (arg) => setProblemStatus(arg, "unsolved")),
     vscode.commands.registerCommand("tufStriver.pickLanguage", () => handlePickLanguage()),
     vscode.commands.registerCommand("tufStriver.organizeFolder", () => handleOrganizeFolder())
   );
+
+  if (typeof cacheStore.getAllLeetCodeMatches === "function") {
+    cacheStore.getAllLeetCodeMatches().then((matches) => {
+      for (const [id, m] of Object.entries(matches || {})) {
+        treeProvider.applyCustomMatch(id, m);
+      }
+    }).catch(() => {});
+  }
 
   syncActiveEditor(vscode.window.activeTextEditor);
   void updateStatusBar();

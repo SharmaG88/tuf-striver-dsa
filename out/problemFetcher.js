@@ -118,11 +118,16 @@ async function fetchLeetCodeProblem(slug) {
     query questionData($titleSlug: String!) {
       question(titleSlug: $titleSlug) {
         questionId
+        questionFrontendId
         title
         titleSlug
         difficulty
         content
         exampleTestcaseList
+        topicTags {
+          name
+          slug
+        }
         codeSnippets {
           lang
           langSlug
@@ -165,17 +170,82 @@ async function fetchLeetCodeProblem(slug) {
       }
     }
   }
+  const topicTags = Array.isArray(q.topicTags) ? q.topicTags.map((t) => String(t.name || "").trim()).filter(Boolean) : [];
   return {
     platform: "leetcode",
+    questionId: q.questionId ? String(q.questionId) : "",
+    frontendQuestionId: q.questionFrontendId ? String(q.questionFrontendId) : "",
     slug,
     title: q.title,
     difficulty: q.difficulty,
+    topicTags,
     statementHtml: q.content || "",
     statementText: stripHtmlToText(q.content || ""),
     samples: normalizeLeetCodeSamples(q.exampleTestcaseList, q.content),
     snippets,
     initialCode: null
   };
+}
+
+async function searchLeetCodeCandidates(keyword, limit = 15) {
+  const query = `
+    query problemsetQuestionList($categorySlug: String, $limit: Int, $skip: Int, $filters: QuestionListFilterInput) {
+      problemsetQuestionList: questionList(
+        categorySlug: $categorySlug
+        limit: $limit
+        skip: $skip
+        filters: $filters
+      ) {
+        questions: data {
+          questionId
+          frontendQuestionId: questionFrontendId
+          title
+          titleSlug
+          difficulty
+          isPaidOnly
+          topicTags {
+            name
+            slug
+          }
+        }
+      }
+    }
+  `;
+  const payload = JSON.stringify({
+    query,
+    variables: {
+      categorySlug: "",
+      limit,
+      skip: 0,
+      filters: keyword ? { searchKeywords: String(keyword).trim() } : {}
+    }
+  });
+  const res = await httpsRequest(
+    "https://leetcode.com/graphql",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Referer: "https://leetcode.com/problemset/"
+      }
+    },
+    payload
+  );
+  if (res.status < 200 || res.status >= 300) {
+    throw new Error(`LeetCode search HTTP ${res.status}`);
+  }
+  const json = JSON.parse(res.text);
+  const questions = json?.data?.problemsetQuestionList?.questions;
+  if (!Array.isArray(questions)) return [];
+  return questions.map((q) => ({
+    questionId: String(q.questionId || ""),
+    frontendQuestionId: String(q.frontendQuestionId || ""),
+    title: String(q.title || ""),
+    titleSlug: String(q.titleSlug || ""),
+    difficulty: String(q.difficulty || "Medium"),
+    isPaidOnly: Boolean(q.isPaidOnly),
+    topicTags: Array.isArray(q.topicTags) ? q.topicTags.map((t) => String(t.name || "").trim()).filter(Boolean) : []
+  }));
 }
 
 async function fetchGfgProblem(slug) {
@@ -334,14 +404,22 @@ function buildFallbackDetails(problem) {
 }
 
 async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
+  const customMatch = cacheStore && typeof cacheStore.getLeetCodeMatch === "function"
+    ? await cacheStore.getLeetCodeMatch(problem.id)
+    : null;
+  const effectiveProblem = customMatch ? { ...problem, ...customMatch } : problem;
+
   if (!forceRefresh && cacheStore) {
-    const cached = await cacheStore.getProblem(problem.id);
+    const cached = await cacheStore.getProblem(effectiveProblem.id);
     if (cached && !cached.isFallback) {
-      return cached;
+      const targetSlug = parseUrlInfo(effectiveProblem.leetcodeUrl || "").slug;
+      if (!targetSlug || cached.slug === targetSlug) {
+        return cached;
+      }
     }
   }
 
-  const targetUrl = problem.leetcodeUrl || problem.url || "";
+  const targetUrl = effectiveProblem.leetcodeUrl || effectiveProblem.url || "";
   const { platform, slug } = parseUrlInfo(targetUrl);
   let fetched = null;
 
@@ -350,8 +428,8 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
       fetched = await fetchLeetCodeProblem(slug);
     } else if (platform === "gfg" && slug) {
       fetched = await fetchGfgProblem(slug);
-    } else if (problem.blogUrl) {
-      fetched = await fetchTufBlogProblem(problem.blogUrl);
+    } else if (effectiveProblem.blogUrl) {
+      fetched = await fetchTufBlogProblem(effectiveProblem.blogUrl);
     }
   } catch {
     fetched = null;
@@ -359,12 +437,15 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
 
   const details = fetched
     ? {
-        id: problem.id,
-        title: fetched.title || problem.title,
-        difficulty: problem.difficulty || fetched.difficulty || "Medium",
+        id: effectiveProblem.id,
+        title: fetched.title || effectiveProblem.title,
+        difficulty: effectiveProblem.difficulty || fetched.difficulty || "Medium",
         url: targetUrl,
         platform: fetched.platform,
         slug: fetched.slug,
+        questionId: fetched.questionId || effectiveProblem.leetcodeQuestionId || "",
+        frontendQuestionId: fetched.frontendQuestionId || effectiveProblem.leetcodeId || "",
+        topicTags: Array.isArray(fetched.topicTags) && fetched.topicTags.length ? fetched.topicTags : (effectiveProblem.topicTags || []),
         statementHtml: fetched.statementHtml,
         statementText: fetched.statementText,
         samples: Array.isArray(fetched.samples) ? fetched.samples : [],
@@ -372,10 +453,10 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
         initialCode: fetched.initialCode || null,
         isFallback: false
       }
-    : buildFallbackDetails(problem);
+    : buildFallbackDetails(effectiveProblem);
 
   if (cacheStore && !details.isFallback) {
-    await cacheStore.setProblem(problem.id, details);
+    await cacheStore.setProblem(effectiveProblem.id, details);
   }
   return details;
 }
@@ -383,5 +464,7 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
 module.exports = {
   parseUrlInfo,
   fetchProblemDetails,
+  fetchLeetCodeProblem,
+  searchLeetCodeCandidates,
   stripHtmlToText
 };

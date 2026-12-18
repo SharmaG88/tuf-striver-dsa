@@ -13,26 +13,28 @@ Custom Antigravity IDE & VS Code extension for solving **takeUforward (Striver's
   - Automatically creates structured solution files under `<workspace>/<tufStriver.workspaceStorageFolder>/<A2Z|SDE Sheet|Planly Mark>/<Step-Topic-or-Day>/[<Subtopic>/]<Easy|Medium|Hard>/<id>/<id>.cpp`.
   - Uses full standalone C++ templates (`#include <bits/stdc++.h>`, `using namespace std;`, `class Solution { ... };`, `int main()` with fast I/O).
   - Supports **Run Samples** locally with automatic Windows MSYS2/MinGW `g++` detection (plus C, Java, Python, and JavaScript).
-- **1-Click Copy & Submit:**
-  - **Copy & Open in Browser** strips `#include`, `using namespace std;`, and `int main()`, copies clean submission code (`class Solution { ... };`) to your clipboard, and opens the platform problem URL.
+- **1-Click LeetCode Match, Tags & Direct Submit:**
+  - Automatically matches TUF A2Z (`293` LC links, `453` tagged items), SDE Sheet (`121` LC links, `135` tagged items), and Planly Mark (`245` LC links, `336` tagged items) against LeetCode IDs and official LeetCode topic tags.
+  - Filter by any topic/pattern tag (`TUF: Filter by Topic Tag`), search by LeetCode `#ID`, slug, or tag, and link/change any LeetCode match on the fly (`TUF: Find / Link LeetCode Match`).
+  - **Submit to LeetCode** directly from the editor title bar or Problem Panel (extracts `class Solution { ... };`, signs in via `LEETCODE_SESSION`, shows testcase verdict + runtime/memory, and auto-marks solved on `Accepted`), or use **Copy & Open in Browser** anytime.
 - **Progress Tracking & Filtering:**
   - Track `unsolved`, `attempted`, and `solved` statuses, search by keyword, and filter by difficulty or completion state.
 
 ## Install on Any Device
 
 ### Option 1: Direct 1-Click Download (`.vsix`)
-- **[Download `tuf-striver-dsa-1.3.0.vsix`](https://github.com/SharmaG88/tuf-striver-dsa/raw/main/tuf-striver-dsa-1.3.0.vsix)**
+- **[Download `tuf-striver-dsa-1.4.0.vsix`](https://github.com/SharmaG88/tuf-striver-dsa/raw/main/tuf-striver-dsa-1.4.0.vsix)**
 - Install via Extensions -> **`...`** -> **Install from VSIX...**, or via CLI:
 
 ```bash
-antigravity-ide --install-extension tuf-striver-dsa-1.3.0.vsix --force
+antigravity-ide --install-extension tuf-striver-dsa-1.4.0.vsix --force
 # or for VS Code:
-code --install-extension tuf-striver-dsa-1.3.0.vsix --force
+code --install-extension tuf-striver-dsa-1.4.0.vsix --force
 ```
 
 **Windows PowerShell One-Liner (Downloads & Installs Automatically):**
 ```powershell
-Invoke-WebRequest "https://github.com/SharmaG88/tuf-striver-dsa/raw/main/tuf-striver-dsa-1.3.0.vsix" -OutFile "$env:TEMP\tuf-striver-dsa-1.3.0.vsix"; antigravity-ide --install-extension "$env:TEMP\tuf-striver-dsa-1.3.0.vsix" --force
+Invoke-WebRequest "https://github.com/SharmaG88/tuf-striver-dsa/raw/main/tuf-striver-dsa-1.4.0.vsix" -OutFile "$env:TEMP\tuf-striver-dsa-1.4.0.vsix"; antigravity-ide --install-extension "$env:TEMP\tuf-striver-dsa-1.4.0.vsix" --force
 ```
 
 ### Option 2: Install Script via Git (Antigravity IDE & VS Code)

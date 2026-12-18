@@ -28,6 +28,9 @@ function mapQuestion(q, qIdx, sheetType, stepNumber, groupName, subtopicNumber =
     url: String(q.url || q.leetcodeUrl || q.tufUrl || "").trim(),
     tufUrl: String(q.tufUrl || "").trim(),
     leetcodeUrl: String(q.leetcodeUrl || "").trim(),
+    leetcodeSlug: String(q.leetcodeSlug || "").trim(),
+    leetcodeId: String(q.leetcodeId || "").trim(),
+    leetcodeQuestionId: String(q.leetcodeQuestionId || "").trim(),
     blogUrl: String(q.blogUrl || "").trim(),
     youtubeUrl: String(q.youtubeUrl || "").trim(),
     isPremium: Boolean(q.isPremium),
@@ -100,11 +103,46 @@ class ProblemTreeProvider {
     this.searchQuery = "";
     this.difficultyFilter = "All"; // All | Easy | Medium | Hard
     this.statusFilter = "all"; // all | unsolved | solved | attempted
+    this.tagFilter = "All";
 
     this.a2zGroups = loadSheet(path.join(extensionPath, "data", "a2zSheet.json"), "a2z");
     this.sdeGroups = loadSheet(path.join(extensionPath, "data", "sdeSheet.json"), "sde");
     this.planlyMarkGroups = loadSheet(path.join(extensionPath, "data", "planlyMarkSheet.json"), "planly-mark");
     this.statuses = {};
+  }
+
+  applyCustomMatch(problemId, match) {
+    if (!problemId || !match) return;
+    for (const q of this.getAllProblems()) {
+      if (q.id !== problemId) continue;
+      if (match.leetcodeUrl) q.leetcodeUrl = match.leetcodeUrl;
+      if (match.leetcodeSlug) q.leetcodeSlug = match.leetcodeSlug;
+      if (match.leetcodeId) q.leetcodeId = String(match.leetcodeId);
+      if (match.leetcodeQuestionId) q.leetcodeQuestionId = String(match.leetcodeQuestionId);
+      if (Array.isArray(match.topicTags) && match.topicTags.length > 0) {
+        const merged = new Set([...(q.topicTags || []), ...match.topicTags]);
+        q.topicTags = [...merged];
+      }
+    }
+    this.refresh();
+  }
+
+  getAvailableTags() {
+    const counts = new Map();
+    const seenIds = new Set();
+    for (const q of this.getAllProblems()) {
+      if (seenIds.has(q.id)) continue;
+      seenIds.add(q.id);
+      const tags = new Set([...(q.topicTags || []), ...(q.patternTags || [])]);
+      for (const t of tags) {
+        const clean = String(t || "").trim();
+        if (!clean) continue;
+        counts.set(clean, (counts.get(clean) || 0) + 1);
+      }
+    }
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([tag, count]) => ({ tag, count }));
   }
 
   async reloadStatuses() {
@@ -161,10 +199,17 @@ class ProblemTreeProvider {
     if (this.statusFilter !== "all" && status !== this.statusFilter) {
       return false;
     }
+    if (this.tagFilter && this.tagFilter !== "All") {
+      const targetTag = this.tagFilter.toLowerCase();
+      const allTags = [...(problem.topicTags || []), ...(problem.patternTags || [])].map((t) => String(t).toLowerCase());
+      if (!allTags.includes(targetTag)) {
+        return false;
+      }
+    }
     if (this.searchQuery) {
       const q = this.searchQuery.toLowerCase();
       const tags = [...(problem.topicTags || []), ...(problem.patternTags || [])].join(" ");
-      const hay = `${problem.title} ${problem.id} ${problem.groupName} ${problem.subtopicName || ""} ${problem.topic} ${tags}`.toLowerCase();
+      const hay = `${problem.title} ${problem.id} ${problem.leetcodeId || ""} ${problem.leetcodeSlug || ""} ${problem.groupName} ${problem.subtopicName || ""} ${problem.topic} ${tags}`.toLowerCase();
       if (!hay.includes(q)) {
         return false;
       }
@@ -187,10 +232,16 @@ class ProblemTreeProvider {
     this.refresh();
   }
 
+  setTagFilter(tag) {
+    this.tagFilter = tag || "All";
+    this.refresh();
+  }
+
   clearFilters() {
     this.searchQuery = "";
     this.difficultyFilter = "All";
     this.statusFilter = "all";
+    this.tagFilter = "All";
     this.refresh();
   }
 
@@ -325,12 +376,18 @@ class ProblemTreeProvider {
     const descParts = [problem.difficulty];
     if (problem.itemType === "theory") descParts.push("Theory");
     if (problem.itemType === "contest") descParts.push("Contest");
-    if (problem.leetcodeUrl) descParts.push("LC");
-    if (problem.duration) descParts.push(problem.duration);
+    if (problem.leetcodeId) descParts.push(`LC #${problem.leetcodeId}`);
+    else if (problem.leetcodeUrl) descParts.push("LC");
+    if (Array.isArray(problem.topicTags) && problem.topicTags.length) {
+      descParts.push(problem.topicTags.slice(0, 2).join(", "));
+    } else if (problem.duration) {
+      descParts.push(problem.duration);
+    }
     item.description = descParts.join(" · ");
 
     const tipLines = [
       problem.title,
+      problem.leetcodeId ? `LeetCode: #${problem.leetcodeId} (${problem.leetcodeSlug || ""})` : "",
       `Step: ${problem.stepNumber}. ${problem.groupName}`,
       problem.subtopicName ? `Subtopic: ${problem.subtopicNumber}. ${problem.subtopicName}` : "",
       `Difficulty: ${problem.difficulty} | Type: ${problem.itemType}`,

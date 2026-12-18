@@ -1,8 +1,8 @@
 {
 	"name": "tuf-striver-dsa",
 	"displayName": "TUF Striver DSA",
-	"description": "takeUforward Prep Hub Striver A2Z DSA Sheet (20 Steps, 511 items), Striver SDE Sheet (29 Topics), & Planly Mark Study Plan (8 Days, 354 items) for Antigravity IDE & VS Code.",
-	"version": "1.3.0",
+	"description": "takeUforward Prep Hub Striver A2Z DSA Sheet (20 Steps, 511 items), Striver SDE Sheet (29 Topics), & Planly Mark Study Plan (8 Days, 354 items) for Antigravity IDE & VS Code with LeetCode matching, topic tags, and direct LeetCode submit.",
+	"version": "1.4.0",
 	"publisher": "SharmaG88",
 	"author": {
 		"name": "SharmaG88"
@@ -75,6 +75,11 @@
 				"icon": "$(filter)"
 			},
 			{
+				"command": "tufStriver.filterByTag",
+				"title": "TUF: Filter by Topic Tag",
+				"icon": "$(tag)"
+			},
+			{
 				"command": "tufStriver.setStatusFilter",
 				"title": "TUF: Filter by Status"
 			},
@@ -87,6 +92,24 @@
 				"command": "tufStriver.runSample",
 				"title": "TUF: Run Against Sample Cases",
 				"icon": "$(play)"
+			},
+			{
+				"command": "tufStriver.submitToLeetCode",
+				"title": "TUF: Submit to LeetCode",
+				"icon": "$(cloud-upload)"
+			},
+			{
+				"command": "tufStriver.matchLeetCode",
+				"title": "TUF: Find / Link LeetCode Match",
+				"icon": "$(link)"
+			},
+			{
+				"command": "tufStriver.leetcodeSignIn",
+				"title": "TUF: Sign In to LeetCode"
+			},
+			{
+				"command": "tufStriver.leetcodeSignOut",
+				"title": "TUF: Sign Out of LeetCode"
 			},
 			{
 				"command": "tufStriver.openInBrowser",
@@ -132,27 +155,40 @@
 					"group": "navigation@2"
 				},
 				{
-					"command": "tufStriver.setStatusFilter",
+					"command": "tufStriver.filterByTag",
 					"when": "view == tufStriverProblems",
 					"group": "navigation@3"
 				},
 				{
-					"command": "tufStriver.clearFilters",
+					"command": "tufStriver.setStatusFilter",
 					"when": "view == tufStriverProblems",
 					"group": "navigation@4"
 				},
 				{
-					"command": "tufStriver.organizeFolder",
+					"command": "tufStriver.clearFilters",
 					"when": "view == tufStriverProblems",
 					"group": "navigation@5"
 				},
 				{
-					"command": "tufStriver.refresh",
+					"command": "tufStriver.organizeFolder",
 					"when": "view == tufStriverProblems",
 					"group": "navigation@6"
+				},
+				{
+					"command": "tufStriver.refresh",
+					"when": "view == tufStriverProblems",
+					"group": "navigation@7"
 				}
 			],
 			"view/item/context": [
+				{
+					"command": "tufStriver.submitToLeetCode",
+					"when": "view == tufStriverProblems && viewItem == problem"
+				},
+				{
+					"command": "tufStriver.matchLeetCode",
+					"when": "view == tufStriverProblems && viewItem == problem"
+				},
 				{
 					"command": "tufStriver.markSolved",
 					"when": "view == tufStriverProblems && viewItem == problem"
@@ -173,9 +209,14 @@
 					"group": "navigation@1"
 				},
 				{
-					"command": "tufStriver.openInBrowser",
+					"command": "tufStriver.submitToLeetCode",
 					"when": "tufStriver.hasActiveProblem",
 					"group": "navigation@2"
+				},
+				{
+					"command": "tufStriver.openInBrowser",
+					"when": "tufStriver.hasActiveProblem",
+					"group": "navigation@3"
 				}
 			]
 		},

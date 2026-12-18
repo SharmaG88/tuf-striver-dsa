@@ -18,16 +18,24 @@ class ProblemPanel {
     this.currentDetails = null;
     this.currentStatus = "unsolved";
     this.lastRunReport = null;
+    this.lastSubmission = null;
     this.customInput = "";
     this.customExpected = "";
   }
 
-  show(problem, details, status, runReport = null) {
+  show(problem, details, status, runReport = null, submission = undefined) {
+    if (!this.currentProblem || this.currentProblem.id !== problem.id) {
+      this.lastRunReport = null;
+      this.lastSubmission = null;
+    }
     this.currentProblem = problem;
     this.currentDetails = details;
     this.currentStatus = status || "unsolved";
     if (runReport !== null) {
       this.lastRunReport = runReport;
+    }
+    if (submission !== undefined) {
+      this.lastSubmission = submission;
     }
 
     if (!this.panel) {
@@ -59,6 +67,10 @@ class ProblemPanel {
           await this.handlers.onRefreshStatement(this.currentProblem);
         } else if (msg.type === "openExternalUrl" && msg.url && this.handlers.onOpenExternalUrl) {
           await this.handlers.onOpenExternalUrl(msg.url);
+        } else if (msg.type === "submitLeetCode" && this.handlers.onSubmitLeetCode) {
+          await this.handlers.onSubmitLeetCode(this.currentProblem);
+        } else if (msg.type === "matchLeetCode" && this.handlers.onMatchLeetCode) {
+          await this.handlers.onMatchLeetCode(this.currentProblem);
         } else if (msg.type === "runCustom" && this.handlers.onRunCustom) {
           this.customInput = String(msg.input || "");
           this.customExpected = String(msg.expected || "");
@@ -88,6 +100,50 @@ class ProblemPanel {
     if (this.panel && this.currentProblem) {
       this.panel.webview.html = this.renderHtml();
     }
+  }
+
+  updateSubmission(submission, status) {
+    this.lastSubmission = submission;
+    if (status) {
+      this.currentStatus = status;
+    }
+    if (this.panel && this.currentProblem) {
+      this.panel.webview.html = this.renderHtml();
+    }
+  }
+
+  renderSubmissionHtml(sub) {
+    if (!sub) return "";
+    const statusClass = sub.accepted ? "is-pass" : "is-fail";
+    const badgeClass = sub.accepted ? "pass" : "fail";
+    const metrics = [];
+    if (sub.totalCorrect !== null && sub.totalTestcases !== null) {
+      metrics.push(`Cases: ${sub.totalCorrect}/${sub.totalTestcases}`);
+    }
+    if (sub.runtimeDisplay) {
+      metrics.push(`Runtime: ${sub.runtimeDisplay}${sub.runtimePercentile !== null ? ` (${sub.runtimePercentile}%)` : ""}`);
+    }
+    if (sub.memoryDisplay) {
+      metrics.push(`Memory: ${sub.memoryDisplay}${sub.memoryPercentile !== null ? ` (${sub.memoryPercentile}%)` : ""}`);
+    }
+    return `
+      <section class="results">
+        <h3>LeetCode Submission</h3>
+        <div class="result-card ${statusClass}">
+          <div class="result-header">
+            <span><span class="badge ${badgeClass}">${escapeHtml(sub.statusMsg)}</span> ${metrics.length ? `<span class="muted">${escapeHtml(metrics.join(" · "))}</span>` : ""}</span>
+            ${sub.url ? `<button class="secondary" onclick="openUrl('${escapeHtml(sub.url)}')">View on LeetCode</button>` : ""}
+          </div>
+          ${sub.compileError ? `<div class="label">Compile Error</div><pre>${escapeHtml(sub.compileError)}</pre>` : ""}
+          ${sub.runtimeError ? `<div class="label">Runtime Error</div><pre>${escapeHtml(sub.runtimeError)}</pre>` : ""}
+          ${sub.lastTestcase ? `
+            <div class="sample-grid">
+              <div><div class="label">Failed Input</div><pre>${escapeHtml(sub.lastTestcase)}</pre></div>
+              ${sub.expectedOutput ? `<div><div class="label">Expected</div><pre>${escapeHtml(sub.expectedOutput)}</pre></div>` : ""}
+              ${sub.codeOutput ? `<div><div class="label">Output</div><pre>${escapeHtml(sub.codeOutput)}</pre></div>` : ""}
+            </div>` : ""}
+        </div>
+      </section>`;
   }
 
   renderSamplesHtml(samples) {
@@ -151,13 +207,26 @@ class ProblemPanel {
     const diffClass = String(p.difficulty || "Medium").toLowerCase();
     const isSolved = this.currentStatus === "solved";
 
-    const tagBadges = [
-      ...(Array.isArray(p.topicTags) ? p.topicTags : []),
-      ...(Array.isArray(p.patternTags) ? p.patternTags : [])
-    ]
+    const mergedTopicTags = [];
+    const seenTags = new Set();
+    for (const tag of [...(d.topicTags || []), ...(p.topicTags || [])]) {
+      const clean = String(tag || "").trim();
+      if (clean && !seenTags.has(clean.toLowerCase())) {
+        seenTags.add(clean.toLowerCase());
+        mergedTopicTags.push(clean);
+      }
+    }
+
+    const topicBadges = mergedTopicTags
       .slice(0, 8)
       .map((tag) => `<span class="badge">${escapeHtml(tag)}</span>`)
       .join("");
+    const patternBadges = (Array.isArray(p.patternTags) ? p.patternTags : [])
+      .slice(0, 5)
+      .map((tag) => `<span class="badge">${escapeHtml(`Pattern: ${tag}`)}</span>`)
+      .join("");
+    const tagBadges = topicBadges + patternBadges;
+    const lcId = p.leetcodeId || d.frontendQuestionId || "";
 
     const resourceButtons = [
       p.tufUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.tufUrl)}')">Open TUF Prep Hub</button>` : "",
@@ -305,6 +374,7 @@ class ProblemPanel {
       <span class="badge">${escapeHtml(
         p.sheetType === "sde" ? "Striver SDE Sheet" : p.sheetType === "planly-mark" ? "Planly: Mark" : "Striver A2Z Sheet"
       )}</span>
+      ${lcId ? `<span class="badge">${escapeHtml(`LC #${lcId}`)}</span>` : ""}
       <span class="badge">${escapeHtml(`${p.stepNumber || ""}. ${p.groupName || ""}`)}</span>
       ${p.subtopicName ? `<span class="badge">${escapeHtml(`${p.subtopicNumber ? `${p.subtopicNumber}. ` : ""}${p.subtopicName}`)}</span>` : ""}
       ${p.duration ? `<span class="badge">${escapeHtml(p.duration)}</span>` : ""}
@@ -315,6 +385,8 @@ class ProblemPanel {
 
   <div class="actions">
     <button onclick="send('runSamples')">Run Samples</button>
+    <button onclick="send('submitLeetCode')">${p.leetcodeUrl ? "Submit to LeetCode" : "Match &amp; Submit on LeetCode"}</button>
+    <button class="secondary" onclick="send('matchLeetCode')">${p.leetcodeUrl ? "Change LeetCode Match" : "Find LeetCode Match"}</button>
     <button class="secondary" onclick="send('openInBrowser')">Copy &amp; Open in Browser</button>
     <button class="secondary" onclick="send('${isSolved ? "markUnsolved" : "markSolved"}')">
       ${isSolved ? "Mark Unsolved" : "Mark Solved"}
@@ -323,6 +395,8 @@ class ProblemPanel {
   </div>
 
   ${resourceButtons ? `<div class="actions">${resourceButtons}</div>` : ""}
+
+  ${this.renderSubmissionHtml(this.lastSubmission)}
 
   ${this.renderRunReportHtml(this.lastRunReport)}
 
