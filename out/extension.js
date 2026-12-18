@@ -4,7 +4,13 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const vscode = require("vscode");
 const { CacheStore, ProgressStore } = require("./stores");
-const { fetchProblemDetails, searchLeetCodeCandidates, parseUrlInfo } = require("./problemFetcher");
+const {
+  fetchProblemDetails,
+  searchLeetCodeCandidates,
+  searchGfgCandidates,
+  searchCodeforcesCandidates,
+  parseUrlInfo
+} = require("./problemFetcher");
 const {
   signInToLeetCode,
   signOutFromLeetCode,
@@ -67,8 +73,14 @@ function activate(context) {
     onSubmitLeetCode: async (problem) => {
       await handleSubmitToLeetCode(problem);
     },
+    onSubmitGfg: async (problem) => {
+      await handleSubmitToGfg(problem);
+    },
+    onSubmitCodeforces: async (problem) => {
+      await handleSubmitToCodeforces(problem);
+    },
     onMatchLeetCode: async (problem) => {
-      await handleMatchLeetCode(problem);
+      await handleMatchPlatform(problem);
     },
     onRunCustom: async (problem, customInput, customExpected) => {
       await handleRunSample(problem, [{ input: customInput, output: customExpected }]);
@@ -96,12 +108,7 @@ function activate(context) {
     const a2z = countSheet(treeProvider.a2zGroups);
     const sde = countSheet(treeProvider.sdeGroups);
     const mark = countSheet(treeProvider.planlyMarkGroups);
-    const gfg = countSheet(treeProvider.gfgGroups || []);
-    const cses = countSheet(treeProvider.csesGroups || []);
-    const cp31 = countSheet(treeProvider.cp31Groups || []);
-    const a2oj = countSheet(treeProvider.a2ojGroups || []);
-    const extraSolved = gfg.solved + cses.solved + cp31.solved + a2oj.solved;
-    statusBarItem.text = `$(mortar-board) A2Z: ${a2z.solved}/${a2z.total} · SDE: ${sde.solved}/${sde.total} · Mark: ${mark.solved}/${mark.total}${extraSolved > 0 ? ` · +CP/GfG: ${extraSolved}` : ""}`;
+    statusBarItem.text = `$(mortar-board) Striver: ${a2z.solved}/${a2z.total} · SDE: ${sde.solved}/${sde.total} · Mark: ${mark.solved}/${mark.total}`;
     statusBarItem.show();
   }
 
@@ -290,10 +297,7 @@ function activate(context) {
     const editor = vscode.window.activeTextEditor;
     if (editor && editor.document.uri.scheme === "file") {
       const lang = detectLanguageFromPath(editor.document.uri.fsPath);
-      const isCpStandalone = problem.sheetType === "cses" || problem.sheetType === "cp31" || problem.sheetType === "a2oj";
-      const submissionCode = isCpStandalone
-        ? editor.document.getText()
-        : extractSubmissionCode(editor.document.getText(), lang);
+      const submissionCode = extractSubmissionCode(editor.document.getText(), lang);
       await vscode.env.clipboard.writeText(submissionCode);
       vscode.window.showInformationMessage(
         `Copied submission code for "${problem.title}" to clipboard. Opening browser...`
@@ -303,7 +307,6 @@ function activate(context) {
     const targetUrl =
       problem.leetcodeUrl ||
       problem.gfgUrl ||
-      problem.csesUrl ||
       problem.codeforcesUrl ||
       problem.tufUrl ||
       problem.url;
@@ -337,69 +340,178 @@ function activate(context) {
     treeProvider.setSearchQuery(query);
   }
 
-  async function handleMatchLeetCode(arg) {
+  async function handleMatchPlatform(arg, forcedPlatform = "") {
     const problem = resolveProblemFromContext(arg);
     if (!problem) {
       vscode.window.showWarningMessage("Select or open a TUF Striver problem first.");
       return null;
     }
 
+    let platform = forcedPlatform;
+    if (!platform) {
+      const pickPlat = await vscode.window.showQuickPick(
+        [
+          { label: "$(code) LeetCode", description: problem.leetcodeUrl || "Search LeetCode problems", value: "leetcode" },
+          { label: "$(symbol-method) GeeksforGeeks", description: problem.gfgUrl || "Search GeeksforGeeks problems", value: "gfg" },
+          { label: "$(flame) Codeforces", description: problem.codeforcesUrl || "Search Codeforces problemset", value: "codeforces" }
+        ],
+        { placeHolder: `Choose platform to match "${problem.title}"` }
+      );
+      if (!pickPlat) return null;
+      platform = pickPlat.value;
+    }
+
     const query = await vscode.window.showInputBox({
-      prompt: `Search LeetCode for "${problem.title}" (title, #ID, or slug)`,
+      prompt: `Search ${platform.toUpperCase()} for "${problem.title}"`,
       value: problem.title,
-      placeHolder: "e.g. Missing Number or 268"
+      placeHolder: platform === "codeforces" ? "e.g. Two Buttons or 520B" : problem.title
     });
     if (query === undefined) return null;
 
-    let candidates = [];
+    let match = null;
     try {
-      candidates = await vscode.window.withProgress(
-        {
-          location: vscode.ProgressLocation.Notification,
-          title: `Searching LeetCode for "${query}"...`,
-          cancellable: false
-        },
-        async () => searchLeetCodeCandidates(query, 15)
-      );
+      if (platform === "leetcode") {
+        const candidates = await vscode.window.withProgress(
+          { location: vscode.ProgressLocation.Notification, title: `Searching LeetCode for "${query}"...`, cancellable: false },
+          async () => searchLeetCodeCandidates(query, 15)
+        );
+        if (!candidates.length) {
+          vscode.window.showWarningMessage(`No LeetCode matches found for "${query}".`);
+          return null;
+        }
+        const picked = await vscode.window.showQuickPick(
+          candidates.map((c) => ({
+            label: `#${c.frontendQuestionId}. ${c.title}${c.isPaidOnly ? " $(lock)" : ""}`,
+            description: `${c.difficulty} · ${c.titleSlug}`,
+            detail: c.topicTags.length ? `Tags: ${c.topicTags.join(", ")}` : undefined,
+            candidate: c
+          })),
+          { placeHolder: `Pick LeetCode match for "${problem.title}"` }
+        );
+        if (!picked) return null;
+        const c = picked.candidate;
+        match = {
+          leetcodeUrl: `https://leetcode.com/problems/${c.titleSlug}/`,
+          leetcodeSlug: c.titleSlug,
+          leetcodeId: c.frontendQuestionId,
+          leetcodeQuestionId: c.questionId,
+          topicTags: c.topicTags
+        };
+      } else if (platform === "gfg") {
+        const candidates = await vscode.window.withProgress(
+          { location: vscode.ProgressLocation.Notification, title: `Searching GeeksforGeeks for "${query}"...`, cancellable: false },
+          async () => searchGfgCandidates(query, 15)
+        );
+        if (!candidates.length) {
+          vscode.window.showWarningMessage(`No GeeksforGeeks matches found for "${query}".`);
+          return null;
+        }
+        const picked = await vscode.window.showQuickPick(
+          candidates.map((c) => ({
+            label: c.title,
+            description: `${c.difficulty}${c.accuracy ? ` · Acc: ${c.accuracy}` : ""} · ${c.slug}`,
+            detail: c.topicTags.length ? `Tags: ${c.topicTags.join(", ")}` : undefined,
+            candidate: c
+          })),
+          { placeHolder: `Pick GeeksforGeeks match for "${problem.title}"` }
+        );
+        if (!picked) return null;
+        const c = picked.candidate;
+        match = {
+          gfgUrl: c.url,
+          gfgSlug: c.slug,
+          topicTags: c.topicTags
+        };
+      } else if (platform === "codeforces") {
+        const candidates = await vscode.window.withProgress(
+          { location: vscode.ProgressLocation.Notification, title: `Searching Codeforces for "${query}"...`, cancellable: false },
+          async () => searchCodeforcesCandidates(query, 15)
+        );
+        if (!candidates.length) {
+          vscode.window.showWarningMessage(`No Codeforces matches found for "${query}".`);
+          return null;
+        }
+        const picked = await vscode.window.showQuickPick(
+          candidates.map((c) => ({
+            label: `${c.contestId}${c.index}. ${c.title}`,
+            description: c.rating ? `Rating ${c.rating}` : "Unrated",
+            detail: c.tags.length ? `Tags: ${c.tags.join(", ")}` : undefined,
+            candidate: c
+          })),
+          { placeHolder: `Pick Codeforces match for "${problem.title}"` }
+        );
+        if (!picked) return null;
+        const c = picked.candidate;
+        match = {
+          codeforcesUrl: c.url,
+          contestId: c.contestId,
+          problemIndex: c.index,
+          rating: c.rating,
+          topicTags: c.tags
+        };
+      }
     } catch (err) {
-      vscode.window.showErrorMessage(`TUF Striver: LeetCode search failed (${err.message}).`);
+      vscode.window.showErrorMessage(`TUF Striver: ${platform} search failed (${err.message}).`);
       return null;
     }
 
-    if (!candidates.length) {
-      vscode.window.showWarningMessage(`No LeetCode matches found for "${query}".`);
-      return null;
-    }
+    if (!match) return null;
+    const existing = (await cacheStore.getLeetCodeMatch(problem.id)) || {};
+    const mergedTags = [...new Set([...(existing.topicTags || []), ...(match.topicTags || [])])];
+    const combined = { ...existing, ...match, ...(mergedTags.length ? { topicTags: mergedTags } : {}) };
 
-    const picked = await vscode.window.showQuickPick(
-      candidates.map((c) => ({
-        label: `#${c.frontendQuestionId}. ${c.title}${c.isPaidOnly ? " $(lock)" : ""}`,
-        description: `${c.difficulty} · ${c.titleSlug}`,
-        detail: c.topicTags.length ? `Tags: ${c.topicTags.join(", ")}` : undefined,
-        candidate: c
-      })),
-      { placeHolder: `Pick LeetCode match for "${problem.title}"` }
-    );
-    if (!picked) return null;
-
-    const c = picked.candidate;
-    const match = {
-      leetcodeUrl: `https://leetcode.com/problems/${c.titleSlug}/`,
-      leetcodeSlug: c.titleSlug,
-      leetcodeId: c.frontendQuestionId,
-      leetcodeQuestionId: c.questionId,
-      topicTags: c.topicTags
-    };
-
-    await cacheStore.setLeetCodeMatch(problem.id, match);
-    treeProvider.applyCustomMatch(problem.id, match);
-    Object.assign(problem, match);
+    await cacheStore.setLeetCodeMatch(problem.id, combined);
+    treeProvider.applyCustomMatch(problem.id, combined);
+    Object.assign(problem, combined);
 
     const details = await fetchProblemDetails(problem, cacheStore, true);
     const status = await progressStore.getStatus(problem.id);
     panel.show(problem, details, status);
-    vscode.window.showInformationMessage(`Linked "${problem.title}" -> LeetCode #${c.frontendQuestionId} (${c.titleSlug}).`);
-    return match;
+    vscode.window.showInformationMessage(`Linked "${problem.title}" on ${platform}.`);
+    return combined;
+  }
+
+  async function handleSubmitToGfg(arg) {
+    const problem = resolveProblemFromContext(arg);
+    if (!problem) {
+      vscode.window.showWarningMessage("Open a solution file or TUF Striver problem first.");
+      return;
+    }
+    if (!problem.gfgUrl) {
+      const linked = await handleMatchPlatform(problem, "gfg");
+      if (!linked || !linked.gfgUrl) return;
+    }
+    const editor = vscode.window.activeTextEditor;
+    if (editor && editor.document.uri.scheme === "file") {
+      await editor.document.save();
+      const lang = detectLanguageFromPath(editor.document.uri.fsPath);
+      const code = extractSubmissionCode(editor.document.getText(), lang);
+      await vscode.env.clipboard.writeText(code);
+      vscode.window.showInformationMessage(`Copied clean submission code for "${problem.title}" — paste & submit on GeeksforGeeks.`);
+    }
+    await vscode.env.openExternal(vscode.Uri.parse(problem.gfgUrl));
+  }
+
+  async function handleSubmitToCodeforces(arg) {
+    const problem = resolveProblemFromContext(arg);
+    if (!problem) {
+      vscode.window.showWarningMessage("Open a solution file or TUF Striver problem first.");
+      return;
+    }
+    if (!problem.codeforcesUrl) {
+      const linked = await handleMatchPlatform(problem, "codeforces");
+      if (!linked || !linked.codeforcesUrl) return;
+    }
+    const editor = vscode.window.activeTextEditor;
+    if (editor && editor.document.uri.scheme === "file") {
+      await editor.document.save();
+      await vscode.env.clipboard.writeText(editor.document.getText());
+      vscode.window.showInformationMessage(`Copied solution code for "${problem.title}" — paste & submit on Codeforces.`);
+    }
+    const submitUrl = problem.contestId
+      ? `https://codeforces.com/contest/${problem.contestId}/submit`
+      : problem.codeforcesUrl;
+    await vscode.env.openExternal(vscode.Uri.parse(submitUrl));
   }
 
   async function handleSubmitToLeetCode(arg) {
@@ -435,7 +547,7 @@ function activate(context) {
     }
 
     if (problem && !problem.leetcodeUrl) {
-      const matched = await handleMatchLeetCode(problem);
+      const matched = await handleMatchPlatform(problem, "leetcode");
       if (!matched) return;
     }
 
@@ -636,7 +748,9 @@ function activate(context) {
     vscode.commands.registerCommand("tufStriver.clearFilters", () => treeProvider.clearFilters()),
     vscode.commands.registerCommand("tufStriver.runSample", (arg) => handleRunSample(arg)),
     vscode.commands.registerCommand("tufStriver.submitToLeetCode", (arg) => handleSubmitToLeetCode(arg)),
-    vscode.commands.registerCommand("tufStriver.matchLeetCode", (arg) => handleMatchLeetCode(arg)),
+    vscode.commands.registerCommand("tufStriver.submitToGfg", (arg) => handleSubmitToGfg(arg)),
+    vscode.commands.registerCommand("tufStriver.submitToCodeforces", (arg) => handleSubmitToCodeforces(arg)),
+    vscode.commands.registerCommand("tufStriver.matchLeetCode", (arg) => handleMatchPlatform(arg)),
     vscode.commands.registerCommand("tufStriver.leetcodeSignIn", () => signInToLeetCode(context.secrets)),
     vscode.commands.registerCommand("tufStriver.leetcodeSignOut", () => signOutFromLeetCode(context.secrets)),
     vscode.commands.registerCommand("tufStriver.openInBrowser", (arg) => handleOpenInBrowser(arg)),

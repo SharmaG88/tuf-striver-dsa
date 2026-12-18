@@ -1,8 +1,8 @@
 {
 	"name": "tuf-striver-dsa",
 	"displayName": "TUF Striver DSA",
-	"description": "takeUforward Striver A2Z (20 Steps), SDE Sheet (29 Topics), Planly Mark (8 Days), GeeksforGeeks DSA (25 Topics), CSES Problem Set (CP Pilot), & Codeforces CP-31 / A2OJ Ladders with LeetCode matching, tags, and direct LeetCode submit.",
-	"version": "1.5.0",
+	"description": "takeUforward Striver A2Z DSA Sheet (20 Steps, 511 items), SDE Sheet (29 Topics), & Planly Mark (8 Days, 354 items) for Antigravity IDE & VS Code with LeetCode, GeeksforGeeks & Codeforces problem matching, tags, and Submit support.",
+	"version": "1.5.1",
 	"publisher": "SharmaG88",
 	"author": {
 		"name": "SharmaG88"
@@ -50,7 +50,7 @@
 			"tufStriver": [
 				{
 					"id": "tufStriverProblems",
-					"name": "A2Z, SDE, Planly & CP/GfG"
+					"name": "A2Z, SDE & Planly Mark"
 				}
 			]
 		},
@@ -99,8 +99,18 @@
 				"icon": "$(cloud-upload)"
 			},
 			{
+				"command": "tufStriver.submitToGfg",
+				"title": "TUF: Submit to GeeksforGeeks",
+				"icon": "$(symbol-method)"
+			},
+			{
+				"command": "tufStriver.submitToCodeforces",
+				"title": "TUF: Submit to Codeforces",
+				"icon": "$(flame)"
+			},
+			{
 				"command": "tufStriver.matchLeetCode",
-				"title": "TUF: Find / Link LeetCode Match",
+				"title": "TUF: Find / Link LeetCode, GfG or Codeforces Match",
 				"icon": "$(link)"
 			},
 			{

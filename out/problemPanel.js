@@ -69,6 +69,10 @@ class ProblemPanel {
           await this.handlers.onOpenExternalUrl(msg.url);
         } else if (msg.type === "submitLeetCode" && this.handlers.onSubmitLeetCode) {
           await this.handlers.onSubmitLeetCode(this.currentProblem);
+        } else if (msg.type === "submitGfg" && this.handlers.onSubmitGfg) {
+          await this.handlers.onSubmitGfg(this.currentProblem);
+        } else if (msg.type === "submitCodeforces" && this.handlers.onSubmitCodeforces) {
+          await this.handlers.onSubmitCodeforces(this.currentProblem);
         } else if (msg.type === "matchLeetCode" && this.handlers.onMatchLeetCode) {
           await this.handlers.onMatchLeetCode(this.currentProblem);
         } else if (msg.type === "runCustom" && this.handlers.onRunCustom) {
@@ -242,11 +246,7 @@ class ProblemPanel {
     const sheetLabels = {
       a2z: "Striver A2Z Sheet",
       sde: "Striver SDE Sheet",
-      "planly-mark": "Planly: Mark",
-      gfg: "GeeksforGeeks DSA",
-      cses: "CP Pilot: CSES",
-      cp31: "Codeforces CP-31",
-      a2oj: "Codeforces A2OJ"
+      "planly-mark": "Planly: Mark"
     };
     const sheetLabel = sheetLabels[p.sheetType] || "Striver A2Z Sheet";
 
@@ -386,7 +386,8 @@ class ProblemPanel {
       <span class="badge ${diffClass}">${escapeHtml(p.difficulty)}</span>
       <span class="badge">${escapeHtml(sheetLabel)}</span>
       ${lcId ? `<span class="badge">${escapeHtml(`LC #${lcId}`)}</span>` : ""}
-      ${p.rating ? `<span class="badge">${escapeHtml(`CF ${p.rating}`)}</span>` : ""}
+      ${p.gfgUrl ? `<span class="badge">GfG</span>` : ""}
+      ${p.codeforcesUrl ? `<span class="badge">${escapeHtml(`CF ${p.contestId || ""}${p.problemIndex || ""}${p.rating ? ` (${p.rating})` : ""}`)}</span>` : ""}
       <span class="badge">${escapeHtml(`${p.stepNumber || ""}. ${p.groupName || ""}`)}</span>
       ${p.subtopicName ? `<span class="badge">${escapeHtml(`${p.subtopicNumber ? `${p.subtopicNumber}. ` : ""}${p.subtopicName}`)}</span>` : ""}
       ${p.duration ? `<span class="badge">${escapeHtml(p.duration)}</span>` : ""}
@@ -398,7 +399,9 @@ class ProblemPanel {
   <div class="actions">
     <button onclick="send('runSamples')">Run Samples</button>
     <button onclick="send('submitLeetCode')">${p.leetcodeUrl ? "Submit to LeetCode" : "Match &amp; Submit on LeetCode"}</button>
-    <button class="secondary" onclick="send('matchLeetCode')">${p.leetcodeUrl ? "Change LeetCode Match" : "Find LeetCode Match"}</button>
+    <button onclick="send('submitGfg')">${p.gfgUrl ? "Submit to GeeksforGeeks" : "Match &amp; Submit on GfG"}</button>
+    <button onclick="send('submitCodeforces')">${p.codeforcesUrl ? "Submit to Codeforces" : "Match &amp; Submit on CF"}</button>
+    <button class="secondary" onclick="send('matchLeetCode')">Link LC / GfG / CF</button>
     <button class="secondary" onclick="send('openInBrowser')">Copy &amp; Open in Browser</button>
     <button class="secondary" onclick="send('${isSolved ? "markUnsolved" : "markSolved"}')">
       ${isSolved ? "Mark Unsolved" : "Mark Solved"}

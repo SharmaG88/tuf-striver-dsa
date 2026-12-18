@@ -255,6 +255,79 @@ async function searchLeetCodeCandidates(keyword, limit = 15) {
   }));
 }
 
+async function searchGfgCandidates(keyword, limit = 15) {
+  const url = `https://practiceapi.geeksforgeeks.org/api/vr/problems/?search=${encodeURIComponent(String(keyword || "").trim())}&pageMode=explore`;
+  const res = await httpsRequest(url, {
+    headers: { Referer: "https://www.geeksforgeeks.org/" },
+    timeout: 12000
+  });
+  if (res.status < 200 || res.status >= 300) {
+    throw new Error(`GfG search HTTP ${res.status}`);
+  }
+  const json = JSON.parse(res.text);
+  const results = Array.isArray(json?.results) ? json.results : [];
+  return results.slice(0, limit).map((r) => ({
+    slug: String(r.slug || ""),
+    title: String(r.problem_name || r.slug || ""),
+    difficulty: String(r.difficulty || "Medium"),
+    accuracy: String(r.accuracy || ""),
+    url: r.problem_url || `https://www.geeksforgeeks.org/problems/${r.slug}/1`,
+    topicTags: Array.isArray(r.tags?.topic_tags) ? r.tags.topic_tags.map((t) => String(t || "").trim()).filter(Boolean) : []
+  }));
+}
+
+let cachedCfCatalog = null;
+let cachedCfFetchedAt = 0;
+
+async function searchCodeforcesCandidates(keyword, limit = 15) {
+  if (!cachedCfCatalog || Date.now() - cachedCfFetchedAt > 12 * 60 * 60 * 1000) {
+    const res = await httpsRequest("https://codeforces.com/api/problemset.problems", { timeout: 15000 });
+    if (res.status < 200 || res.status >= 300) {
+      throw new Error(`Codeforces API HTTP ${res.status}`);
+    }
+    const json = JSON.parse(res.text);
+    const list = json?.result?.problems;
+    if (!Array.isArray(list)) {
+      throw new Error("Unexpected Codeforces API response");
+    }
+    cachedCfCatalog = list;
+    cachedCfFetchedAt = Date.now();
+  }
+
+  const raw = String(keyword || "").trim();
+  const idMatch = /^(\d+)\s*([a-z]\d?)$/i.exec(raw);
+  const tokens = raw.toLowerCase().split(/\s+/).filter(Boolean);
+  const scored = [];
+
+  for (const p of cachedCfCatalog) {
+    const code = `${p.contestId}${String(p.index || "").toUpperCase()}`;
+    if (idMatch && Number(idMatch[1]) === p.contestId && String(p.index || "").toUpperCase() === idMatch[2].toUpperCase()) {
+      scored.push({ score: 1000, p });
+      continue;
+    }
+    const hay = `${code} ${p.name || ""} ${(p.tags || []).join(" ")}`.toLowerCase();
+    if (tokens.length === 0) continue;
+    let hits = 0;
+    for (const tok of tokens) {
+      if (hay.includes(tok)) hits += 1;
+    }
+    if (hits > 0) {
+      const exactTitle = String(p.name || "").toLowerCase() === raw.toLowerCase() ? 50 : 0;
+      scored.push({ score: exactTitle + hits, p });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score || (a.p.rating || 9999) - (b.p.rating || 9999));
+  return scored.slice(0, limit).map(({ p }) => ({
+    contestId: p.contestId,
+    index: String(p.index || "").toUpperCase(),
+    title: String(p.name || ""),
+    rating: p.rating || null,
+    tags: Array.isArray(p.tags) ? p.tags : [],
+    url: `https://codeforces.com/problemset/problem/${p.contestId}/${String(p.index || "").toUpperCase()}`
+  }));
+}
+
 async function fetchGfgProblem(slug) {
   const metaUrl = `https://practiceapi.geeksforgeeks.org/api/latest/problems/${slug}/metainfo/`;
   const vrUrl = `https://practiceapi.geeksforgeeks.org/api/vr/problems/${slug}/`;
@@ -291,6 +364,12 @@ async function fetchGfgProblem(slug) {
     throw new Error("GeeksforGeeks API returned empty problem data");
   }
 
+  const gfgTags = Array.isArray(vrResult?.tags?.topic_tags)
+    ? vrResult.tags.topic_tags
+    : Array.isArray(metaResult?.tags?.topic_tags)
+      ? metaResult.tags.topic_tags
+      : [];
+
   const snippets = {};
   if (userCode.cpp) snippets.cpp = userCode.cpp;
   if (userCode.java) snippets.java = userCode.java;
@@ -313,6 +392,7 @@ async function fetchGfgProblem(slug) {
     slug,
     title: vrResult.problem_name || metaResult.problem_name || slug,
     difficulty: vrResult.difficulty || metaResult.difficulty || "",
+    topicTags: gfgTags.map((t) => String(t || "").trim()).filter(Boolean),
     statementHtml,
     statementText: stripHtmlToText(statementHtml),
     samples,
@@ -614,5 +694,7 @@ module.exports = {
   fetchProblemDetails,
   fetchLeetCodeProblem,
   searchLeetCodeCandidates,
+  searchGfgCandidates,
+  searchCodeforcesCandidates,
   stripHtmlToText
 };

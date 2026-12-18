@@ -42,14 +42,10 @@ function sanitizeSegment(name) {
 const SHEET_FOLDERS = {
   a2z: "A2Z",
   sde: "SDE Sheet",
-  "planly-mark": "Planly Mark",
-  gfg: "GfG DSA",
-  cses: "CSES",
-  cp31: "Codeforces CP-31",
-  a2oj: "Codeforces A2OJ"
+  "planly-mark": "Planly Mark"
 };
 
-const SEQUENTIAL_FOLDER_SHEETS = new Set(["a2z", "planly-mark", "cses", "cp31", "a2oj"]);
+const SEQUENTIAL_FOLDER_SHEETS = new Set(["a2z", "planly-mark"]);
 
 function buildSolutionPath(workspaceRoot, storageFolder, problem, language = "cpp") {
   const ext = LANGUAGE_EXT[language] || "cpp";
@@ -104,21 +100,6 @@ function ensureStandaloneCpp(snippet, problem) {
 }`;
 
   if (!raw) {
-    if (problem.sheetType === "cses" || problem.sheetType === "cp31" || problem.sheetType === "a2oj") {
-      return `#include <bits/stdc++.h>
-using namespace std;
-${headerComment}
-int main()
-{
-    ios_base::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
-    // code here
-
-    return 0;
-}
-`;
-    }
     return `#include <bits/stdc++.h>
 using namespace std;
 ${headerComment}

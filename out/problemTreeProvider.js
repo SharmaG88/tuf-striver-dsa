@@ -6,7 +6,7 @@ const vscode = require("vscode");
 const { normalizeDifficulty } = require("./solutionFiles");
 
 const DIFFICULTY_BUCKETS = ["Easy", "Medium", "Hard"];
-const SEQUENTIAL_SHEETS = new Set(["a2z", "planly-mark", "cses", "cp31", "a2oj"]);
+const SEQUENTIAL_SHEETS = new Set(["a2z", "planly-mark"]);
 
 function escapeRegExp(str) {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -33,6 +33,7 @@ function mapQuestion(q, qIdx, sheetType, stepNumber, groupName, subtopicNumber =
     leetcodeId: String(q.leetcodeId || "").trim(),
     leetcodeQuestionId: String(q.leetcodeQuestionId || "").trim(),
     gfgUrl: String(q.gfgUrl || "").trim(),
+    gfgSlug: String(q.gfgSlug || "").trim(),
     csesUrl: String(q.csesUrl || "").trim(),
     codeforcesUrl: String(q.codeforcesUrl || "").trim(),
     contestId: q.contestId || null,
@@ -115,18 +116,10 @@ class ProblemTreeProvider {
     this.a2zGroups = loadSheet(path.join(extensionPath, "data", "a2zSheet.json"), "a2z");
     this.sdeGroups = loadSheet(path.join(extensionPath, "data", "sdeSheet.json"), "sde");
     this.planlyMarkGroups = loadSheet(path.join(extensionPath, "data", "planlyMarkSheet.json"), "planly-mark");
-    this.gfgGroups = loadSheet(path.join(extensionPath, "data", "gfgSheet.json"), "gfg");
-    this.csesGroups = loadSheet(path.join(extensionPath, "data", "csesSheet.json"), "cses");
-    this.cp31Groups = loadSheet(path.join(extensionPath, "data", "cp31Sheet.json"), "cp31");
-    this.a2ojGroups = loadSheet(path.join(extensionPath, "data", "a2ojSheet.json"), "a2oj");
     this.allGroups = [
       ...this.a2zGroups,
       ...this.sdeGroups,
-      ...this.planlyMarkGroups,
-      ...this.gfgGroups,
-      ...this.csesGroups,
-      ...this.cp31Groups,
-      ...this.a2ojGroups
+      ...this.planlyMarkGroups
     ];
     this.statuses = {};
   }
@@ -139,6 +132,12 @@ class ProblemTreeProvider {
       if (match.leetcodeSlug) q.leetcodeSlug = match.leetcodeSlug;
       if (match.leetcodeId) q.leetcodeId = String(match.leetcodeId);
       if (match.leetcodeQuestionId) q.leetcodeQuestionId = String(match.leetcodeQuestionId);
+      if (match.gfgUrl) q.gfgUrl = match.gfgUrl;
+      if (match.gfgSlug) q.gfgSlug = match.gfgSlug;
+      if (match.codeforcesUrl) q.codeforcesUrl = match.codeforcesUrl;
+      if (match.contestId) q.contestId = match.contestId;
+      if (match.problemIndex) q.problemIndex = String(match.problemIndex);
+      if (match.rating) q.rating = match.rating;
       if (Array.isArray(match.topicTags) && match.topicTags.length > 0) {
         const merged = new Set([...(q.topicTags || []), ...match.topicTags]);
         q.topicTags = [...merged];
@@ -201,11 +200,7 @@ class ProblemTreeProvider {
     const folderMap = [
       ["sde sheet", "sde"],
       ["planly mark", "planly-mark"],
-      ["a2z", "a2z"],
-      ["gfg dsa", "gfg"],
-      ["cses", "cses"],
-      ["codeforces cp-31", "cp31"],
-      ["codeforces a2oj", "a2oj"]
+      ["a2z", "a2z"]
     ];
     for (const [seg, sheetType] of folderMap) {
       if (normalized.includes(`${path.sep}${seg}${path.sep}`)) {
@@ -283,11 +278,7 @@ class ProblemTreeProvider {
       return [
         this.makeSheetNode("a2z", `1. Striver's A2Z DSA Sheet (${this.a2zGroups.length} Steps)`, this.a2zGroups),
         this.makeSheetNode("sde", `2. Striver's SDE Sheet (${this.sdeGroups.length} Topics)`, this.sdeGroups),
-        this.makeSheetNode("planly-mark", `3. Planly: Mark (${this.planlyMarkGroups.length} Days)`, this.planlyMarkGroups),
-        this.makeSheetNode("gfg", `4. GeeksforGeeks DSA Sheet (${this.gfgGroups.length} Topics)`, this.gfgGroups),
-        this.makeSheetNode("cses", `5. CP Pilot: CSES Problem Set (${this.csesGroups.length} Topics)`, this.csesGroups),
-        this.makeSheetNode("cp31", `6. Codeforces: CP-31 Sheet (${this.cp31Groups.length} Ratings)`, this.cp31Groups),
-        this.makeSheetNode("a2oj", `7. Codeforces: A2OJ Ladders (${this.a2ojGroups.length} Ladders)`, this.a2ojGroups)
+        this.makeSheetNode("planly-mark", `3. Planly: Mark (${this.planlyMarkGroups.length} Days)`, this.planlyMarkGroups)
       ];
     }
 
@@ -427,8 +418,7 @@ class ProblemTreeProvider {
     if (problem.leetcodeId) descParts.push(`LC #${problem.leetcodeId}`);
     else if (problem.leetcodeUrl) descParts.push("LC");
     if (problem.gfgUrl) descParts.push("GfG");
-    if (problem.csesUrl) descParts.push("CSES");
-    if (problem.codeforcesUrl && problem.rating) descParts.push(`CF ${problem.rating}`);
+    if (problem.codeforcesUrl) descParts.push(`CF ${problem.contestId || ""}${problem.problemIndex || ""}`.trim());
     if (Array.isArray(problem.topicTags) && problem.topicTags.length) {
       descParts.push(problem.topicTags.slice(0, 2).join(", "));
     } else if (problem.duration) {
