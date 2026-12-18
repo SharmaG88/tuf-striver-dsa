@@ -272,7 +272,7 @@ class ProblemTreeProvider {
           .map((sub) => this.makeSubtopicNode(sub))
           .filter((node) => node.filteredCount > 0);
       }
-      if (element.group.sheetType === "planly-mark") {
+      if (element.group.sheetType === "planly-mark" || element.group.sheetType === "a2z") {
         return element.group.questions
           .filter((q) => this.matchesFilter(q))
           .map((p) => this.makeProblemNode(p, p.orderIndex));
@@ -282,6 +282,11 @@ class ProblemTreeProvider {
     }
 
     if (element.nodeType === "subtopic") {
+      if (element.subtopic.sheetType === "planly-mark" || element.subtopic.sheetType === "a2z") {
+        return element.subtopic.questions
+          .filter((q) => this.matchesFilter(q))
+          .map((p) => this.makeProblemNode(p, p.orderIndex));
+      }
       return DIFFICULTY_BUCKETS.map((diff) => this.makeDifficultyNode(element.subtopic, diff))
         .filter((node) => node.problems.length > 0);
     }

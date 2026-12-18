@@ -60,7 +60,7 @@ function buildSolutionPath(workspaceRoot, storageFolder, problem, language = "cp
   if (subtopicFolder) {
     parts.push(subtopicFolder);
   }
-  if (problem.sheetType === "planly-mark") {
+  if (problem.sheetType === "planly-mark" || problem.sheetType === "a2z") {
     const seqPrefix = problem.orderIndex ? `${String(problem.orderIndex).padStart(2, "0")}. ` : "";
     parts.push(sanitizeSegment(`${seqPrefix}${problem.id}`), `${problemFolder}.${ext}`);
   } else {
