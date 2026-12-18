@@ -302,7 +302,9 @@ class ProblemPanel {
     <h1 class="title">${escapeHtml(p.title)}</h1>
     <div class="meta">
       <span class="badge ${diffClass}">${escapeHtml(p.difficulty)}</span>
-      <span class="badge">${escapeHtml(p.sheetType === "sde" ? "Striver SDE Sheet" : "Striver A2Z Sheet")}</span>
+      <span class="badge">${escapeHtml(
+        p.sheetType === "sde" ? "Striver SDE Sheet" : p.sheetType === "planly-mark" ? "Planly: Mark" : "Striver A2Z Sheet"
+      )}</span>
       <span class="badge">${escapeHtml(`${p.stepNumber || ""}. ${p.groupName || ""}`)}</span>
       ${p.subtopicName ? `<span class="badge">${escapeHtml(`${p.subtopicNumber ? `${p.subtopicNumber}. ` : ""}${p.subtopicName}`)}</span>` : ""}
       ${p.duration ? `<span class="badge">${escapeHtml(p.duration)}</span>` : ""}

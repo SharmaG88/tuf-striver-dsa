@@ -103,6 +103,7 @@ class ProblemTreeProvider {
 
     this.a2zGroups = loadSheet(path.join(extensionPath, "data", "a2zSheet.json"), "a2z");
     this.sdeGroups = loadSheet(path.join(extensionPath, "data", "sdeSheet.json"), "sde");
+    this.planlyMarkGroups = loadSheet(path.join(extensionPath, "data", "planlyMarkSheet.json"), "planly-mark");
     this.statuses = {};
   }
 
@@ -118,7 +119,7 @@ class ProblemTreeProvider {
 
   getAllProblems() {
     const list = [];
-    for (const group of [...this.a2zGroups, ...this.sdeGroups]) {
+    for (const group of [...this.a2zGroups, ...this.sdeGroups, ...this.planlyMarkGroups]) {
       list.push(...group.questions);
     }
     return list;
@@ -126,7 +127,7 @@ class ProblemTreeProvider {
 
   findProblemById(id) {
     if (!id) return null;
-    for (const group of [...this.a2zGroups, ...this.sdeGroups]) {
+    for (const group of [...this.a2zGroups, ...this.sdeGroups, ...this.planlyMarkGroups]) {
       const found = group.questions.find((q) => q.id === id);
       if (found) return found;
     }
@@ -141,8 +142,9 @@ class ProblemTreeProvider {
 
     const isSde = normalized.includes(`${path.sep}sde sheet${path.sep}`);
     const isA2z = normalized.includes(`${path.sep}a2z${path.sep}`);
-    if (isSde || isA2z) {
-      const targetSheet = isSde ? "sde" : "a2z";
+    const isPlanlyMark = normalized.includes(`${path.sep}planly mark${path.sep}`);
+    if (isSde || isA2z || isPlanlyMark) {
+      const targetSheet = isSde ? "sde" : isPlanlyMark ? "planly-mark" : "a2z";
       const match = all.find(
         (p) => p.sheetType === targetSheet && p.id.toLowerCase() === baseName
       );
@@ -202,7 +204,8 @@ class ProblemTreeProvider {
     if (!element) {
       return [
         this.makeSheetNode("a2z", `1. Striver's A2Z DSA Sheet (${this.a2zGroups.length} Steps)`, this.a2zGroups),
-        this.makeSheetNode("sde", `2. Striver's SDE Sheet (${this.sdeGroups.length} Topics)`, this.sdeGroups)
+        this.makeSheetNode("sde", `2. Striver's SDE Sheet (${this.sdeGroups.length} Topics)`, this.sdeGroups),
+        this.makeSheetNode("planly-mark", `3. Planly: Mark (${this.planlyMarkGroups.length} Days)`, this.planlyMarkGroups)
       ];
     }
 
@@ -250,7 +253,9 @@ class ProblemTreeProvider {
     item.groups = groups;
     item.contextValue = "sheet";
     item.description = `${solved}/${total}`;
-    item.iconPath = new vscode.ThemeIcon(sheetType === "a2z" ? "mortar-board" : "briefcase");
+    item.iconPath = new vscode.ThemeIcon(
+      sheetType === "a2z" ? "mortar-board" : sheetType === "sde" ? "briefcase" : "calendar"
+    );
     return item;
   }
 

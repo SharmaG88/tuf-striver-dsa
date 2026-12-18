@@ -41,7 +41,12 @@ function sanitizeSegment(name) {
 
 function buildSolutionPath(workspaceRoot, storageFolder, problem, language = "cpp") {
   const ext = LANGUAGE_EXT[language] || "cpp";
-  const sheetFolder = problem.sheetType === "sde" ? "SDE Sheet" : "A2Z";
+  const sheetFolder =
+    problem.sheetType === "sde"
+      ? "SDE Sheet"
+      : problem.sheetType === "planly-mark"
+        ? "Planly Mark"
+        : "A2Z";
   const stepPrefix = problem.stepNumber ? `${problem.stepNumber}. ` : "";
   const groupFolder = sanitizeSegment(`${stepPrefix}${problem.groupName}`);
   const subtopicFolder = problem.subtopicName

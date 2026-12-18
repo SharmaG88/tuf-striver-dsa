@@ -66,28 +66,26 @@ function activate(context) {
 
   const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);
   statusBarItem.command = "tufStriver.search";
-  statusBarItem.tooltip = "Search Striver A2Z & SDE Sheet problems";
+  statusBarItem.tooltip = "Search Striver A2Z, SDE Sheet & Planly Mark problems";
 
   async function updateStatusBar() {
     await treeProvider.reloadStatuses();
     const statuses = treeProvider.statuses || {};
-    let a2zSolved = 0;
-    let a2zTotal = 0;
-    for (const g of treeProvider.a2zGroups) {
-      for (const q of g.questions) {
-        a2zTotal += 1;
-        if (statuses[q.id] === "solved") a2zSolved += 1;
+    const countSheet = (groups) => {
+      let solved = 0;
+      let total = 0;
+      for (const g of groups) {
+        for (const q of g.questions) {
+          total += 1;
+          if (statuses[q.id] === "solved") solved += 1;
+        }
       }
-    }
-    let sdeSolved = 0;
-    let sdeTotal = 0;
-    for (const g of treeProvider.sdeGroups) {
-      for (const q of g.questions) {
-        sdeTotal += 1;
-        if (statuses[q.id] === "solved") sdeSolved += 1;
-      }
-    }
-    statusBarItem.text = `$(mortar-board) Striver: ${a2zSolved}/${a2zTotal} · SDE: ${sdeSolved}/${sdeTotal}`;
+      return { solved, total };
+    };
+    const a2z = countSheet(treeProvider.a2zGroups);
+    const sde = countSheet(treeProvider.sdeGroups);
+    const mark = countSheet(treeProvider.planlyMarkGroups);
+    statusBarItem.text = `$(mortar-board) Striver: ${a2z.solved}/${a2z.total} · SDE: ${sde.solved}/${sde.total} · Mark: ${mark.solved}/${mark.total}`;
     statusBarItem.show();
   }
 
@@ -297,7 +295,7 @@ function activate(context) {
 
   async function handleSearch() {
     const query = await vscode.window.showInputBox({
-      prompt: "Search Striver A2Z & SDE Sheet problems (leave empty to clear)",
+      prompt: "Search Striver A2Z, SDE Sheet & Planly Mark problems (leave empty to clear)",
       value: treeProvider.searchQuery,
       placeHolder: "e.g. Two Sum, Kadane, Dynamic Programming"
     });
