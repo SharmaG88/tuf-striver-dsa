@@ -7,9 +7,9 @@ Custom Antigravity IDE & VS Code extension for solving **takeUforward (Striver's
 - **Structured Curriculum Explorer:**
   - `1. Striver's A2Z DSA Sheet` (all 20 Prep Hub steps, 511 items in exact subtopic sequence without Easy/Medium/Hard grouping, with LeetCode, GeeksforGeeks & Codeforces links, topic/pattern tags, duration, TUF Prep Hub links, Editorial Blog links, and Striver YouTube links)
   - `2. Striver's SDE Sheet` (all 29 numbered topics, 174 problems grouped into **Easy**, **Medium**, and **Hard**)
-  - `3. Mark Sheet` (354 sequential items in exact order without day or difficulty grouping)
+  - `3. Planly` (354 sequential items in exact order without day or difficulty grouping)
 - **Standalone Local C++ Workflow:**
-  - Automatically creates structured solution files under `<workspace>/<tufStriver.workspaceStorageFolder>/A2Z/<Step>/<Subtopic>/<NN>. <id>/<id>.cpp`, `<workspace>/<tufStriver.workspaceStorageFolder>/SDE Sheet/<Topic>/<Easy|Medium|Hard>/<id>/<id>.cpp`, and `<workspace>/<tufStriver.workspaceStorageFolder>/Mark/<NNN>. <id>/<id>.cpp`.
+  - Automatically creates structured solution files under `<workspace>/<tufStriver.workspaceStorageFolder>/A2Z/<Step>/<Subtopic>/<NN>. <id>/<id>.cpp`, `<workspace>/<tufStriver.workspaceStorageFolder>/SDE Sheet/<Topic>/<Easy|Medium|Hard>/<id>/<id>.cpp`, and `<workspace>/<tufStriver.workspaceStorageFolder>/Planly/<NNN>. <id>/<id>.cpp`.
   - Uses full standalone C++ templates (`#include <bits/stdc++.h>`, `using namespace std;`, `class Solution { ... };`, `int main()` with fast I/O).
   - Supports **Run Samples** locally with automatic Windows MSYS2/MinGW `g++` detection (plus C, Java, Python, and JavaScript).
 - **1-Click LeetCode, GeeksforGeeks & Codeforces Match, Tags & Submit:**
@@ -22,18 +22,18 @@ Custom Antigravity IDE & VS Code extension for solving **takeUforward (Striver's
 ## Install on Any Device
 
 ### Option 1: Direct 1-Click Download (`.vsix`)
-- **[Download `tuf-striver-dsa-1.5.2.vsix`](https://github.com/SharmaG88/tuf-striver-dsa/raw/main/tuf-striver-dsa-1.5.2.vsix)**
+- **[Download `tuf-striver-dsa-1.5.3.vsix`](https://github.com/SharmaG88/tuf-striver-dsa/raw/main/tuf-striver-dsa-1.5.3.vsix)**
 - Install via Extensions -> **`...`** -> **Install from VSIX...**, or via CLI:
 
 ```bash
-antigravity-ide --install-extension tuf-striver-dsa-1.5.2.vsix --force
+antigravity-ide --install-extension tuf-striver-dsa-1.5.3.vsix --force
 # or for VS Code:
-code --install-extension tuf-striver-dsa-1.5.2.vsix --force
+code --install-extension tuf-striver-dsa-1.5.3.vsix --force
 ```
 
 **Windows PowerShell One-Liner (Downloads & Installs Automatically):**
 ```powershell
-Invoke-WebRequest "https://github.com/SharmaG88/tuf-striver-dsa/raw/main/tuf-striver-dsa-1.5.2.vsix" -OutFile "$env:TEMP\tuf-striver-dsa-1.5.2.vsix"; antigravity-ide --install-extension "$env:TEMP\tuf-striver-dsa-1.5.2.vsix" --force
+Invoke-WebRequest "https://github.com/SharmaG88/tuf-striver-dsa/raw/main/tuf-striver-dsa-1.5.3.vsix" -OutFile "$env:TEMP\tuf-striver-dsa-1.5.3.vsix"; antigravity-ide --install-extension "$env:TEMP\tuf-striver-dsa-1.5.3.vsix" --force
 ```
 
 ### Option 2: Install Script via Git (Antigravity IDE & VS Code)

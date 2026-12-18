@@ -246,7 +246,7 @@ class ProblemPanel {
     const sheetLabels = {
       a2z: "Striver A2Z Sheet",
       sde: "Striver SDE Sheet",
-      "planly-mark": "Mark Sheet"
+      "planly-mark": "Planly"
     };
     const sheetLabel = sheetLabels[p.sheetType] || "Striver A2Z Sheet";
 

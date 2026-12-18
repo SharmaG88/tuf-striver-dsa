@@ -200,6 +200,7 @@ class ProblemTreeProvider {
     const folderMap = [
       ["sde sheet", "sde"],
       ["planly mark", "planly-mark"],
+      ["planly", "planly-mark"],
       ["mark", "planly-mark"],
       ["a2z", "a2z"]
     ];
@@ -280,7 +281,7 @@ class ProblemTreeProvider {
       return [
         this.makeSheetNode("a2z", `1. Striver's A2Z DSA Sheet (${this.a2zGroups.length} Steps)`, this.a2zGroups),
         this.makeSheetNode("sde", `2. Striver's SDE Sheet (${this.sdeGroups.length} Topics)`, this.sdeGroups),
-        this.makeSheetNode("planly-mark", `3. Mark Sheet (${markTotal} Items)`, this.planlyMarkGroups)
+        this.makeSheetNode("planly-mark", `3. Planly (${markTotal} Items)`, this.planlyMarkGroups)
       ];
     }
 

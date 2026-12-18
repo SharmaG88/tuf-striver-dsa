@@ -1,8 +1,8 @@
 {
 	"name": "tuf-striver-dsa",
 	"displayName": "TUF Striver DSA",
-	"description": "takeUforward Striver A2Z DSA Sheet (20 Steps, 511 items), SDE Sheet (29 Topics), & Mark Sheet (354 sequential items) for Antigravity IDE & VS Code with LeetCode, GeeksforGeeks & Codeforces problem matching, tags, and Submit support.",
-	"version": "1.5.2",
+	"description": "takeUforward Striver A2Z DSA Sheet (20 Steps, 511 items), SDE Sheet (29 Topics), & Planly (354 sequential items) for Antigravity IDE & VS Code with LeetCode, GeeksforGeeks & Codeforces problem matching, tags, and Submit support.",
+	"version": "1.5.3",
 	"publisher": "SharmaG88",
 	"author": {
 		"name": "SharmaG88"
@@ -50,7 +50,7 @@
 			"tufStriver": [
 				{
 					"id": "tufStriverProblems",
-					"name": "A2Z, SDE & Mark Sheet"
+					"name": "A2Z, SDE & Planly"
 				}
 			]
 		},

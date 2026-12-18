@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "name": "Mark Sheet",
+    "name": "Planly",
     "questions": [
       {
         "id": "selection-sort",

@@ -42,7 +42,7 @@ function sanitizeSegment(name) {
 const SHEET_FOLDERS = {
   a2z: "A2Z",
   sde: "SDE Sheet",
-  "planly-mark": "Mark"
+  "planly-mark": "Planly"
 };
 
 const SEQUENTIAL_FOLDER_SHEETS = new Set(["a2z", "planly-mark"]);
