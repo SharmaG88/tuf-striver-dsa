@@ -431,9 +431,10 @@ class ProblemTreeProvider {
     const item = new vscode.TreeItem(label, vscode.TreeItemCollapsibleState.None);
     item.nodeType = "problem";
     item.problem = problem;
-    item.contextValue = "problem";
+    item.contextValue = status === "solved" ? "problem-solved" : "problem-unsolved";
 
     const descParts = [];
+    if (status === "solved") descParts.push("Solved");
     if (problem.sheetType === "pattern-mastery") {
       if (problem.topic) descParts.push(problem.topic);
       if (Array.isArray(problem.patternTags) && problem.patternTags.length) {

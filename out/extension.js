@@ -125,13 +125,21 @@ function activate(context) {
       "tufStriver.hasActiveProblem",
       Boolean(activeProblem)
     );
+    const isSolved = activeProblem
+      ? (await progressStore.getStatus(activeProblem.id)) === "solved"
+      : false;
+    await vscode.commands.executeCommand(
+      "setContext",
+      "tufStriver.activeSolved",
+      isSolved
+    );
   }
 
   function resolveProblemFromContext(arg) {
     if (arg && arg.problem) {
       return arg.problem;
     }
-    if (arg && arg.id && arg.title) {
+    if (arg && arg.id) {
       return arg;
     }
     const editor = vscode.window.activeTextEditor;
@@ -145,7 +153,7 @@ function activate(context) {
         return matched;
       }
     }
-    return activeProblem;
+    return activeProblem || panel.currentProblem;
   }
 
   async function syncActiveEditor(editor) {
@@ -264,11 +272,16 @@ function activate(context) {
       if (report.compiled && cfg.autoMarkSolved && hasExpected && total > 0 && passed === total) {
         if (currentStatus !== "solved") {
           await progressStore.setStatus(problem.id, "solved");
+          await treeProvider.reloadStatuses();
           treeProvider.refresh();
           await updateStatusBar();
+          if (activeProblem && activeProblem.id === problem.id) {
+            await vscode.commands.executeCommand("setContext", "tufStriver.activeSolved", true);
+          }
         }
       } else if (currentStatus === "unsolved") {
         await progressStore.setStatus(problem.id, "attempted");
+        await treeProvider.reloadStatuses();
         treeProvider.refresh();
         await updateStatusBar();
       }
@@ -323,8 +336,16 @@ function activate(context) {
       return;
     }
     await progressStore.setStatus(problem.id, status);
+    await treeProvider.reloadStatuses();
     treeProvider.refresh();
     await updateStatusBar();
+    if (activeProblem && activeProblem.id === problem.id) {
+      await vscode.commands.executeCommand(
+        "setContext",
+        "tufStriver.activeSolved",
+        status === "solved"
+      );
+    }
     if (panel.currentProblem && panel.currentProblem.id === problem.id) {
       panel.updateStatus(status);
     }
@@ -619,10 +640,15 @@ function activate(context) {
     if (problem) {
       if (result.accepted) {
         await progressStore.setStatus(problem.id, "solved");
+        await treeProvider.reloadStatuses();
         treeProvider.refresh();
         await updateStatusBar();
+        if (activeProblem && activeProblem.id === problem.id) {
+          await vscode.commands.executeCommand("setContext", "tufStriver.activeSolved", true);
+        }
       } else if ((await progressStore.getStatus(problem.id)) === "unsolved") {
         await progressStore.setStatus(problem.id, "attempted");
+        await treeProvider.reloadStatuses();
         treeProvider.refresh();
         await updateStatusBar();
       }

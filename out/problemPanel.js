@@ -295,6 +295,9 @@ class ProblemPanel {
     .badge.hard { background: #5a1d1d; color: #ff9c9c; }
     .badge.pass { background: #1e4620; color: #8ff596; }
     .badge.fail { background: #5a1d1d; color: #ff9c9c; }
+    .badge.solved { background: #1e4620; color: #8ff596; }
+    .badge.attempted { background: #4f3509; color: #ffcf6e; }
+    .badge.unsolved { background: rgba(127,127,127,0.22); color: var(--vscode-editor-foreground); }
     .actions {
       display: flex;
       flex-wrap: wrap;
@@ -311,12 +314,30 @@ class ProblemPanel {
       font-size: 0.85rem;
       font-weight: 600;
     }
-    button:hover {
+    button:hover:not(:disabled) {
       background: var(--vscode-button-hoverBackground);
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
     button.secondary {
       background: var(--vscode-button-secondaryBackground);
       color: var(--vscode-button-secondaryForeground);
+    }
+    button.solve-btn {
+      background: #1f6f3c;
+      color: #ffffff;
+    }
+    button.solve-btn:hover:not(:disabled) {
+      background: #258648;
+    }
+    button.unsolve-btn {
+      background: #6e3b1e;
+      color: #ffffff;
+    }
+    button.unsolve-btn:hover:not(:disabled) {
+      background: #874925;
     }
     .statement {
       margin: 14px 0;
@@ -393,7 +414,7 @@ class ProblemPanel {
       <span class="badge">${escapeHtml(`${p.stepNumber || ""}. ${p.groupName || ""}`)}</span>
       ${p.subtopicName ? `<span class="badge">${escapeHtml(`${p.subtopicNumber ? `${p.subtopicNumber}. ` : ""}${p.subtopicName}`)}</span>` : ""}
       ${p.duration ? `<span class="badge">${escapeHtml(p.duration)}</span>` : ""}
-      <span class="badge">${escapeHtml(this.currentStatus.toUpperCase())}</span>
+      <span class="badge ${escapeHtml(this.currentStatus)}">${escapeHtml(this.currentStatus.toUpperCase())}</span>
       ${tagBadges}
     </div>
   </div>
@@ -405,9 +426,8 @@ class ProblemPanel {
     <button onclick="send('submitCodeforces')">${p.codeforcesUrl ? "Submit to Codeforces" : "Match &amp; Submit on CF"}</button>
     <button class="secondary" onclick="send('matchLeetCode')">Link LC / GfG / CF</button>
     <button class="secondary" onclick="send('openInBrowser')">Copy &amp; Open in Browser</button>
-    <button class="secondary" onclick="send('${isSolved ? "markUnsolved" : "markSolved"}')">
-      ${isSolved ? "Mark Unsolved" : "Mark Solved"}
-    </button>
+    <button class="solve-btn" onclick="send('markSolved')" ${isSolved ? "disabled" : ""}>${isSolved ? "Solved &#10003;" : "Mark as Solved"}</button>
+    <button class="unsolve-btn" onclick="send('markUnsolved')" ${this.currentStatus === "unsolved" ? "disabled" : ""}>Mark as Unsolved</button>
     <button class="secondary" onclick="send('refreshStatement')">Refresh Statement</button>
   </div>
 
