@@ -21,11 +21,14 @@ const {
   extractSubmissionCode,
   detectLanguageFromPath,
   buildSolutionPath,
+  isWholeProgram,
   LANGUAGE_EXT
 } = require("./solutionFiles");
 const { runSamples, normalizeOutput } = require("./codeRunner");
 const { ProblemTreeProvider, primaryView } = require("./problemTreeProvider");
 const { ProblemPanel } = require("./problemPanel");
+const { argsToStdin } = require("./gfg/gfgApi");
+const { GFG_CASE_HINTS, gfgDefaultCases, gfgSanitizeCases, gfgCaseToSample } = require("./gfg/gfgCases");
 const { createPracticeTracker } = require("./practice/practiceTracker");
 const browserHelper = require("./practice/browserHelper");
 
@@ -73,8 +76,20 @@ async function fileExists(filePath) {
   }
 }
 
+/** GfG details know the function's arguments and the judge's input; the version says in which format. */
+function gfgVersion(details) {
+  return (details && details.platform === "gfg" && details.detailVersion) || undefined;
+}
+
+/** Labels and hints of the test-case block. */
+function casesView(details) {
+  if (!gfgVersion(details)) return { labels: null, hints: CASE_HINTS };
+  return { labels: details.inputFormat ? details.inputFormat.labels : null, hints: GFG_CASE_HINTS };
+}
+
 /** The statement's samples as editable cases, or one blank case when there are none. */
 function defaultCases(details) {
+  if (gfgVersion(details)) return gfgDefaultCases(details);
   const samples = Array.isArray(details && details.samples) ? details.samples : [];
   if (!samples.length) {
     return [{ mode: "raw", args: [], raw: "", expected: "", custom: true }];
@@ -88,8 +103,9 @@ function defaultCases(details) {
   }));
 }
 
-function sanitizeCases(rawCases) {
+function sanitizeCases(details, rawCases) {
   if (!Array.isArray(rawCases)) return [];
+  if (gfgVersion(details)) return gfgSanitizeCases(details, rawCases.slice(0, MAX_CASES));
   return rawCases.slice(0, MAX_CASES).map((c) => ({
     mode: "raw",
     args: [],
@@ -105,6 +121,7 @@ function toPanelReport(report) {
     compileError: report.compiled ? "" : report.compileError || "Compilation failed",
     results: (report.results || []).map((r) => ({
       passed: r.passed,
+      ...(r.skipped ? { skipped: true } : {}),
       timedOut: r.timedOut,
       hasExpected: normalizeOutput(r.expected) !== "",
       actualOutput: r.actual,
@@ -199,25 +216,39 @@ function activate(context) {
       panel.post(problem.id, {
         type: "cases:set",
         cases: defaultCases(details),
-        labels: null,
-        hints: CASE_HINTS
+        ...casesView(details)
       });
+    },
+    onCasesToRaw: (problem, details, index, args) => {
+      const values = Array.isArray(args) ? args.map((v) => String(v ?? "")) : [];
+      const raw = argsToStdin(values, details && details.inputFormat);
+      panel.post(problem.id, { type: "cases:rawValue", index, raw });
     }
   });
 
   // ---- test cases, stored per problem --------------------------------------
 
+  /**
+   * Saved cases are a plain array, or { v, cases } for GfG problems, v being the
+   * detail version they were edited against. When that is not the version at hand,
+   * the examples are the fresh ones again and the cases the user added are kept.
+   */
   function getCases(problem, details) {
-    const saved = sanitizeCases((context.globalState.get(CASES_KEY) || {})[problem.id]);
-    return saved.length ? saved : defaultCases(details);
+    const saved = (context.globalState.get(CASES_KEY) || {})[problem.id];
+    const { v, cases: list } = Array.isArray(saved) ? { cases: saved } : saved || {};
+    const cases = sanitizeCases(details, list);
+    if (!cases.length) return defaultCases(details);
+    if (v === gfgVersion(details)) return cases;
+    return [...defaultCases(details), ...cases.filter((c) => c.custom)].slice(0, MAX_CASES);
   }
 
   async function saveCases(problem, details, cases) {
     const all = { ...(context.globalState.get(CASES_KEY) || {}) };
-    const clean = sanitizeCases(cases);
+    const clean = sanitizeCases(details, cases);
+    const v = gfgVersion(details);
     // Untouched examples are not stored, so a refreshed statement can still update them.
     if (clean.length && JSON.stringify(clean) !== JSON.stringify(defaultCases(details))) {
-      all[problem.id] = clean;
+      all[problem.id] = v ? { v, cases: clean } : clean;
     } else {
       delete all[problem.id];
     }
@@ -236,7 +267,7 @@ function activate(context) {
       running: tracker.isRunning() && tracker.active.id === problem.id,
       timerEnabled: tracker.timerEnabled,
       cases: getCases(problem, details),
-      hints: CASE_HINTS
+      ...casesView(details)
     });
   }
 
@@ -330,6 +361,14 @@ function activate(context) {
 
   // ---- opening a site with the code ----------------------------------------
 
+  /** Whether the site expects the whole file for this problem: GfG's starter code has its own main. */
+  async function siteWantsWholeFile(problem, url, language) {
+    const { platform, slug } = parseUrlInfo(url);
+    if (platform !== "gfg") return false;
+    const details = panel.isShowing(problem.id) ? panel.currentDetails : await cacheStore.getProblem(problem.id);
+    return Boolean(details && details.slug === slug) && isWholeProgram(details, language);
+  }
+
   /** Copies the solution and opens `url`; the browser helper pastes it when it is set up. */
   async function openWithCode(problem, url, { save = false, wholeFile = false } = {}) {
     const filePath = await resolveSolutionFile(problem);
@@ -340,7 +379,8 @@ function activate(context) {
       if (doc && save) await doc.save();
       const source = doc ? doc.getText() : await fs.readFile(filePath, "utf8");
       language = detectLanguageFromPath(filePath);
-      code = wholeFile ? source : extractSubmissionCode(source, language);
+      const whole = wholeFile || (await siteWantsWholeFile(problem, url, language));
+      code = whole ? source : extractSubmissionCode(source, language);
     }
     await browserHelper.openOnSite(vscode, context, {
       url,
@@ -508,16 +548,20 @@ function activate(context) {
       if (doc) await doc.save();
       const cfg = getConfig();
       let samples = [];
+      let details = null;
       if (problem) {
         tracker.setActiveProblem({ id: problem.id, title: problem.title });
         if (!panel.isShowing(problem.id)) {
           await showPanel(problem, await fetchDetails(problem));
         }
-        const cases = getCases(problem, panel.currentDetails);
+        details = panel.currentDetails;
+        const cases = getCases(problem, details);
         const all = cases.map((_, i) => i);
         indices = Array.isArray(onlyIndices) ? all.filter((i) => onlyIndices.includes(i)) : all;
         ranEverything = indices.length === cases.length;
-        samples = indices.map((i) => ({ input: cases[i].raw, output: cases[i].expected }));
+        samples = indices.map((i) =>
+          gfgVersion(details) ? gfgCaseToSample(details, cases[i]) : { input: cases[i].raw, output: cases[i].expected }
+        );
         panel.postRunning(problem.id, indices);
       }
       report = await vscode.window.withProgress(
@@ -526,7 +570,7 @@ function activate(context) {
           title: `Running ${problem ? problem.title : path.basename(filePath)}...`,
           cancellable: false
         },
-        async () => runSamples(filePath, detectLanguageFromPath(filePath), samples, cfg.compilerPaths)
+        async () => runSamples(filePath, detectLanguageFromPath(filePath), samples, cfg.compilerPaths, details)
       );
     } catch (err) {
       const message = `Could not run the test cases: ${err.message}`;
@@ -543,7 +587,9 @@ function activate(context) {
     if (problem) {
       panel.postRunResult(problem.id, shown, indices);
       const currentStatus = await progressStore.getStatus(problem.id);
-      const solved = report.compiled && ranEverything && checked > 0 && passed === total;
+      // Printing nothing matches an expected empty list; that is not proof enough to mark it solved.
+      const silent = shown.results.some((r) => r.hasExpected && !String(r.actualOutput || "").trim());
+      const solved = report.compiled && ranEverything && checked > 0 && passed === total && !silent;
       if (solved && getConfig().autoMarkSolved) {
         if (currentStatus !== "solved") await applyStatus(problem, "solved");
       } else if (currentStatus === "unsolved") {

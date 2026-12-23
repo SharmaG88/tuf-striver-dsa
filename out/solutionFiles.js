@@ -2,6 +2,14 @@
 
 const fs = require("node:fs/promises");
 const path = require("node:path");
+const {
+  DRIVER_REGION_RE,
+  DRIVER_MARKER_LINE_RE,
+  composeWithHarness,
+  hasCode,
+  hasEntryPoint,
+  usableHarness
+} = require("./gfg/gfgDriver");
 
 const LANGUAGE_EXT = {
   cpp: "cpp",
@@ -80,8 +88,7 @@ function buildSolutionPath(workspaceRoot, storageFolder, problem, language = "cp
   return path.join(...parts);
 }
 
-function ensureStandaloneCpp(snippet, problem) {
-  const raw = String(snippet || "").trim();
+function cppHeaderComment(problem) {
   const headerLines = [
     `Problem: ${problem.title}`,
     `Source: ${problem.tufUrl || problem.url || "takeUforward Striver DSA"}`
@@ -90,7 +97,12 @@ function ensureStandaloneCpp(snippet, problem) {
     headerLines.push(`LeetCode: ${problem.leetcodeUrl}`);
   }
   headerLines.push(`Difficulty: ${normalizeDifficulty(problem.difficulty)}`);
-  const headerComment = `/*\n${headerLines.join("\n")}\n*/`;
+  return `/*\n${headerLines.join("\n")}\n*/`;
+}
+
+function ensureStandaloneCpp(snippet, problem) {
+  const raw = String(snippet || "").trim();
+  const headerComment = cppHeaderComment(problem);
 
   const defaultMain = `int main()
 {
@@ -144,9 +156,39 @@ ${defaultMain}
 `;
 }
 
+/** GfG "write the whole program" problems: the site's starter code already has its own main. */
+function isWholeProgram(details, language) {
+  return Boolean(details && details.platform === "gfg") && hasEntryPoint((details.snippets || {})[language], language);
+}
+
+/** The complete program for a GfG problem: the starter code inside the site's driver; null when there is none. */
+function gfgProgram(details, language) {
+  if (!details || details.platform !== "gfg") return null;
+  const starter = String((details.snippets || {})[language] || "").replace(/\r\n/g, "\n");
+  if (isWholeProgram(details, language)) return `${starter.trimEnd()}\n`;
+  const driver = usableHarness(details, language);
+  if (!starter.trim() || !driver) return null;
+  if (language !== "cpp") return composeWithHarness(driver, starter, language);
+  if (!hasEntryPoint(driver, "cpp")) return null;
+  const code = starter
+    .replace(/^\s*#include[^\n]*\n/gm, "")
+    .replace(/^\s*using\s+namespace\s+std;\s*\n?/gm, "");
+  return composeWithHarness(driver, code, "cpp", { fastIo: true });
+}
+
 function generateTemplate(problem, details, language = "cpp") {
   const snippets = (details && details.snippets) || {};
   const rawSnippet = snippets[language] || "";
+
+  const program = gfgProgram(details, language);
+  if (program) {
+    const mark = language === "python" ? "#" : "//";
+    const header =
+      language === "cpp"
+        ? cppHeaderComment(problem)
+        : `${mark} Problem: ${problem.title}\n${mark} Source: ${problem.url}`;
+    return `${header}\n\n${program}`;
+  }
 
   if (language === "cpp") {
     return ensureStandaloneCpp(rawSnippet, problem);
@@ -258,6 +300,13 @@ function extractBalancedClassBlock(source) {
 
 function extractSubmissionCode(sourceText, language = "cpp") {
   const source = String(sourceText || "");
+  // A file built around GfG's driver: everything outside the marked regions is the user's.
+  const unmarked = source.replace(/\r\n/g, "\n");
+  const withoutDriver = unmarked.replace(DRIVER_REGION_RE, "");
+  if (withoutDriver !== unmarked) {
+    const own = withoutDriver.replace(DRIVER_MARKER_LINE_RE, "").trim();
+    if (hasCode(own, language)) return own;
+  }
   if (language === "cpp" || language === "java") {
     const classBlock = extractBalancedClassBlock(source);
     if (classBlock) {
@@ -324,5 +373,6 @@ module.exports = {
   generateTemplate,
   ensureSolutionFile,
   extractSubmissionCode,
+  isWholeProgram,
   detectLanguageFromPath
 };

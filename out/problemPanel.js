@@ -24,7 +24,7 @@ class ProblemPanel {
 
   /**
    * Renders a problem. `viewState` holds what the panel can't know by itself:
-   * { status, favorite, seconds, running, timerEnabled, cases, hints }. Later
+   * { status, favorite, seconds, running, timerEnabled, cases, labels, hints }. Later
    * changes go through the update/post methods, which keep the scroll position
    * and unsaved edits.
    */
@@ -89,6 +89,8 @@ class ProblemPanel {
           await this.handlers.onRunCases(this.currentProblem, this.currentDetails, msg.cases, msg.indices);
         } else if (msg.type === "cases:reset") {
           await this.handlers.onResetCases(this.currentProblem, this.currentDetails);
+        } else if (msg.type === "cases:toRaw") {
+          await this.handlers.onCasesToRaw(this.currentProblem, this.currentDetails, msg.index, msg.args);
         }
       });
     } else {
@@ -193,7 +195,7 @@ class ProblemPanel {
         <div class="sample-grid">
           <div>
             <div class="label">Input</div>
-            <pre>${escapeHtml(s.input || "(empty)")}</pre>
+            <pre>${escapeHtml(s.display || s.input || "(empty)")}</pre>
           </div>
           <div>
             <div class="label">Expected Output</div>
@@ -230,7 +232,7 @@ class ProblemPanel {
     const diffClass = String(p.difficulty || "Medium").toLowerCase();
     const nonce = crypto.randomBytes(16).toString("hex");
     const state = this.viewState;
-    const testCases = renderTestCases({ cases: state.cases || [], labels: null, hints: state.hints || {} });
+    const testCases = renderTestCases({ cases: state.cases || [], labels: state.labels || null, hints: state.hints || {} });
     const init = {
       status: state.status,
       favorite: Boolean(state.favorite),
