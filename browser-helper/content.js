@@ -3,8 +3,8 @@
  *
  * The VS Code practice extensions open a problem as
  *     https://<site>/<problem>#dsa-paste=<base64url of {"v":1,"code":"...","lang":"cpp"}>
- * This script takes that fragment, removes it from the address bar, waits for
- * the site's code editor and puts the code into it.
+ * This script takes that fragment, removes it from the address bar once the
+ * page has been read, waits for the site's code editor and puts the code into it.
  *
  * What it does NOT do: it never clicks Run or Submit, never reads the page
  * beyond locating the editor, never stores anything and never makes a network
@@ -21,15 +21,21 @@
   var match = /^#dsa-paste(?:=|%3D)([A-Za-z0-9_-]+)$/i.exec(String(location.hash || ""));
   if (!match) return;
 
-  // Take the fragment out of the URL before the site's router sees it.
-  try {
-    history.replaceState(history.state, "", location.pathname + location.search);
-  } catch (e) {
-    /* keep going: the paste still works */
+  function clearFragment() {
+    try {
+      if (/^#dsa-paste/i.test(String(location.hash || ""))) {
+        history.replaceState(history.state, "", location.pathname + location.search);
+      }
+    } catch (e) {
+      /* keep going: the paste still works */
+    }
   }
 
   // The editor extensions never send more than about 100 KB; anything much larger is not from them.
-  if (match[1].length > 400000) return;
+  if (match[1].length > 400000) {
+    clearFragment();
+    return;
+  }
 
   var payload;
   try {
@@ -40,9 +46,13 @@
     for (var i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
     payload = JSON.parse(new TextDecoder("utf-8").decode(bytes));
   } catch (e) {
+    clearFragment();
     return;
   }
-  if (!payload || payload.v !== 1 || typeof payload.code !== "string" || !payload.code) return;
+  if (!payload || payload.v !== 1 || typeof payload.code !== "string" || !payload.code) {
+    clearFragment();
+    return;
+  }
 
   var code = payload.code.replace(/\r\n/g, "\n");
   var wantedLang = String(payload.lang || "").toLowerCase();
@@ -295,6 +305,10 @@
 
   function step() {
     if (stopped) return;
+    if (isBotCheckPage()) {
+      finish();
+      return;
+    }
     if (problemKey && pathParts(location.pathname).indexOf(problemKey) < 0) {
       // The page moved on to another problem (in-site navigation): this code is not for it.
       finish();
@@ -368,6 +382,28 @@
     }
   }
 
+  /**
+   * Once the page has been read: take the fragment out of the address bar. The exception is a
+   * bot-check page ("Just a moment..."), which loads the real page afterwards at the address it
+   * was opened with, fragment included; this script then runs again there, so here it stands down.
+   */
+  function isBotCheckPage() {
+    return typeof window._cf_chl_opt !== "undefined";
+  }
+
+  function onPageRead() {
+    if (isBotCheckPage()) {
+      finish();
+      return;
+    }
+    clearFragment();
+  }
+
   var timer = setInterval(step, 500);
-  step();
+  if (document.readyState === "loading" && typeof document.addEventListener === "function") {
+    document.addEventListener("DOMContentLoaded", onPageRead);
+  } else {
+    onPageRead();
+  }
+  if (!stopped) step();
 })();

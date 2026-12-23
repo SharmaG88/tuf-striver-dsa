@@ -14,7 +14,7 @@ const CODE = "class Solution {};";
 const CHECK_MS = 500;
 
 /** The page of one problem with a fake Monaco editor, which can also mount later. */
-function visit({ mounted = true } = {}) {
+function visit({ mounted = true, loading = false, botCheck = false } = {}) {
   const clock = createClock();
   const document = createDocument("<body></body>");
   const hash = `#dsa-paste=${encodePayload(CODE, "cpp")}`;
@@ -31,17 +31,32 @@ function visit({ mounted = true } = {}) {
     executeEdits: (_source, [edit]) => (model.text = edit.text)
   };
   const window = { location };
+  if (botCheck) window._cf_chl_opt = { cType: "managed" };
+  // While the page is still being read the script waits for DOMContentLoaded.
+  const ready = [];
+  const pageDocument = !loading
+    ? document
+    : new Proxy(document, {
+        get(target, name) {
+          if (name === "readyState") return "loading";
+          if (name === "addEventListener") return (type, fn) => (type === "DOMContentLoaded" ? ready.push(fn) : target.addEventListener(type, fn));
+          const value = target[name];
+          return typeof value === "function" ? value.bind(target) : value;
+        }
+      });
   const page = {
     clock,
     model,
+    location,
     goTo,
+    pageRead: () => ready.splice(0).forEach((fn) => fn()),
     mount: () => (window.monaco = { editor: { getModels: () => [model], getEditors: () => [editor], EditorOption: { readOnly: 1 } } }),
     undo: () => document.querySelector("[role='status'] button").click()
   };
   if (mounted) page.mount();
   const { setTimeout, clearTimeout, setInterval, clearInterval } = clock;
   const history = { state: null, replaceState: (_state, _title, url) => Object.assign(location, { hash: "", href: `https://leetcode.com${url}` }) };
-  const globals = { window, location, document, history, navigator: { platform: "Linux" }, atob, TextDecoder, Event, Date: { now: () => clock.now } };
+  const globals = { window, location, document: pageDocument, history, navigator: { platform: "Linux" }, atob, TextDecoder, Event, Date: { now: () => clock.now } };
   new vm.Script(SOURCE).runInNewContext({ ...globals, setTimeout, clearTimeout, setInterval, clearInterval });
   return page;
 }
@@ -81,4 +96,21 @@ test("another tab of the same problem (LeetCode adds /description/) still gets t
   page.mount();
   page.clock.advance(CHECK_MS * 2);
   assert.strictEqual(page.model.text, CODE);
+});
+
+test("the fragment leaves the address bar once the page has been read, not before", () => {
+  const page = visit({ loading: true });
+  assert.match(page.location.hash, /^#dsa-paste=/);
+  page.pageRead();
+  assert.strictEqual(page.location.hash, "");
+  assert.strictEqual(page.model.text, CODE);
+});
+
+test("a bot-check page keeps the fragment for the real page that loads next, and nothing is pasted", () => {
+  const page = visit({ loading: true, botCheck: true });
+  page.pageRead();
+  page.clock.advance(60000);
+  assert.match(page.location.hash, /^#dsa-paste=/);
+  assert.strictEqual(page.model.text, "");
+  assert.strictEqual(page.clock.pending(), 0, "no timers left");
 });
