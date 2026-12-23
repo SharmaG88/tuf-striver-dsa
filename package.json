@@ -103,6 +103,11 @@
 				"icon": "$(cloud-upload)"
 			},
 			{
+				"command": "tufStriver.submitToTuf",
+				"title": "TUF: Submit to takeUforward",
+				"icon": "$(globe)"
+			},
+			{
 				"command": "tufStriver.submitToGfg",
 				"title": "TUF: Submit to GeeksforGeeks",
 				"icon": "$(symbol-method)"
@@ -272,14 +277,19 @@
 					"group": "1_actions@1"
 				},
 				{
-					"command": "tufStriver.matchLeetCode",
+					"command": "tufStriver.submitToTuf",
 					"when": "view == tufStriverProblems && viewItem =~ /^problem/",
 					"group": "1_actions@2"
 				},
 				{
-					"command": "tufStriver.openInBrowser",
+					"command": "tufStriver.matchLeetCode",
 					"when": "view == tufStriverProblems && viewItem =~ /^problem/",
 					"group": "1_actions@3"
+				},
+				{
+					"command": "tufStriver.openInBrowser",
+					"when": "view == tufStriverProblems && viewItem =~ /^problem/",
+					"group": "1_actions@4"
 				},
 				{
 					"command": "tufStriver.markSolved",
@@ -319,19 +329,24 @@
 					"group": "navigation@2"
 				},
 				{
-					"command": "tufStriver.openInBrowser",
+					"command": "tufStriver.submitToTuf",
 					"when": "tufStriver.hasActiveProblem",
 					"group": "navigation@3"
 				},
 				{
+					"command": "tufStriver.openInBrowser",
+					"when": "tufStriver.hasActiveProblem",
+					"group": "navigation@4"
+				},
+				{
 					"command": "tufStriver.markSolved",
 					"when": "tufStriver.hasActiveProblem && !tufStriver.activeSolved",
-					"group": "navigation@4"
+					"group": "navigation@5"
 				},
 				{
 					"command": "tufStriver.markUnsolved",
 					"when": "tufStriver.hasActiveProblem && tufStriver.activeSolved",
-					"group": "navigation@4"
+					"group": "navigation@5"
 				}
 			],
 			"commandPalette": [

@@ -67,6 +67,8 @@ class ProblemPanel {
           await this.handlers.onOpenExternalUrl(msg.url);
         } else if (msg.type === "submitLeetCode" && this.handlers.onSubmitLeetCode) {
           await this.handlers.onSubmitLeetCode(this.currentProblem);
+        } else if (msg.type === "submitTuf" && this.handlers.onSubmitTuf) {
+          await this.handlers.onSubmitTuf(this.currentProblem);
         } else if (msg.type === "submitGfg" && this.handlers.onSubmitGfg) {
           await this.handlers.onSubmitGfg(this.currentProblem);
         } else if (msg.type === "submitCodeforces" && this.handlers.onSubmitCodeforces) {
@@ -458,6 +460,7 @@ class ProblemPanel {
     ${platformButtons.first}
     <button data-send="runSamples">Run All Test Cases</button>
     <button data-send="submitLeetCode">${p.leetcodeUrl ? "Submit to LeetCode" : "Match &amp; Submit on LeetCode"}</button>
+    ${p.tufUrl ? '<button data-send="submitTuf">Submit to takeUforward</button>' : ""}
     <button data-send="submitGfg">${p.gfgUrl ? "Submit to GeeksforGeeks" : "Match &amp; Submit on GfG"}</button>
     <button data-send="submitCodeforces">${p.codeforcesUrl ? "Submit to Codeforces" : "Match &amp; Submit on CF"}</button>
     <button class="secondary" data-send="matchLeetCode">Link LC / GfG / CF</button>

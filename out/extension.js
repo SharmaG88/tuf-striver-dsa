@@ -187,6 +187,9 @@ function activate(context) {
     onSubmitLeetCode: async (problem) => {
       await handleSubmitToLeetCode(problem);
     },
+    onSubmitTuf: async (problem) => {
+      await handleSubmitToTuf(problem);
+    },
     onSubmitGfg: async (problem) => {
       await handleSubmitToGfg(problem);
     },
@@ -417,8 +420,8 @@ function activate(context) {
   }
 
   /** Copies the solution and opens `url`; the browser helper pastes it when it is set up. */
-  async function openWithCode(problem, url, { save = false, wholeFile = false } = {}) {
-    const filePath = await resolveSolutionFile(problem);
+  async function openWithCode(problem, url, { save = false, wholeFile = false, filePath: preferredFilePath = null } = {}) {
+    const filePath = preferredFilePath || (problem ? await resolveSolutionFile(problem) : null);
     let code = null;
     let language;
     if (filePath) {
@@ -848,6 +851,55 @@ function activate(context) {
     return combined;
   }
 
+  async function handleSubmitToTuf(arg) {
+    const problem = resolveProblemFromContext(arg);
+    const editor = vscode.window.activeTextEditor;
+    if (!problem && !editor) {
+      vscode.window.showWarningMessage("Open a solution file or TUF Striver problem first.");
+      return;
+    }
+
+    let targetEditor = editor && editor.document.uri.scheme === "file" ? editor : null;
+    if (targetEditor && problem) {
+      const ownFile = await resolveSolutionFile(problem);
+      if (ownFile && ownFile !== targetEditor.document.uri.fsPath) {
+        const doc = await vscode.workspace.openTextDocument(ownFile);
+        targetEditor = await vscode.window.showTextDocument(doc, vscode.ViewColumn.One);
+      }
+    }
+    if (!targetEditor && problem) {
+      const wsRoot = getWorkspaceRoot();
+      if (wsRoot) {
+        const cfg = getConfig();
+        const details = await fetchDetails(problem);
+        const { filePath } = await ensureSolutionFile(
+          wsRoot,
+          cfg.workspaceStorageFolder,
+          problem,
+          details,
+          cfg.defaultLanguage
+        );
+        rememberFile(problem, filePath);
+        const doc = await vscode.workspace.openTextDocument(filePath);
+        targetEditor = await vscode.window.showTextDocument(doc, vscode.ViewColumn.One);
+      }
+    }
+
+    const editorText = targetEditor ? targetEditor.document.getText() : "";
+    const headerTufMatch = /https?:\/\/takeuforward\.org\/[^\s*)\]"'<>]+/i.exec(editorText);
+    const directUrl = problem && /takeuforward\.org/i.test(problem.url || "") ? problem.url : "";
+    const tufUrl = (problem && (problem.tufUrl || directUrl || problem.blogUrl)) || (headerTufMatch ? headerTufMatch[0] : "");
+    if (!tufUrl || !/takeuforward\.org/i.test(tufUrl)) {
+      vscode.window.showWarningMessage(`No takeUforward problem link is available for "${problem ? problem.title : "this file"}".`);
+      return;
+    }
+
+    await openWithCode(problem, tufUrl, {
+      save: true,
+      filePath: targetEditor ? targetEditor.document.uri.fsPath : null
+    });
+  }
+
   async function handleSubmitToGfg(arg) {
     const problem = resolveProblemFromContext(arg);
     if (!problem) {
@@ -923,14 +975,16 @@ function activate(context) {
       if (!matched) return;
     }
 
-    const lcUrl = problem ? (problem.leetcodeUrl || problem.url) : "";
+    const editorText = targetEditor ? targetEditor.document.getText() : "";
+    const headerLcMatch = /https?:\/\/leetcode\.com\/problems\/[a-z0-9-]+\/?/i.exec(editorText);
+    const lcUrl = (problem ? (problem.leetcodeUrl || problem.url) : "") || (headerLcMatch ? headerLcMatch[0] : "");
     const parsedUrl = parseUrlInfo(lcUrl);
     if (parsedUrl.platform !== "leetcode" || !parsedUrl.slug) {
       vscode.window.showWarningMessage("No LeetCode problem linked yet. Run 'TUF: Find / Link LeetCode Match' first.");
       return;
     }
 
-    if (/^[ \t]*(?:\/\/|#)[ \t]*\{[ \t]*Driver Code Starts/m.test(targetEditor.document.getText())) {
+    if (/^[ \t]*(?:\/\/|#)[ \t]*\{[ \t]*Driver Code Starts/m.test(editorText)) {
       // A file made from GfG's template: LeetCode usually names the function and its arguments differently.
       const go = await vscode.window.showWarningMessage(
         "This solution file was created from the GeeksforGeeks template. LeetCode usually expects a different function name and arguments, so it may not compile there.",
@@ -940,80 +994,10 @@ function activate(context) {
       if (go !== "Submit anyway") return;
     }
 
-    await targetEditor.document.save();
-    const filePath = targetEditor.document.uri.fsPath;
-    const lang = detectLanguageFromPath(filePath);
-    const submissionCode = extractSubmissionCode(targetEditor.document.getText(), lang);
-
-    const details = problem ? await fetchDetails(problem) : null;
-    const questionId = (problem && problem.leetcodeQuestionId) || (details && details.questionId);
-    if (!questionId) {
-      const refreshed = await fetchDetails(problem, true);
-      if (!refreshed.questionId) {
-        vscode.window.showErrorMessage("Could not resolve LeetCode numeric questionId for submission.");
-        return;
-      }
-      problem.leetcodeQuestionId = refreshed.questionId;
-    }
-
-    const runSubmit = async () => submitSolutionToLeetCode({
-      slug: parsedUrl.slug,
-      questionId: (problem && problem.leetcodeQuestionId) || (details && details.questionId),
-      language: lang,
-      code: submissionCode,
-      secrets: context.secrets
+    await openWithCode(problem, lcUrl, {
+      save: true,
+      filePath: targetEditor ? targetEditor.document.uri.fsPath : null
     });
-
-    let result;
-    try {
-      result = await vscode.window.withProgress(
-        {
-          location: vscode.ProgressLocation.Notification,
-          title: `Submitting ${parsedUrl.slug} to LeetCode...`,
-          cancellable: false
-        },
-        runSubmit
-      );
-    } catch (err) {
-      if (err && err.code === "AUTH_REQUIRED") {
-        const creds = await signInToLeetCode(context.secrets);
-        if (!creds) return;
-        try {
-          result = await vscode.window.withProgress(
-            {
-              location: vscode.ProgressLocation.Notification,
-              title: `Submitting ${parsedUrl.slug} to LeetCode...`,
-              cancellable: false
-            },
-            runSubmit
-          );
-        } catch (retryErr) {
-          vscode.window.showErrorMessage(`LeetCode submit error: ${retryErr.message}`);
-          return;
-        }
-      } else {
-        vscode.window.showErrorMessage(`LeetCode submit error: ${err.message}`);
-        return;
-      }
-    }
-
-    if (problem) {
-      if (result.accepted) {
-        await applyStatus(problem, "solved");
-      } else if ((await progressStore.getStatus(problem.id)) === "unsolved") {
-        await applyStatus(problem, "attempted");
-      }
-      if (!panel.isShowing(problem.id)) {
-        await showPanel(problem, details);
-      }
-      panel.updateSubmission(problem.id, result);
-    }
-
-    if (result.accepted) {
-      vscode.window.showInformationMessage(`LeetCode Accepted! Runtime: ${result.runtimeDisplay || "N/A"}`);
-    } else {
-      vscode.window.showWarningMessage(`LeetCode: ${result.statusMsg}`);
-    }
   }
 
   async function handleFilterByTag() {
@@ -1127,6 +1111,7 @@ function activate(context) {
     vscode.commands.registerCommand("tufStriver.clearFilters", () => treeProvider.clearFilters()),
     vscode.commands.registerCommand("tufStriver.runSample", (arg) => handleRunSample(arg)),
     vscode.commands.registerCommand("tufStriver.submitToLeetCode", (arg) => handleSubmitToLeetCode(arg)),
+    vscode.commands.registerCommand("tufStriver.submitToTuf", (arg) => handleSubmitToTuf(arg)),
     vscode.commands.registerCommand("tufStriver.submitToGfg", (arg) => handleSubmitToGfg(arg)),
     vscode.commands.registerCommand("tufStriver.submitToCodeforces", (arg) => handleSubmitToCodeforces(arg)),
     vscode.commands.registerCommand("tufStriver.matchLeetCode", (arg) => handleMatchPlatform(arg)),
