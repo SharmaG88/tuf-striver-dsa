@@ -51,6 +51,10 @@
     "gfgSlug": "parenthesis-checker2744",
     "gfgUrl": "https://www.geeksforgeeks.org/problems/parenthesis-checker2744/1"
   },
+  "best-time-to-buy-and-sell-stock": {
+    "gfgSlug": "buy-stock-2",
+    "gfgUrl": "https://www.geeksforgeeks.org/problems/buy-stock-2/1"
+  },
   "best-time-to-buy-and-sell-stock-ii": {
     "gfgSlug": "stock-buy-and-sell2615",
     "gfgUrl": "https://www.geeksforgeeks.org/problems/stock-buy-and-sell2615/1"
@@ -720,6 +724,10 @@
   "merge-intervals": {
     "gfgSlug": "overlapping-intervals--170633",
     "gfgUrl": "https://www.geeksforgeeks.org/problems/overlapping-intervals--170633/1"
+  },
+  "merge-k-sorted-lists": {
+    "gfgSlug": "merge-k-sorted-linked-lists",
+    "gfgUrl": "https://www.geeksforgeeks.org/problems/merge-k-sorted-linked-lists/1"
   },
   "merge-sorted-lists-": {
     "gfgSlug": "merge-two-sorted-linked-lists",
