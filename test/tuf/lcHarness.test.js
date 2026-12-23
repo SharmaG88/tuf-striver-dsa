@@ -286,6 +286,8 @@ test("the template as created, without a return, ends and does not pass", async 
   const details = await detailOf("valid-parentheses");
   const { compiled, results } = await run(details, generateTemplate({ title: "T" }, details, "cpp"), [args(['"()"'], '"never"')]);
   assert.deepStrictEqual([compiled, results.length, results[0].passed], [true, 1, false]);
+  // Whether it crashes or returns garbage is up to the compiler; a silent crash must say what to look for.
+  if (results[0].exitCode !== 0) assert.match(results[0].stderr, /missing return statement/);
 });
 
 test("a compile error names the user's file and line", async () => {

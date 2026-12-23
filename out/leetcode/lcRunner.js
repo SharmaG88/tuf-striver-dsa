@@ -84,6 +84,10 @@ function caseResult(sample, record, run, details) {
   const printed = normalizeOutput(record.printed);
   if (printed) notes.push(`Printed by your code (not part of the answer):\n${printed}`);
   if (!finished && !run.timedOut && run.exitCode === 0) notes.push("The program ended before the method returned.");
+  if (!finished && !run.timedOut && run.exitCode !== 0 && !String(record.stderr || "").trim()) {
+    // A crash without a message: the usual cause on a fresh file is a method that never returns.
+    notes.push("The program crashed inside the method. A missing return statement, an index out of range or a null pointer are the usual causes.");
+  }
   if (finished && !passed && /\bany\s+order\b/i.test(details.statementText || "") && sameInAnyOrder(actual, expected)) {
     notes.push(ORDER_NOTE);
   }
