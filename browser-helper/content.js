@@ -232,12 +232,28 @@
     return String(a).replace(/\r\n/g, "\n").replace(/\s+$/, "") === String(b).replace(/\s+$/, "");
   }
 
+  function pathParts(pathname) {
+    return String(pathname || "").toLowerCase().split("/").filter(Boolean);
+  }
+
+  /** The part of the address that names the problem: the segment after "problems", else the last one that is not a number. */
+  function keyOf(pathname) {
+    var parts = pathParts(pathname);
+    var at = parts.indexOf("problems");
+    if (at >= 0 && parts[at + 1]) return parts[at + 1];
+    for (var i = parts.length - 1; i >= 0; i -= 1) {
+      if (!/^\d+$/.test(parts[i])) return parts[i];
+    }
+    return "";
+  }
+
   var MAX_PASTES = 4; // the first one plus a few repeats while the site restores its own draft
   var startedAt = Date.now();
   var deadlineMs = 40000;
   var stuckChecks = 0;
   var pasteCount = 0;
-  var previous = null; // what the editor held before the first paste, for Undo
+  var previous = null; // what the editor held before our latest paste, for Undo
+  var problemKey = keyOf(location.pathname);
   var lastEditor = null;
   var warnedLanguage = "";
   var stopped = false;
@@ -279,6 +295,11 @@
 
   function step() {
     if (stopped) return;
+    if (problemKey && pathParts(location.pathname).indexOf(problemKey) < 0) {
+      // The page moved on to another problem (in-site navigation): this code is not for it.
+      finish();
+      return;
+    }
     if (Date.now() - startedAt > deadlineMs) {
       finish();
       if (pasteCount > 0) announce();
@@ -337,7 +358,8 @@
         toast("The page keeps changing the editor. Your code is on the clipboard: paste it with Ctrl+V.", true);
         return;
       }
-      if (pasteCount === 0) previous = current;
+      // A site may restore the user's saved draft after our first paste: that draft is what Undo must bring back.
+      previous = current;
       editor.set(code);
       lastEditor = editor;
       pasteCount += 1;

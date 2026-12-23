@@ -79,6 +79,7 @@ class PracticeTracker {
     this.configSection = options.configSection;
     this.commandPrefix = options.commandPrefix;
     this.label = options.label;
+    this.countHint = options.countHint || "Problems you mark solved or pass count towards it.";
     this.timerFeature = options.timer !== false;
     this.now = options.now || (() => Date.now());
     this.keys = {
@@ -350,7 +351,7 @@ class PracticeTracker {
     const session = this.startSession(Number(minutes), Number(target));
     const each = formatDuration(session.durationSec / session.target);
     vscode.window.showInformationMessage(
-      `${this.label}: session started - ${session.target} problem(s) in ${Number(minutes)} min (about ${each} each). Problems you mark solved or pass count towards it.`
+      `${this.label}: session started - ${session.target} problem(s) in ${Number(minutes)} min (about ${each} each). ${this.countHint}`
     );
   }
 

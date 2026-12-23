@@ -117,7 +117,8 @@ async function setupBrowserHelper(vscode, context, label) {
 }
 
 /**
- * @param {{url: string, code: string|null, language?: string, siteName: string, configSection: string, commandPrefix: string, label: string}} options
+ * @param {{url: string, code: string|null, language?: string, siteName: string, configSection: string, commandPrefix: string, label: string, paste?: boolean, noPasteReason?: string}} options
+ *        paste: false copies the code but leaves it out of the link (the caller is not sure the code belongs to this page).
  * @returns {Promise<{opened: boolean, copied: boolean, fragmentSent: boolean}>}
  */
 async function openOnSite(vscode, context, options) {
@@ -127,7 +128,8 @@ async function openOnSite(vscode, context, options) {
     await vscode.env.clipboard.writeText(code);
   }
   const enabled = vscode.workspace.getConfiguration(configSection).get("autoPasteInBrowser", true) !== false;
-  const pasteUrl = hasCode && enabled ? buildPasteUrl(url, code, language) : null;
+  const allowed = options.paste !== false;
+  const pasteUrl = hasCode && enabled && allowed ? buildPasteUrl(url, code, language) : null;
   const opened = await vscode.env.openExternal(toExternalUri(vscode, pasteUrl || url));
   const hintKey = `${commandPrefix}.pasteHelperHintShown`;
   if (!hasCode) {
@@ -145,7 +147,7 @@ async function openOnSite(vscode, context, options) {
   } else if (pasteUrl) {
     vscode.window.showInformationMessage(`${label}: code copied and ${siteName} opened. The browser helper pastes it; otherwise paste from the clipboard.`);
   } else {
-    const why = enabled ? " (too long to send to the browser helper)" : "";
+    const why = !enabled ? "" : allowed ? " (too long to send to the browser helper)" : ` (${options.noPasteReason || "not sent to the browser helper"})`;
     vscode.window.showInformationMessage(`${label}: code copied${why}. Paste it into the ${siteName} editor.`);
   }
   return { opened: Boolean(opened), copied: hasCode, fragmentSent: Boolean(pasteUrl) };
