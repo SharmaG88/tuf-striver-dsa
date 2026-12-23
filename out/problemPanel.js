@@ -1,6 +1,8 @@
 "use strict";
 
+const crypto = require("node:crypto");
 const vscode = require("vscode");
+const { renderTestCases, scriptJson } = require("./practice/testCaseUi");
 
 function escapeHtml(str) {
   return String(str || "")
@@ -16,27 +18,23 @@ class ProblemPanel {
     this.panel = null;
     this.currentProblem = null;
     this.currentDetails = null;
-    this.currentStatus = "unsolved";
-    this.lastRunReport = null;
+    this.viewState = {};
     this.lastSubmission = null;
-    this.customInput = "";
-    this.customExpected = "";
   }
 
-  show(problem, details, status, runReport = null, submission = undefined) {
+  /**
+   * Renders a problem. `viewState` holds what the panel can't know by itself:
+   * { status, favorite, seconds, running, timerEnabled, cases, hints }. Later
+   * changes go through the update/post methods, which keep the scroll position
+   * and unsaved edits.
+   */
+  show(problem, details, viewState = {}) {
     if (!this.currentProblem || this.currentProblem.id !== problem.id) {
-      this.lastRunReport = null;
       this.lastSubmission = null;
     }
     this.currentProblem = problem;
     this.currentDetails = details;
-    this.currentStatus = status || "unsolved";
-    if (runReport !== null) {
-      this.lastRunReport = runReport;
-    }
-    if (submission !== undefined) {
-      this.lastSubmission = submission;
-    }
+    this.viewState = { ...viewState, status: viewState.status || "unsolved" };
 
     if (!this.panel) {
       this.panel = vscode.window.createWebviewPanel(
@@ -75,10 +73,22 @@ class ProblemPanel {
           await this.handlers.onSubmitCodeforces(this.currentProblem);
         } else if (msg.type === "matchLeetCode" && this.handlers.onMatchLeetCode) {
           await this.handlers.onMatchLeetCode(this.currentProblem);
-        } else if (msg.type === "runCustom" && this.handlers.onRunCustom) {
-          this.customInput = String(msg.input || "");
-          this.customExpected = String(msg.expected || "");
-          await this.handlers.onRunCustom(this.currentProblem, this.customInput, this.customExpected);
+        } else if (msg.type === "findOnPlatform" && ["leetcode", "gfg"].includes(msg.platform)) {
+          await this.handlers.onFindOnPlatform(this.currentProblem, msg.platform);
+        } else if (msg.type === "openOnSite") {
+          await this.handlers.onOpenOnSite(this.currentProblem, msg.site);
+        } else if (msg.type === "toggleFavorite") {
+          await this.handlers.onToggleFavorite(this.currentProblem);
+        } else if (msg.type === "toggleTimer") {
+          await this.handlers.onToggleTimer(this.currentProblem);
+        } else if (msg.type === "sessionMenu") {
+          await this.handlers.onSessionMenu();
+        } else if (msg.type === "cases:save") {
+          await this.handlers.onSaveCases(this.currentProblem, this.currentDetails, msg.cases);
+        } else if (msg.type === "cases:run") {
+          await this.handlers.onRunCases(this.currentProblem, this.currentDetails, msg.cases, msg.indices);
+        } else if (msg.type === "cases:reset") {
+          await this.handlers.onResetCases(this.currentProblem, this.currentDetails);
         }
       });
     } else {
@@ -89,31 +99,52 @@ class ProblemPanel {
     this.panel.webview.html = this.renderHtml();
   }
 
-  updateRunReport(runReport, status) {
-    this.lastRunReport = runReport;
-    if (status) {
-      this.currentStatus = status;
-    }
-    if (this.panel && this.currentProblem) {
-      this.panel.webview.html = this.renderHtml();
+  isShowing(problemId) {
+    return Boolean(this.panel && this.currentProblem && this.currentProblem.id === problemId);
+  }
+
+  /** Sends a message to the page, but only while it shows that problem. */
+  post(problemId, message) {
+    if (this.isShowing(problemId)) {
+      void this.panel.webview.postMessage(message);
     }
   }
 
-  updateStatus(status) {
-    this.currentStatus = status || "unsolved";
-    if (this.panel && this.currentProblem) {
-      this.panel.webview.html = this.renderHtml();
-    }
+  updateStatus(problemId, status) {
+    if (!this.isShowing(problemId)) return;
+    this.viewState.status = status || "unsolved";
+    this.post(problemId, { type: "state", status: this.viewState.status });
   }
 
-  updateSubmission(submission, status) {
+  updateFavorite(problemId, favorite) {
+    if (!this.isShowing(problemId)) return;
+    this.viewState.favorite = favorite;
+    this.post(problemId, { type: "state", favorite });
+  }
+
+  updateTimer(timer) {
+    if (!this.panel || !this.currentProblem) return;
+    const { seconds, running, timerEnabled } = this.viewState;
+    if (timer.seconds === seconds && timer.running === running && timer.timerEnabled === timerEnabled) return;
+    Object.assign(this.viewState, timer);
+    this.post(this.currentProblem.id, { type: "tick", ...timer });
+  }
+
+  updateSubmission(problemId, submission) {
+    if (!this.isShowing(problemId)) return;
     this.lastSubmission = submission;
-    if (status) {
-      this.currentStatus = status;
+    this.post(problemId, { type: "submission", html: this.renderSubmissionHtml(submission) });
+  }
+
+  postRunning(problemId, indices) {
+    if (this.isShowing(problemId) && !this.panel.visible) {
+      this.panel.reveal(vscode.ViewColumn.Beside, true);
     }
-    if (this.panel && this.currentProblem) {
-      this.panel.webview.html = this.renderHtml();
-    }
+    this.post(problemId, { type: "cases:running", indices });
+  }
+
+  postRunResult(problemId, report, indices) {
+    this.post(problemId, { type: "cases:result", report, indices });
   }
 
   renderSubmissionHtml(sub) {
@@ -136,7 +167,7 @@ class ProblemPanel {
         <div class="result-card ${statusClass}">
           <div class="result-header">
             <span><span class="badge ${badgeClass}">${escapeHtml(sub.statusMsg)}</span> ${metrics.length ? `<span class="muted">${escapeHtml(metrics.join(" · "))}</span>` : ""}</span>
-            ${sub.url ? `<button class="secondary" onclick="openUrl('${escapeHtml(sub.url)}')">View on LeetCode</button>` : ""}
+            ${sub.url ? `<button class="secondary" data-url="${escapeHtml(sub.url)}">View on LeetCode</button>` : ""}
           </div>
           ${sub.compileError ? `<div class="label">Compile Error</div><pre>${escapeHtml(sub.compileError)}</pre>` : ""}
           ${sub.runtimeError ? `<div class="label">Runtime Error</div><pre>${escapeHtml(sub.runtimeError)}</pre>` : ""}
@@ -174,42 +205,39 @@ class ProblemPanel {
       .join("");
   }
 
-  renderRunReportHtml(report) {
-    if (!report) {
-      return "";
-    }
-    if (!report.compiled) {
-      return `
-      <section class="results error-box">
-        <h3>Compilation Error</h3>
-        <pre>${escapeHtml(report.compileError)}</pre>
-      </section>`;
-    }
-    const rows = (report.results || [])
-      .map((r) => {
-        const badge = r.passed
-          ? `<span class="badge pass">PASS (${r.durationMs} ms)</span>`
-          : `<span class="badge fail">${r.timedOut ? "TIMEOUT" : "FAIL"} (${r.durationMs} ms)</span>`;
-        return `
-        <div class="result-card ${r.passed ? "is-pass" : "is-fail"}">
-          <div class="result-header">Case #${r.index} ${badge}</div>
-          <div class="sample-grid">
-            <div><div class="label">Input</div><pre>${escapeHtml(r.input || "(empty)")}</pre></div>
-            <div><div class="label">Expected</div><pre>${escapeHtml(r.expected || "(any)")}</pre></div>
-            <div><div class="label">Actual stdout</div><pre>${escapeHtml(r.actual || "(empty)")}</pre></div>
-          </div>
-          ${r.stderr ? `<div class="label">stderr</div><pre>${escapeHtml(r.stderr)}</pre>` : ""}
-        </div>`;
-      })
-      .join("");
-    return `<section class="results"><h3>Run Results</h3>${rows}</section>`;
+  /** One button per platform: open it when there is a link, otherwise offer to find one. */
+  renderPlatformButtons(p) {
+    const how = "Copies your code and opens the page; the browser helper pastes it when it is set up";
+    const open = (site, name, primary = false) =>
+      `<button${primary ? "" : ' class="secondary"'} data-site="${site}" title="${how}">Open on ${name}</button>`;
+    const find = (platform, name) =>
+      `<button class="secondary" data-find="${platform}" title="No ${name} link yet: search for the matching problem">Find on ${name}</button>`;
+    const tufOnly = Boolean(p.tufUrl) && !p.leetcodeUrl && !p.gfgUrl;
+    const tuf = p.tufUrl ? open("takeuforward", "TUF", tufOnly) : "";
+    return {
+      first: tufOnly ? tuf : "",
+      rest: [
+        p.leetcodeUrl ? open("leetcode", "LeetCode") : find("leetcode", "LeetCode"),
+        p.gfgUrl ? open("gfg", "GfG") : find("gfg", "GfG"),
+        tufOnly ? "" : tuf
+      ].join("")
+    };
   }
 
   renderHtml() {
     const p = this.currentProblem || {};
     const d = this.currentDetails || {};
     const diffClass = String(p.difficulty || "Medium").toLowerCase();
-    const isSolved = this.currentStatus === "solved";
+    const nonce = crypto.randomBytes(16).toString("hex");
+    const state = this.viewState;
+    const testCases = renderTestCases({ cases: state.cases || [], labels: null, hints: state.hints || {} });
+    const init = {
+      status: state.status,
+      favorite: Boolean(state.favorite),
+      seconds: Number(state.seconds) || 0,
+      running: Boolean(state.running),
+      timerEnabled: state.timerEnabled !== false
+    };
 
     const mergedTopicTags = [];
     const seenTags = new Set();
@@ -232,14 +260,12 @@ class ProblemPanel {
     const tagBadges = topicBadges + patternBadges;
     const lcId = p.leetcodeId || d.frontendQuestionId || "";
 
+    const platformButtons = this.renderPlatformButtons(p);
     const resourceButtons = [
-      p.tufUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.tufUrl)}')">Open TUF Prep Hub</button>` : "",
-      p.leetcodeUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.leetcodeUrl)}')">Open LeetCode</button>` : "",
-      p.gfgUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.gfgUrl)}')">Open GeeksforGeeks</button>` : "",
-      p.csesUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.csesUrl)}')">Open CSES</button>` : "",
-      p.codeforcesUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.codeforcesUrl)}')">Open Codeforces</button>` : "",
-      p.blogUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.blogUrl)}')">Editorial / Blog</button>` : "",
-      p.youtubeUrl ? `<button class="secondary" onclick="openUrl('${escapeHtml(p.youtubeUrl)}')">Striver Video</button>` : ""
+      p.csesUrl ? `<button class="secondary" data-url="${escapeHtml(p.csesUrl)}">Open CSES</button>` : "",
+      p.codeforcesUrl ? `<button class="secondary" data-url="${escapeHtml(p.codeforcesUrl)}">Open Codeforces</button>` : "",
+      p.blogUrl ? `<button class="secondary" data-url="${escapeHtml(p.blogUrl)}">Editorial / Blog</button>` : "",
+      p.youtubeUrl ? `<button class="secondary" data-url="${escapeHtml(p.youtubeUrl)}">Striver Video</button>` : ""
     ]
       .filter(Boolean)
       .join("");
@@ -256,6 +282,7 @@ class ProblemPanel {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: http: data:; media-src https:; frame-src https:; font-src https: data:; style-src 'unsafe-inline' https:; script-src 'nonce-${nonce}';" />
   <style>
     body {
       font-family: var(--vscode-font-family, sans-serif);
@@ -269,6 +296,26 @@ class ProblemPanel {
       padding-bottom: 12px;
       margin-bottom: 14px;
     }
+    .title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    button.star {
+      background: transparent;
+      color: var(--vscode-descriptionForeground, #9da7b3);
+      font-size: 1.5rem;
+      line-height: 1;
+      padding: 2px 6px;
+    }
+    button.star:hover {
+      background: var(--vscode-toolbar-hoverBackground, rgba(127,127,127,0.2));
+    }
+    button.star.on { color: #e3b341; }
+    .badge.timer { cursor: pointer; font-family: var(--vscode-editor-font-family, monospace); }
+    .badge.timer.paused { opacity: 0.6; }
+    .badge[hidden] { display: none; }
     .title {
       font-size: 1.35rem;
       font-weight: 700;
@@ -314,6 +361,10 @@ class ProblemPanel {
     button:hover {
       background: var(--vscode-button-hoverBackground);
     }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
     button.secondary {
       background: var(--vscode-button-secondaryBackground);
       color: var(--vscode-button-secondaryForeground);
@@ -322,7 +373,7 @@ class ProblemPanel {
       margin: 14px 0;
       overflow-x: auto;
     }
-    .statement pre, .sample-box pre, .result-card pre, .error-box pre {
+    .statement pre, .sample-box pre, .result-card pre {
       background: var(--vscode-textCodeBlock-background, rgba(127,127,127,0.12));
       padding: 10px;
       border-radius: 6px;
@@ -359,80 +410,49 @@ class ProblemPanel {
       opacity: 0.75;
       font-size: 0.9rem;
     }
-    .custom-runner {
-      border: 1px solid var(--vscode-panel-border, #333);
-      border-radius: 6px;
-      padding: 12px;
-      margin: 14px 0;
-    }
-    .custom-runner textarea {
-      width: 100%;
-      box-sizing: border-box;
-      min-height: 76px;
-      background: var(--vscode-input-background);
-      color: var(--vscode-input-foreground);
-      border: 1px solid var(--vscode-input-border, #444);
-      border-radius: 4px;
-      padding: 8px;
-      font-family: var(--vscode-editor-font-family, monospace);
-      font-size: 0.85rem;
-      resize: vertical;
-    }
+    ${testCases.css}
   </style>
 </head>
 <body>
   <div class="header">
-    <h1 class="title">${escapeHtml(p.title)}</h1>
+    <div class="title-row">
+      <h1 class="title">${escapeHtml(p.title)}</h1>
+      <button id="starBtn" class="star" type="button" data-send="toggleFavorite" aria-label="Toggle favourite"></button>
+    </div>
     <div class="meta">
-      <span class="badge ${diffClass}">${escapeHtml(p.difficulty)}</span>
+      <span class="badge ${escapeHtml(diffClass)}">${escapeHtml(p.difficulty)}</span>
       <span class="badge">${escapeHtml(sheetLabel)}</span>
       ${p.sheetType === "pattern-mastery" && p.topic ? `<span class="badge">${escapeHtml(`Topic: ${p.topic}`)}</span>` : ""}
-      ${lcId ? `<span class="badge">${escapeHtml(`LC #${lcId}`)}</span>` : ""}
+      ${lcId || p.leetcodeUrl ? `<span class="badge">${escapeHtml(lcId ? `LC #${lcId}` : "LC")}</span>` : ""}
       ${p.gfgUrl ? `<span class="badge">GfG</span>` : ""}
       ${p.codeforcesUrl ? `<span class="badge">${escapeHtml(`CF ${p.contestId || ""}${p.problemIndex || ""}${p.rating ? ` (${p.rating})` : ""}`)}</span>` : ""}
       <span class="badge">${escapeHtml(`${p.stepNumber || ""}. ${p.groupName || ""}`)}</span>
       ${p.subtopicName ? `<span class="badge">${escapeHtml(`${p.subtopicNumber ? `${p.subtopicNumber}. ` : ""}${p.subtopicName}`)}</span>` : ""}
       ${p.duration ? `<span class="badge">${escapeHtml(p.duration)}</span>` : ""}
-      <span class="badge">${escapeHtml(this.currentStatus.toUpperCase())}</span>
+      <span class="badge" id="statusBadge"></span>
+      <span class="badge timer" id="timerBadge" role="button" data-send="toggleTimer" title="Time spent on this problem. Click to pause or resume." hidden></span>
       ${tagBadges}
     </div>
   </div>
 
   <div class="actions">
-    <button onclick="send('runSamples')">Run Samples</button>
-    <button onclick="send('submitLeetCode')">${p.leetcodeUrl ? "Submit to LeetCode" : "Match &amp; Submit on LeetCode"}</button>
-    <button onclick="send('submitGfg')">${p.gfgUrl ? "Submit to GeeksforGeeks" : "Match &amp; Submit on GfG"}</button>
-    <button onclick="send('submitCodeforces')">${p.codeforcesUrl ? "Submit to Codeforces" : "Match &amp; Submit on CF"}</button>
-    <button class="secondary" onclick="send('matchLeetCode')">Link LC / GfG / CF</button>
-    <button class="secondary" onclick="send('openInBrowser')">Copy &amp; Open in Browser</button>
-    <button class="secondary" onclick="send('${isSolved ? "markUnsolved" : "markSolved"}')">
-      ${isSolved ? "Mark Unsolved" : "Mark Solved"}
-    </button>
-    <button class="secondary" onclick="send('refreshStatement')">Refresh Statement</button>
+    ${platformButtons.first}
+    <button data-send="runSamples">Run All Test Cases</button>
+    <button data-send="submitLeetCode">${p.leetcodeUrl ? "Submit to LeetCode" : "Match &amp; Submit on LeetCode"}</button>
+    <button data-send="submitGfg">${p.gfgUrl ? "Submit to GeeksforGeeks" : "Match &amp; Submit on GfG"}</button>
+    <button data-send="submitCodeforces">${p.codeforcesUrl ? "Submit to Codeforces" : "Match &amp; Submit on CF"}</button>
+    <button class="secondary" data-send="matchLeetCode">Link LC / GfG / CF</button>
+    <button class="secondary" data-send="openInBrowser">Copy &amp; Open in Browser</button>
+    <button class="secondary" id="solvedBtn"></button>
+    <button class="secondary" data-send="refreshStatement">Refresh Statement</button>
+    <button class="secondary" data-send="sessionMenu" title="Timed practice session: N problems in M minutes">Session</button>
   </div>
 
-  ${resourceButtons ? `<div class="actions">${resourceButtons}</div>` : ""}
+  <div class="actions">${platformButtons.rest}${resourceButtons}</div>
 
-  ${this.renderSubmissionHtml(this.lastSubmission)}
+  <div id="submission">${this.renderSubmissionHtml(this.lastSubmission)}</div>
 
-  ${this.renderRunReportHtml(this.lastRunReport)}
-
-  <section class="custom-runner">
-    <h3 style="margin-top:0;">Custom Test Case</h3>
-    <div class="sample-grid">
-      <div>
-        <div class="label">Custom Stdin</div>
-        <textarea id="customStdin" placeholder="Paste stdin input...">${escapeHtml(this.customInput)}</textarea>
-      </div>
-      <div>
-        <div class="label">Expected Stdout (optional)</div>
-        <textarea id="customExpected" placeholder="Optional expected output...">${escapeHtml(this.customExpected)}</textarea>
-      </div>
-    </div>
-    <div class="actions" style="margin-bottom:0;">
-      <button onclick="runCustom()">Run Custom Input</button>
-    </div>
-  </section>
+  ${testCases.html}
 
   <section class="statement">
     <h3>Problem Statement</h3>
@@ -444,19 +464,60 @@ class ProblemPanel {
     ${this.renderSamplesHtml(d.samples)}
   </section>
 
-  <script>
+  <script nonce="${nonce}">
     const vscode = acquireVsCodeApi();
-    function send(type) {
-      vscode.postMessage({ type });
+    const view = ${scriptJson(init)};
+    const byId = (id) => document.getElementById(id);
+    function clock(total) {
+      const s = Math.max(0, Math.floor(total || 0));
+      const h = Math.floor(s / 3600);
+      const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return (h > 0 ? h + ':' : '') + mm + ':' + ss;
     }
-    function openUrl(url) {
-      vscode.postMessage({ type: 'openExternalUrl', url });
+    function paint() {
+      const solved = view.status === 'solved';
+      byId('statusBadge').textContent = String(view.status).toUpperCase();
+      byId('statusBadge').className = 'badge' + (solved ? ' pass' : '');
+      byId('solvedBtn').textContent = solved ? 'Mark Unsolved' : 'Mark Solved';
+      byId('solvedBtn').dataset.send = solved ? 'markUnsolved' : 'markSolved';
+      byId('starBtn').textContent = view.favorite ? '★' : '☆';
+      byId('starBtn').className = 'star' + (view.favorite ? ' on' : '');
+      byId('starBtn').title = view.favorite ? 'Remove from favourites' : 'Add to favourites';
+      byId('timerBadge').hidden = !view.timerEnabled;
+      byId('timerBadge').textContent = (view.running ? '⏱ ' : '⏸ ') + clock(view.seconds);
+      byId('timerBadge').className = 'badge timer' + (view.running ? '' : ' paused');
     }
-    function runCustom() {
-      const input = document.getElementById('customStdin').value;
-      const expected = document.getElementById('customExpected').value;
-      vscode.postMessage({ type: 'runCustom', input, expected });
-    }
+    document.addEventListener('click', (event) => {
+      const el = event.target.closest('[data-send], [data-site], [data-find], [data-url]');
+      // The statement is the site's own HTML: nothing in it may act as one of our buttons.
+      if (!el || el.closest('.statement')) return;
+      const d = el.dataset;
+      // Run what is on screen now: the test-case block sends its current (possibly just edited) cases.
+      if (d.send === 'runSamples' && window.dsaTestCases) window.dsaTestCases.runAll();
+      else if (d.send) vscode.postMessage({ type: d.send });
+      else if (d.site) vscode.postMessage({ type: 'openOnSite', site: d.site });
+      else if (d.find) vscode.postMessage({ type: 'findOnPlatform', platform: d.find });
+      else if (d.url) vscode.postMessage({ type: 'openExternalUrl', url: d.url });
+    });
+    window.addEventListener('message', (event) => {
+      const msg = event.data;
+      if (!msg) return;
+      if (msg.type === 'state') {
+        if (msg.status !== undefined) view.status = msg.status;
+        if (msg.favorite !== undefined) view.favorite = msg.favorite;
+        paint();
+      } else if (msg.type === 'tick') {
+        view.seconds = msg.seconds;
+        view.running = msg.running;
+        view.timerEnabled = msg.timerEnabled;
+        paint();
+      } else if (msg.type === 'submission') {
+        byId('submission').innerHTML = msg.html;
+      }
+    });
+    paint();
+    ${testCases.script}
   </script>
 </body>
 </html>`;
