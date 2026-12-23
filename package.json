@@ -36,6 +36,9 @@
 	],
 	"activationEvents": [],
 	"main": "./out/extension.js",
+	"scripts": {
+		"test": "node test/run-all.js"
+	},
 	"contributes": {
 		"viewsContainers": {
 			"activitybar": [

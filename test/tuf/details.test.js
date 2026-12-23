@@ -1,0 +1,162 @@
+"use strict";
+/** out/gfg/gfgApi.js and the GfG part of out/problemFetcher.js: API answer -> detail -> cache. */
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const { out, net, serve, rowOf, detailOf, example, PROBLEMS, SEPARATOR } = require("./support");
+const { test, tempDir } = require("../support/harness");
+const api = out("gfg/gfgApi.js");
+const { fetchProblemDetails } = out("problemFetcher.js");
+const { CacheStore } = out("stores.js");
+
+const clone = (value) => JSON.parse(JSON.stringify(value));
+
+test("detail: the shape every platform has, plus the GfG fields", async () => {
+  const detail = await detailOf(PROBLEMS.countBelow);
+  assert.strictEqual(detail.platform, "gfg");
+  assert.strictEqual(detail.slug, "count-below-limit-9002");
+  assert.strictEqual(detail.title, "Count Below Limit");
+  assert.strictEqual(detail.difficulty, "Medium");
+  assert.deepStrictEqual(detail.topicTags, ["Arrays", "Searching"]);
+  assert.match(detail.statementHtml, /<p>Count the elements/);
+  assert.match(detail.statementText, /^Count the elements/);
+  assert.strictEqual(detail.isFallback, false);
+  assert.strictEqual(detail.multipleTestcase, true);
+  assert.strictEqual(detail.detailVersion, api.API_DETAIL_VERSION);
+  assert.strictEqual((await detailOf(PROBLEMS.singleRun)).multipleTestcase, false);
+});
+
+test("languages in the site's order; starter and driver for each, under local ids", async () => {
+  const detail = await detailOf(PROBLEMS.scaledSum);
+  const source = PROBLEMS.scaledSum.results.extra.initial_user_func;
+  assert.deepStrictEqual(detail.languages.map((l) => l.id), ["c", "cpp", "java", "python", "csharp", "javascript"]);
+  assert.strictEqual(detail.languages[3].label, "Python3");
+  for (const { id } of detail.languages) {
+    const site = source[id === "python" ? "python3" : id];
+    assert.strictEqual(detail.snippets[id], site.user_code, id);
+    assert.strictEqual(detail.initialCode[id], site.initial_code, id);
+  }
+});
+
+test("samples: judge stdin for one test case, the statement's text, the arguments", async () => {
+  assert.deepStrictEqual((await detailOf(PROBLEMS.scaledSum)).samples, [
+    { input: "3\n4", output: "15", display: "a = 3, b = 4", args: ["3", "4"] },
+    { input: "2\n-5", output: "-8", display: "a = 2, b = -5", args: ["2", "-5"] }
+  ]);
+  const { samples, inputFormat } = await detailOf(PROBLEMS.countBelow);
+  assert.deepStrictEqual(inputFormat, { labels: ["limit", "arr[]"], names: ["limit", "arr"], datatypes: ["INTEGER", "INTEGER_ARRAY"] });
+  assert.deepStrictEqual(samples.map((s) => s.input), ["5\n1 9 3", "2\n7 8"], "mapped by name, not by position");
+  assert.strictEqual((await detailOf(PROBLEMS.swapCase)).samples[0].input, "Ab, c = d");
+  assert.strictEqual((await detailOf(PROBLEMS.rowTotals)).samples[0].input, "[[1, 2, 3], [4, 5, 6]]");
+});
+
+test("an example that does not show every argument is refused, not guessed", async () => {
+  assert.deepStrictEqual((await detailOf(PROBLEMS.hiddenArgument)).samples, [{ input: "", output: "5", display: "n = 3, arr[] = [4, 5, 6]" }]);
+});
+
+test("rowStyles: a judge that reads a matrix as plain rows gets plain rows", async () => {
+  for (const [judge, style, expected] of [["1 2\n3 4", "rows", "5 6\n7 8"], ["12\n34", "rows-joined", "56\n78"]]) {
+    const fixture = clone(PROBLEMS.rowTotals);
+    fixture.results.test_cases = judge;
+    fixture.results.problem_question = example("mat[][] = [[5, 6], [7, 8]]", "[11, 15]");
+    const detail = await detailOf(fixture);
+    assert.deepStrictEqual(detail.inputFormat.rowStyles, [style]);
+    assert.strictEqual(detail.samples[0].input, expected);
+  }
+});
+
+test("the judge's default case; its display form converts to the judge's own stdin", async () => {
+  for (const fixture of Object.values(PROBLEMS)) {
+    const { defaultCase, inputFormat } = await detailOf(fixture);
+    assert.strictEqual(defaultCase.stdin, fixture.results.test_cases.split(SEPARATOR).join("\n"));
+    assert.strictEqual(api.argsToStdin(defaultCase.args, inputFormat), defaultCase.stdin, fixture.results.slug);
+  }
+});
+
+test("parseExamples: only <pre> blocks, several per block, entities decoded", () => {
+  const html = "<p>The Input: is here. Output: too.</p><pre>Input: s = &quot;a &lt; b&quot;\nOutput: 1\nInput: s = 2\nOutput: 2\nExplanation: why</pre>";
+  assert.deepStrictEqual(api.parseExamples(html).map((e) => [e.input, e.output, e.explanation]), [['s = "a < b"', "1", undefined], ["s = 2", "2", "why"]]);
+  assert.deepStrictEqual(api.parseExamples(undefined), []);
+});
+
+test("valueToStdin per datatype", () => {
+  const rows = [
+    ["[1, 2, 3]", "INTEGER_ARRAY", "1 2 3"],
+    ["[]", "INTEGER_ARRAY", ""],
+    ["{1, 2}", "INTEGER_ARRAY", "1 2"],
+    ['["ab", "cd"]', "STRING_ARRAY", "ab cd"],
+    ["1 -> 2 -> 3", "LINKED_LIST", "1 2 3"],
+    ['"hi there"', "STRING", "hi there"],
+    ["ab\r\ncd", "STRING_2D_ARRAY", "ab\ncd"]
+  ];
+  for (const [value, type, expected] of rows) assert.strictEqual(api.valueToStdin(value, type), expected, `${type} ${value}`);
+});
+
+// ---------------------------------------------------------------------------
+// The cache
+// ---------------------------------------------------------------------------
+
+const row = rowOf(PROBLEMS.scaledSum);
+const OLD_GFG = {
+  id: row.id, title: "Old title", platform: "gfg", slug: "scaled-sum-9001", statementHtml: "<p>old</p>",
+  samples: [], snippets: {}, initialCode: null, isFallback: false, cachedAt: 1
+};
+
+function storeWith(problems) {
+  const dir = tempDir("store");
+  fs.writeFileSync(path.join(dir, "tuf-striver-cache.json"), JSON.stringify({ problems, customMatches: {} }));
+  return new CacheStore(dir);
+}
+
+test("an old cached GfG detail is fetched again, once", async () => {
+  serve();
+  const store = storeWith({ [row.id]: OLD_GFG });
+  const fresh = await fetchProblemDetails(row, store);
+  assert.strictEqual(fresh.title, "Scaled Sum");
+  assert.ok(fresh.initialCode.cpp);
+  assert.deepStrictEqual(net.requests, ["https://practiceapi.geeksforgeeks.org/api/vr/problems/scaled-sum-9001/"]);
+  const again = await fetchProblemDetails(row, new CacheStore(path.dirname(store.filePath)));
+  assert.strictEqual(net.requests.length, 1, "the new one is used from disk");
+  assert.deepStrictEqual(again.inputFormat, fresh.inputFormat);
+  assert.strictEqual(again.detailVersion, api.API_DETAIL_VERSION);
+});
+
+test("an old cached GfG detail survives a failed fetch and is still upgraded later", async () => {
+  const store = storeWith({ [row.id]: OLD_GFG });
+  for (const failure of [undefined, 503, {}]) {
+    net.reply = () => failure;
+    assert.deepStrictEqual(await fetchProblemDetails(row, store), OLD_GFG);
+    assert.deepStrictEqual(await store.getProblem(row.id), OLD_GFG);
+  }
+  serve();
+  assert.strictEqual((await fetchProblemDetails(row, store)).title, "Scaled Sum");
+});
+
+test("cached details of other platforms are used as they are", async () => {
+  serve();
+  const other = {
+    lc: { id: "lc", platform: "leetcode", slug: "a-b", samples: [], isFallback: false },
+    cf: { id: "cf", platform: "codeforces", slug: "4-A", samples: [], isFallback: false },
+    cses: { id: "cses", platform: "cses", slug: "1068", samples: [], isFallback: false },
+    blog: { id: "blog", platform: "takeuforward", slug: "", samples: [], isFallback: false }
+  };
+  const store = storeWith(other);
+  const urls = { lc: { leetcodeUrl: "https://leetcode.com/problems/a-b/" }, cf: { codeforcesUrl: "https://codeforces.com/problemset/problem/4/A" }, cses: { csesUrl: "https://cses.fi/problemset/task/1068" }, blog: { blogUrl: "https://takeuforward.org/x" } };
+  for (const id of Object.keys(other)) assert.deepStrictEqual(await fetchProblemDetails({ id, title: id, ...urls[id] }, store), other[id]);
+  assert.deepStrictEqual(net.requests, []);
+});
+
+test("nothing cached and no network: the fallback page, which is not cached", async () => {
+  net.reply = () => undefined;
+  const store = storeWith({});
+  assert.strictEqual((await fetchProblemDetails(row, store)).isFallback, true);
+  assert.strictEqual(await store.getProblem(row.id), null);
+});
+
+test("LeetCode details carry none of the GfG fields", async () => {
+  serve();
+  const detail = await fetchProblemDetails({ id: "x", title: "X", leetcodeUrl: "https://leetcode.com/problems/x-y/" }, null);
+  assert.strictEqual(detail.platform, "leetcode");
+  assert.deepStrictEqual(detail.samples, [{ input: "1 2", output: "[1,2]" }]);
+  for (const key of ["inputFormat", "multipleTestcase", "defaultCase", "languages", "detailVersion"]) assert.ok(!(key in detail), key);
+});
