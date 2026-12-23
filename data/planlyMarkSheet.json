@@ -1455,7 +1455,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "4 min",
-        "url": "https://www.geeksforgeeks.org/problems/ceil-the-floor2802/1",
+        "url": "https://www.geeksforgeeks.org/problems/implement-upper-bound/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/upper-bound?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search/upper-bound-in-sorted-array",
@@ -1470,8 +1470,8 @@
         "patternTags": [
           "Lower Bound / Upper Bound"
         ],
-        "gfgUrl": "https://www.geeksforgeeks.org/problems/ceil-the-floor2802/1",
-        "gfgSlug": "ceil-the-floor2802"
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/implement-upper-bound/1",
+        "gfgSlug": "implement-upper-bound"
       },
       {
         "id": "search-insert-position",
@@ -5078,7 +5078,7 @@
         "difficulty": "Medium",
         "itemType": "practice",
         "duration": "13 min",
-        "url": "https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1",
+        "url": "https://www.geeksforgeeks.org/problems/activity-selection-1587115620/1",
         "tufUrl": "https://takeuforward.org/practice/dsa/n-meetings-in-one-room?source=strivers-a2z-dsa-sheet",
         "leetcodeUrl": "",
         "blogUrl": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/n-meetings-in-one-room",
@@ -5093,8 +5093,8 @@
         "patternTags": [
           "Intervals / Scheduling"
         ],
-        "gfgUrl": "https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1",
-        "gfgSlug": "n-meetings-in-one-room"
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/activity-selection-1587115620/1",
+        "gfgSlug": "activity-selection-1587115620"
       },
       {
         "id": "non-overlapping-intervals",
@@ -6890,8 +6890,8 @@
         "leetcodeSlug": "number-of-islands",
         "leetcodeId": "200",
         "leetcodeQuestionId": "200",
-        "gfgUrl": "https://www.geeksforgeeks.org/problems/number-of-islands/1",
-        "gfgSlug": "number-of-islands"
+        "gfgUrl": "https://www.geeksforgeeks.org/problems/find-the-number-of-islands/1",
+        "gfgSlug": "find-the-number-of-islands"
       },
       {
         "id": "flood-fill-algorithm",

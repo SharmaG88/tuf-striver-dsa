@@ -20,7 +20,8 @@ $ItemsToCopy = @(
     "LICENSE.txt",
     "media",
     "data",
-    "out"
+    "out",
+    "browser-helper"
 )
 
 foreach ($Item in $ItemsToCopy) {

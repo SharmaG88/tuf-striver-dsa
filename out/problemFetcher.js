@@ -1,6 +1,9 @@
 "use strict";
 
+const fs = require("node:fs");
 const https = require("node:https");
+const path = require("node:path");
+const { API_DETAIL_VERSION, buildDetailFromApiResult } = require("./gfg/gfgApi");
 
 function httpsRequest(url, options = {}, body = null) {
   return new Promise((resolve, reject) => {
@@ -105,7 +108,7 @@ function normalizeLeetCodeSamples(exampleTestcaseList, contentHtml) {
   const rawList = Array.isArray(exampleTestcaseList) ? exampleTestcaseList : [];
   const outputs = [];
   if (contentHtml) {
-    const regex = /<strong>Output:<\/strong>\s*(?:<span[^>]*>)?([^<\n]+)/gi;
+    const regex = /<strong>Output:<\/strong>\s*(?:<(?:span|code)[^>]*>)?([^<\n]+)/gi;
     let m;
     while ((m = regex.exec(contentHtml)) !== null) {
       outputs.push(stripHtmlToText(m[1]).trim());
@@ -120,7 +123,17 @@ function normalizeLeetCodeSamples(exampleTestcaseList, contentHtml) {
   return examples;
 }
 
-async function fetchLeetCodeProblem(slug) {
+/** LeetCode's description of the method (name, params, return), a JSON string in its API; null when there is none. */
+function parseLeetCodeMetaData(text) {
+  try {
+    const meta = JSON.parse(text);
+    return meta && typeof meta === "object" && !Array.isArray(meta) ? meta : null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchLeetCodeProblem(slug, timeout = undefined) {
   const query = `
     query questionData($titleSlug: String!) {
       question(titleSlug: $titleSlug) {
@@ -131,6 +144,7 @@ async function fetchLeetCodeProblem(slug) {
         difficulty
         content
         exampleTestcaseList
+        metaData
         topicTags {
           name
           slug
@@ -151,6 +165,7 @@ async function fetchLeetCodeProblem(slug) {
     "https://leetcode.com/graphql",
     {
       method: "POST",
+      timeout,
       headers: {
         "Content-Type": "application/json",
         Referer: `https://leetcode.com/problems/${slug}/`
@@ -189,6 +204,7 @@ async function fetchLeetCodeProblem(slug) {
     statementHtml: q.content || "",
     statementText: stripHtmlToText(q.content || ""),
     samples: normalizeLeetCodeSamples(q.exampleTestcaseList, q.content),
+    metaData: parseLeetCodeMetaData(q.metaData),
     snippets,
     initialCode: null
   };
@@ -255,25 +271,83 @@ async function searchLeetCodeCandidates(keyword, limit = 15) {
   }));
 }
 
-async function searchGfgCandidates(keyword, limit = 15) {
-  const url = `https://practiceapi.geeksforgeeks.org/api/vr/problems/?search=${encodeURIComponent(String(keyword || "").trim())}&pageMode=explore`;
-  const res = await httpsRequest(url, {
-    headers: { Referer: "https://www.geeksforgeeks.org/" },
-    timeout: 12000
-  });
-  if (res.status < 200 || res.status >= 300) {
-    throw new Error(`GfG search HTTP ${res.status}`);
+const GFG_CATALOG_FILE = path.join(__dirname, "..", "data", "gfgCatalog.json");
+const TITLE_STOPWORDS = new Set(["a", "an", "and", "by", "for", "from", "in", "is", "of", "on", "or", "the", "to", "with"]);
+let gfgCatalog = null;
+
+function searchWords(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/['\u2019`]/g, "")
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+}
+
+/**
+ * The bundled list of GfG problems, read once, with the words to search in.
+ * One row of the file is [slug, title, difficulty, accuracy, [topic tags]].
+ */
+function loadGfgCatalog() {
+  if (!gfgCatalog) {
+    gfgCatalog = JSON.parse(fs.readFileSync(GFG_CATALOG_FILE, "utf8")).map(([slug, title, difficulty, accuracy, tags]) => {
+      const titleWords = searchWords(title);
+      return {
+        problem: {
+          slug,
+          title,
+          difficulty: difficulty || "Medium",
+          accuracy: accuracy || "",
+          url: `https://www.geeksforgeeks.org/problems/${slug}/1`,
+          topicTags: tags || []
+        },
+        titleWords,
+        name: titleWords.join(" "),
+        nameWords: [...titleWords, ...searchWords(slug)],
+        tagWords: searchWords((tags || []).join(" "))
+      };
+    });
   }
-  const json = JSON.parse(res.text);
-  const results = Array.isArray(json?.results) ? json.results : [];
-  return results.slice(0, limit).map((r) => ({
-    slug: String(r.slug || ""),
-    title: String(r.problem_name || r.slug || ""),
-    difficulty: String(r.difficulty || "Medium"),
-    accuracy: String(r.accuracy || ""),
-    url: r.problem_url || `https://www.geeksforgeeks.org/problems/${r.slug}/1`,
-    topicTags: Array.isArray(r.tags?.topic_tags) ? r.tags.topic_tags.map((t) => String(t || "").trim()).filter(Boolean) : []
-  }));
+  return gfgCatalog;
+}
+
+/**
+ * Finds GfG problems in the bundled catalogue (the site's API has no search).
+ * Order: the exact title; titles with every search word (as a phrase, then as
+ * whole words, then the shortest title); then
+ * problems sharing the most words, counting the title or slug above a tag.
+ */
+async function searchGfgCandidates(keyword, limit = 15) {
+  const words = [...new Set(searchWords(keyword))];
+  if (!words.length) return [];
+  const name = searchWords(keyword).join(" ");
+  const telling = words.filter((w) => !TITLE_STOPWORDS.has(w));
+  const wanted = telling.length ? telling : words;
+  // "queens" finds "queen", "sort" finds "sorting", but "n" does not find "number".
+  const singular = (word) => (word.length > 3 ? word.replace(/s$/, "") : word);
+  const startsIn = (list, word) =>
+    list.some((w) => w === word || (word.length > 2 && w.startsWith(singular(word))));
+
+  const found = [];
+  for (const item of loadGfgCatalog()) {
+    if (item.name === name) {
+      found.push({ item, tier: 0, score: 0 });
+    } else if (words.every((w) => startsIn(item.titleWords, w))) {
+      const phrase = ` ${item.name} `.includes(` ${name} `);
+      const whole = words.filter((w) => item.titleWords.includes(w)).length;
+      found.push({ item, tier: 1, score: (phrase ? 1000 : 0) + whole * 100 - item.titleWords.length });
+    } else {
+      let score = 0;
+      for (const w of wanted) {
+        if (startsIn(item.nameWords, w)) score += 2;
+        else if (item.tagWords.includes(w)) score += 1;
+      }
+      if (score) found.push({ item, tier: 2, score });
+    }
+  }
+  found.sort(
+    (a, b) => a.tier - b.tier || b.score - a.score || a.item.titleWords.length - b.item.titleWords.length
+  );
+  return found.slice(0, limit).map(({ item }) => ({ ...item.problem, topicTags: [...item.problem.topicTags] }));
 }
 
 let cachedCfCatalog = null;
@@ -328,77 +402,54 @@ async function searchCodeforcesCandidates(keyword, limit = 15) {
   }));
 }
 
+/** Statement, starter code, driver and examples of a GfG problem, all from one API call. */
 async function fetchGfgProblem(slug) {
-  const metaUrl = `https://practiceapi.geeksforgeeks.org/api/latest/problems/${slug}/metainfo/`;
-  const vrUrl = `https://practiceapi.geeksforgeeks.org/api/vr/problems/${slug}/`;
-  const [metaRes, vrRes] = await Promise.allSettled([
-    httpsRequest(metaUrl, { headers: { Referer: "https://www.geeksforgeeks.org/" } }),
-    httpsRequest(vrUrl, { headers: { Referer: "https://www.geeksforgeeks.org/" } })
-  ]);
-
-  let metaJson = null;
-  if (metaRes.status === "fulfilled" && metaRes.value.status >= 200 && metaRes.value.status < 300) {
-    try {
-      metaJson = JSON.parse(metaRes.value.text);
-    } catch {
-      metaJson = null;
-    }
+  const res = await httpsRequest(`https://practiceapi.geeksforgeeks.org/api/vr/problems/${encodeURIComponent(slug)}/`, {
+    headers: { Referer: "https://www.geeksforgeeks.org/" }
+  });
+  if (res.status < 200 || res.status >= 300) {
+    throw new Error(`GeeksforGeeks HTTP ${res.status}`);
   }
-
-  let vrJson = null;
-  if (vrRes.status === "fulfilled" && vrRes.value.status >= 200 && vrRes.value.status < 300) {
-    try {
-      vrJson = JSON.parse(vrRes.value.text);
-    } catch {
-      vrJson = null;
-    }
-  }
-
-  const vrResult = (vrJson && (vrJson.results || vrJson)) || {};
-  const metaResult = (metaJson && (metaJson.results || metaJson)) || {};
-  const statementHtml = vrResult.problem_question || metaResult.problem_question || "";
-  const userCode = metaResult.user_code || {};
-  const initialCode = metaResult.initial_code || {};
-
-  if (!statementHtml && !userCode.cpp && !vrResult.problem_name) {
+  const json = JSON.parse(res.text);
+  const result = (json && (json.results || json)) || {};
+  if (!result.problem_question && !result.extra) {
     throw new Error("GeeksforGeeks API returned empty problem data");
   }
-
-  const gfgTags = Array.isArray(vrResult?.tags?.topic_tags)
-    ? vrResult.tags.topic_tags
-    : Array.isArray(metaResult?.tags?.topic_tags)
-      ? metaResult.tags.topic_tags
-      : [];
-
-  const snippets = {};
-  if (userCode.cpp) snippets.cpp = userCode.cpp;
-  if (userCode.java) snippets.java = userCode.java;
-  if (userCode.python3 || userCode.python) snippets.python = userCode.python3 || userCode.python;
-  if (userCode.javascript) snippets.javascript = userCode.javascript;
-  if (userCode.c) snippets.c = userCode.c;
-
-  const samples = [];
-  if (vrResult.sample_testcases && Array.isArray(vrResult.sample_testcases)) {
-    for (const tc of vrResult.sample_testcases) {
-      samples.push({
-        input: String(tc.input || "").trim(),
-        output: String(tc.output || "").trim()
-      });
-    }
-  }
-
+  const detail = buildDetailFromApiResult(result, slug);
   return {
     platform: "gfg",
     slug,
-    title: vrResult.problem_name || metaResult.problem_name || slug,
-    difficulty: vrResult.difficulty || metaResult.difficulty || "",
-    topicTags: gfgTags.map((t) => String(t || "").trim()).filter(Boolean),
-    statementHtml,
-    statementText: stripHtmlToText(statementHtml),
-    samples,
-    snippets,
-    initialCode: initialCode.cpp ? { cpp: initialCode.cpp } : null
+    title: detail.title,
+    difficulty: detail.difficulty,
+    topicTags: detail.tags,
+    statementHtml: detail.descriptionHtml,
+    statementText: stripHtmlToText(detail.descriptionHtml),
+    // `input` is what the judge reads for one test case ("" when the example could not be
+    // converted; it has no `args` then), `display` is the example as the statement shows it.
+    samples: detail.samples.map((s) => ({
+      input: s.stdin ?? "",
+      output: s.output,
+      display: s.input,
+      ...(s.args ? { args: s.args } : {})
+    })),
+    snippets: detail.starterCode,
+    initialCode: detail.testHarness || null,
+    inputFormat: detail.inputFormat,
+    multipleTestcase: detail.multipleTestcase,
+    defaultCase: detail.defaultCase,
+    languages: detail.languages,
+    detailVersion: detail.apiVersion
   };
+}
+
+/** GfG details cached before the driver and judge input were read from the API. */
+function isOutdatedGfgDetail(details) {
+  return details.platform === "gfg" && details.detailVersion !== API_DETAIL_VERSION;
+}
+
+/** LeetCode details cached before `metaData` was fetched (it is null when the site has none). */
+function isOutdatedLeetCodeDetail(details) {
+  return details.platform === "leetcode" && details.metaData === undefined;
 }
 
 function escapeHtml(str) {
@@ -616,16 +667,6 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
     : null;
   const effectiveProblem = customMatch ? { ...problem, ...customMatch } : problem;
 
-  if (!forceRefresh && cacheStore) {
-    const cached = await cacheStore.getProblem(effectiveProblem.id);
-    if (cached && !cached.isFallback) {
-      const targetSlug = parseUrlInfo(effectiveProblem.leetcodeUrl || "").slug;
-      if (!targetSlug || cached.slug === targetSlug) {
-        return cached;
-      }
-    }
-  }
-
   const targetUrl =
     effectiveProblem.leetcodeUrl ||
     effectiveProblem.gfgUrl ||
@@ -634,11 +675,38 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
     effectiveProblem.url ||
     "";
   const { platform, slug } = parseUrlInfo(targetUrl);
+
+  // What to show when the site cannot be reached: the cached statement, never an empty one.
+  let outdated = null;
+  // A cached statement that only lacks metaData is complete enough: a slow network must not hold it up.
+  let timeout;
+  if (cacheStore) {
+    const cached = await cacheStore.getProblem(effectiveProblem.id);
+    if (cached && !cached.isFallback) {
+      const targetSlug = parseUrlInfo(effectiveProblem.leetcodeUrl || "").slug;
+      // A problem that got a GfG link later (cross links) may still have its older statement cached.
+      const otherThanGfgTarget = platform === "gfg" && Boolean(slug) && (cached.platform !== "gfg" || cached.slug !== slug);
+      // A premium LeetCode link has no statement to read: such a problem is served from its GfG link (see below).
+      const gfgSlugOfProblem = parseUrlInfo(effectiveProblem.gfgUrl || "").slug;
+      const servedFromGfg =
+        platform === "leetcode" && cached.insteadOfLeetCode === true && cached.platform === "gfg" && cached.slug === gfgSlugOfProblem;
+      if (servedFromGfg) {
+        if (!forceRefresh && !isOutdatedGfgDetail(cached)) return cached;
+        outdated = cached;
+      }
+      const current = (!targetSlug || cached.slug === targetSlug) && !otherThanGfgTarget;
+      if (current && !forceRefresh) {
+        if (platform === "leetcode" && isOutdatedLeetCodeDetail(cached)) timeout = 4000;
+        else if (!isOutdatedGfgDetail(cached)) return cached;
+      }
+      if (current || otherThanGfgTarget) outdated = cached;
+    }
+  }
   let fetched = null;
 
   try {
     if (platform === "leetcode" && slug) {
-      fetched = await fetchLeetCodeProblem(slug);
+      fetched = await fetchLeetCodeProblem(slug, timeout);
     } else if (platform === "gfg" && slug) {
       fetched = await fetchGfgProblem(slug);
     } else if (platform === "cses" && targetUrl) {
@@ -652,7 +720,22 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
     fetched = null;
   }
 
-  if (!fetched && effectiveProblem.gfgUrl && platform !== "gfg") {
+  // LeetCode answers for a premium problem, but without a statement, examples or code.
+  let insteadOfLeetCode = false;
+  if (fetched && fetched.platform === "leetcode" && !String(fetched.statementHtml || "").trim() && effectiveProblem.gfgUrl) {
+    try {
+      const gfgInfo = parseUrlInfo(effectiveProblem.gfgUrl);
+      const fromGfg = gfgInfo.slug ? await fetchGfgProblem(gfgInfo.slug) : null;
+      if (fromGfg) {
+        fetched = fromGfg;
+        insteadOfLeetCode = true;
+      }
+    } catch {
+      // GfG could not be read either: what LeetCode gave is still shown
+    }
+  }
+
+  if (!fetched && !outdated && effectiveProblem.gfgUrl && platform !== "gfg") {
     try {
       const gfgInfo = parseUrlInfo(effectiveProblem.gfgUrl);
       if (gfgInfo.slug) {
@@ -662,6 +745,8 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
       fetched = null;
     }
   }
+
+  if (!fetched && outdated) return outdated;
 
   const details = fetched
     ? {
@@ -679,6 +764,17 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
         samples: Array.isArray(fetched.samples) ? fetched.samples : [],
         snippets: fetched.snippets || {},
         initialCode: fetched.initialCode || null,
+        ...(fetched.platform === "gfg"
+          ? {
+              inputFormat: fetched.inputFormat,
+              multipleTestcase: fetched.multipleTestcase,
+              defaultCase: fetched.defaultCase,
+              languages: fetched.languages,
+              detailVersion: fetched.detailVersion
+            }
+          : {}),
+        ...(fetched.platform === "leetcode" ? { metaData: fetched.metaData } : {}),
+        ...(insteadOfLeetCode ? { insteadOfLeetCode: true } : {}),
         isFallback: false
       }
     : buildFallbackDetails(effectiveProblem);
@@ -693,6 +789,7 @@ module.exports = {
   parseUrlInfo,
   fetchProblemDetails,
   fetchLeetCodeProblem,
+  fetchGfgProblem,
   searchLeetCodeCandidates,
   searchGfgCandidates,
   searchCodeforcesCandidates,

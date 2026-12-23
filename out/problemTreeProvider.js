@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vscode = require("vscode");
 const { normalizeDifficulty } = require("./solutionFiles");
+const { parseUrlInfo } = require("./problemFetcher");
 
 const DIFFICULTY_BUCKETS = ["Easy", "Medium", "Hard"];
 const SEQUENTIAL_SHEETS = new Set(["a2z", "planly-mark", "pattern-mastery"]);
@@ -102,6 +103,72 @@ function loadSheet(filePath, sheetType) {
   });
 }
 
+/** A platform's slug, taken from the URL; the slug field is only used when there is no URL. */
+function platformSlug(source, platform) {
+  const url = String(source[`${platform}Url`] || "").trim();
+  if (url) return parseUrlInfo(url).slug;
+  return String(source[`${platform}Slug`] || "").trim();
+}
+
+/** Extra LeetCode / GfG links keyed by question id. Optional: a missing or broken file means no extra links. */
+function loadCrossLinks(filePath) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+/** Adds the platforms the sheet has no link for; never touches a link the sheet already has. */
+function mergeCrossLink(q, link) {
+  if (!link || typeof link !== "object") return;
+  const added = {};
+  if (link.leetcodeUrl && !q.leetcodeUrl) {
+    q.leetcodeUrl = String(link.leetcodeUrl).trim();
+    q.leetcodeSlug = platformSlug(link, "leetcode");
+    q.leetcodeId = String(link.leetcodeId || "").trim();
+    q.leetcodeQuestionId = String(link.leetcodeQuestionId || "").trim();
+    added.leetcode = true;
+  }
+  if (link.gfgUrl && !q.gfgUrl) {
+    q.gfgUrl = String(link.gfgUrl).trim();
+    q.gfgSlug = platformSlug(link, "gfg");
+    added.gfg = true;
+  }
+  if (!added.leetcode && !added.gfg) return;
+  q.crossLinked = added;
+  if (!q.url) q.url = q.leetcodeUrl || q.gfgUrl;
+}
+
+/**
+ * The problem as the statement loader and "open in browser" should see it.
+ * Those pick LeetCode before GfG, so a cross link must not take over a problem
+ * that already has a link of its own: cross-linked platforms are left out then.
+ */
+function primaryView(problem) {
+  const added = problem && problem.crossLinked;
+  if (!added || (!added.leetcode && !added.gfg)) return problem;
+  const hasOwnLink =
+    (problem.leetcodeUrl && !added.leetcode) ||
+    (problem.gfgUrl && !added.gfg) ||
+    problem.csesUrl ||
+    problem.codeforcesUrl;
+  if (!hasOwnLink) return problem;
+  const view = { ...problem };
+  if (added.leetcode) {
+    view.leetcodeUrl = "";
+    view.leetcodeSlug = "";
+    view.leetcodeId = "";
+    view.leetcodeQuestionId = "";
+  }
+  if (added.gfg) {
+    view.gfgUrl = "";
+    view.gfgSlug = "";
+  }
+  return view;
+}
+
 class ProblemTreeProvider {
   constructor(extensionPath, progressStore) {
     this.extensionPath = extensionPath;
@@ -124,13 +191,31 @@ class ProblemTreeProvider {
       ...this.planlyMarkGroups,
       ...this.patternMasteryGroups
     ];
+    const crossLinks = loadCrossLinks(path.join(extensionPath, "data", "crossLinks.json"));
+    for (const q of this.getAllProblems()) {
+      if (Object.prototype.hasOwnProperty.call(crossLinks, q.id)) {
+        mergeCrossLink(q, crossLinks[q.id]);
+      }
+    }
     this.statuses = {};
+    this.favorites = {};
   }
 
   applyCustomMatch(problemId, match) {
     if (!problemId || !match) return;
     for (const q of this.getAllProblems()) {
       if (q.id !== problemId) continue;
+      // The user's own match replaces a cross link completely, including its ids.
+      if (match.leetcodeUrl && q.crossLinked && q.crossLinked.leetcode) {
+        q.crossLinked = { ...q.crossLinked, leetcode: false };
+        q.leetcodeSlug = "";
+        q.leetcodeId = "";
+        q.leetcodeQuestionId = "";
+      }
+      if (match.gfgUrl && q.crossLinked && q.crossLinked.gfg) {
+        q.crossLinked = { ...q.crossLinked, gfg: false };
+        q.gfgSlug = "";
+      }
       if (match.leetcodeUrl) q.leetcodeUrl = match.leetcodeUrl;
       if (match.leetcodeSlug) q.leetcodeSlug = match.leetcodeSlug;
       if (match.leetcodeId) q.leetcodeId = String(match.leetcodeId);
@@ -170,6 +255,7 @@ class ProblemTreeProvider {
   async reloadStatuses() {
     if (this.progressStore) {
       this.statuses = await this.progressStore.getAllStatuses();
+      this.favorites = await this.progressStore.getAllFavorites();
     }
   }
 
@@ -192,6 +278,25 @@ class ProblemTreeProvider {
       if (found) return found;
     }
     return null;
+  }
+
+  /** Favourite problems in the order they were starred, each from the sheet it was starred in when possible. */
+  getFavoriteProblems() {
+    const all = this.getAllProblems();
+    return Object.entries(this.favorites)
+      .sort((a, b) => ((a[1] && a[1].addedAt) || 0) - ((b[1] && b[1].addedAt) || 0))
+      .map(([id, fav]) => {
+        const sameId = all.filter((q) => q.id === id);
+        const sameSheet = sameId.filter((q) => fav && q.sheetType === fav.sheetType);
+        return (
+          sameSheet.find(
+            (q) => q.stepNumber === fav.stepNumber && (q.subtopicNumber || null) === (fav.subtopicNumber || null)
+          ) ||
+          sameSheet[0] ||
+          sameId[0]
+        );
+      })
+      .filter(Boolean);
   }
 
   findProblemByFilePath(filePath) {
@@ -237,7 +342,7 @@ class ProblemTreeProvider {
     if (this.searchQuery) {
       const q = this.searchQuery.toLowerCase();
       const tags = [...(problem.topicTags || []), ...(problem.patternTags || [])].join(" ");
-      const hay = `${problem.title} ${problem.id} ${problem.leetcodeId || ""} ${problem.leetcodeSlug || ""} ${problem.groupName} ${problem.subtopicName || ""} ${problem.topic} ${tags}`.toLowerCase();
+      const hay = `${problem.title} ${problem.id} ${problem.leetcodeId || ""} ${platformSlug(problem, "leetcode")} ${problem.groupName} ${problem.subtopicName || ""} ${problem.topic} ${tags}`.toLowerCase();
       if (!hay.includes(q)) {
         return false;
       }
@@ -284,11 +389,27 @@ class ProblemTreeProvider {
       const markTotal = this.planlyMarkGroups.reduce((acc, g) => acc + g.questions.length, 0);
       const pmTotal = this.patternMasteryGroups.reduce((acc, g) => acc + g.questions.length, 0);
       return [
+        this.makeFavoritesNode(),
         this.makeSheetNode("a2z", `1. Striver's A2Z DSA Sheet (${this.a2zGroups.length} Steps)`, this.a2zGroups),
         this.makeSheetNode("sde", `2. Striver's SDE Sheet (${this.sdeGroups.length} Topics)`, this.sdeGroups),
         this.makeSheetNode("planly-mark", `3. Planly (${markTotal} Items)`, this.planlyMarkGroups),
         this.makeSheetNode("pattern-mastery", `4. Pattern Mastery (${pmTotal} Items)`, this.patternMasteryGroups)
       ];
+    }
+
+    if (element.nodeType === "favorites") {
+      const favorites = this.getFavoriteProblems();
+      if (!favorites.length) {
+        const hint = new vscode.TreeItem(
+          "No favourites yet - click the star next to a problem.",
+          vscode.TreeItemCollapsibleState.None
+        );
+        hint.nodeType = "message";
+        hint.contextValue = "message";
+        hint.iconPath = new vscode.ThemeIcon("star-empty");
+        return [hint];
+      }
+      return favorites.map((q, idx) => this.makeProblemNode(q, idx + 1, true));
     }
 
     if (element.nodeType === "sheet") {
@@ -338,6 +459,20 @@ class ProblemTreeProvider {
     }
 
     return [];
+  }
+
+  makeFavoritesNode() {
+    const count = this.getFavoriteProblems().length;
+    const item = new vscode.TreeItem(
+      "Favourites",
+      count > 0 ? vscode.TreeItemCollapsibleState.Expanded : vscode.TreeItemCollapsibleState.Collapsed
+    );
+    item.id = "tufStriver:favorites";
+    item.nodeType = "favorites";
+    item.contextValue = "favorites";
+    item.description = count > 0 ? String(count) : "star a problem to add it";
+    item.iconPath = new vscode.ThemeIcon("star-full", new vscode.ThemeColor("charts.yellow"));
+    return item;
   }
 
   makeSheetNode(sheetType, label, groups) {
@@ -425,13 +560,15 @@ class ProblemTreeProvider {
     return item;
   }
 
-  makeProblemNode(problem, displayIndex) {
+  makeProblemNode(problem, displayIndex, inFavorites = false) {
+    const favorite = Boolean(this.favorites[problem.id]);
     const status = this.statuses[problem.id] || "unsolved";
     const label = `${displayIndex}. ${problem.title}`;
     const item = new vscode.TreeItem(label, vscode.TreeItemCollapsibleState.None);
     item.nodeType = "problem";
     item.problem = problem;
-    item.contextValue = status === "solved" ? "problem-solved" : "problem-unsolved";
+    // "problem-solved" / "problem-unsolved" as the menus expect, with "-favorite" added for a starred row.
+    item.contextValue = `${status === "solved" ? "problem-solved" : "problem-unsolved"}${favorite ? "-favorite" : ""}`;
 
     const descParts = [];
     if (status === "solved") descParts.push("Solved");
@@ -457,17 +594,22 @@ class ProblemTreeProvider {
         descParts.push(problem.duration);
       }
     }
-    item.description = descParts.join(" · ");
+    item.description = `${favorite && !inFavorites ? "★ " : ""}${descParts.join(" · ")}`;
 
     const tipLines = [
       problem.title,
-      problem.leetcodeId ? `LeetCode: #${problem.leetcodeId} (${problem.leetcodeSlug || ""})` : "",
+      problem.leetcodeId
+        ? `LeetCode: #${problem.leetcodeId} (${platformSlug(problem, "leetcode")})`
+        : problem.leetcodeUrl
+          ? `LeetCode: ${platformSlug(problem, "leetcode")}`
+          : "",
+      problem.gfgUrl ? `GeeksforGeeks: ${platformSlug(problem, "gfg")}` : "",
       problem.sheetType === "pattern-mastery" && problem.topic ? `Topic: ${problem.topic}` : `Step: ${problem.stepNumber}. ${problem.groupName}`,
       problem.subtopicName ? `Subtopic: ${problem.subtopicNumber}. ${problem.subtopicName}` : "",
       `Difficulty: ${problem.difficulty} | Type: ${problem.itemType}`,
       problem.topicTags && problem.topicTags.length ? `Topics: ${problem.topicTags.join(", ")}` : "",
       problem.patternTags && problem.patternTags.length ? `Patterns: ${problem.patternTags.join(", ")}` : "",
-      `Status: ${status}`,
+      `Status: ${status}${favorite ? " | Favourite" : ""}`,
       problem.tufUrl || problem.url
     ].filter(Boolean);
     item.tooltip = tipLines.join("\n");
@@ -496,5 +638,6 @@ class ProblemTreeProvider {
 module.exports = {
   ProblemTreeProvider,
   loadSheet,
+  primaryView,
   escapeRegExp
 };

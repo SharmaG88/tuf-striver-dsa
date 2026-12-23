@@ -36,6 +36,9 @@
 	],
 	"activationEvents": [],
 	"main": "./out/extension.js",
+	"scripts": {
+		"test": "node test/run-all.js"
+	},
 	"contributes": {
 		"viewsContainers": {
 			"activitybar": [
@@ -91,7 +94,7 @@
 			},
 			{
 				"command": "tufStriver.runSample",
-				"title": "TUF: Run Against Sample Cases",
+				"title": "TUF: Run Test Cases",
 				"icon": "$(play)"
 			},
 			{
@@ -124,7 +127,7 @@
 			},
 			{
 				"command": "tufStriver.openInBrowser",
-				"title": "TUF: Open in Browser to Submit",
+				"title": "TUF: Open in Browser with My Code (copies it; auto-pastes with the browser helper)",
 				"icon": "$(link-external)"
 			},
 			{
@@ -145,6 +148,50 @@
 				"command": "tufStriver.organizeFolder",
 				"title": "TUF: Organize Striver Workspace Folders",
 				"icon": "$(folder-library)"
+			},
+			{
+				"command": "tufStriver.toggleFavorite",
+				"title": "TUF: Toggle Favourite",
+				"icon": "$(star)"
+			},
+			{
+				"command": "tufStriver.addFavorite",
+				"title": "TUF: Add to Favourites",
+				"icon": "$(star-empty)"
+			},
+			{
+				"command": "tufStriver.removeFavorite",
+				"title": "TUF: Remove from Favourites",
+				"icon": "$(star-full)"
+			},
+			{
+				"command": "tufStriver.startSession",
+				"title": "TUF: Start Practice Session (time + target)",
+				"icon": "$(target)"
+			},
+			{
+				"command": "tufStriver.endSession",
+				"title": "TUF: End Practice Session"
+			},
+			{
+				"command": "tufStriver.sessionMenu",
+				"title": "TUF: Practice Session..."
+			},
+			{
+				"command": "tufStriver.timerMenu",
+				"title": "TUF: Problem Timer..."
+			},
+			{
+				"command": "tufStriver.toggleTimer",
+				"title": "TUF: Pause / Resume Problem Timer"
+			},
+			{
+				"command": "tufStriver.resetTimer",
+				"title": "TUF: Reset Problem Timer"
+			},
+			{
+				"command": "tufStriver.setupBrowserHelper",
+				"title": "TUF: Set Up Browser Auto-Paste"
 			}
 		],
 		"keybindings": [
@@ -191,18 +238,33 @@
 					"command": "tufStriver.refresh",
 					"when": "view == tufStriverProblems",
 					"group": "navigation@7"
+				},
+				{
+					"command": "tufStriver.startSession",
+					"when": "view == tufStriverProblems",
+					"group": "1_session@1"
 				}
 			],
 			"view/item/context": [
 				{
 					"command": "tufStriver.markSolved",
-					"when": "view == tufStriverProblems && viewItem == problem-unsolved",
+					"when": "view == tufStriverProblems && viewItem =~ /^problem-unsolved/",
 					"group": "inline@1"
 				},
 				{
 					"command": "tufStriver.markUnsolved",
-					"when": "view == tufStriverProblems && viewItem == problem-solved",
+					"when": "view == tufStriverProblems && viewItem =~ /^problem-solved/",
 					"group": "inline@1"
+				},
+				{
+					"command": "tufStriver.addFavorite",
+					"when": "view == tufStriverProblems && viewItem =~ /^problem-(un)?solved$/",
+					"group": "inline@2"
+				},
+				{
+					"command": "tufStriver.removeFavorite",
+					"when": "view == tufStriverProblems && viewItem =~ /^problem-.*-favorite$/",
+					"group": "inline@2"
 				},
 				{
 					"command": "tufStriver.submitToLeetCode",
@@ -221,13 +283,23 @@
 				},
 				{
 					"command": "tufStriver.markSolved",
-					"when": "view == tufStriverProblems && viewItem == problem-unsolved",
+					"when": "view == tufStriverProblems && viewItem =~ /^problem-unsolved/",
 					"group": "2_status@1"
 				},
 				{
 					"command": "tufStriver.markUnsolved",
-					"when": "view == tufStriverProblems && viewItem == problem-solved",
+					"when": "view == tufStriverProblems && viewItem =~ /^problem-solved/",
 					"group": "2_status@1"
+				},
+				{
+					"command": "tufStriver.addFavorite",
+					"when": "view == tufStriverProblems && viewItem =~ /^problem-(un)?solved$/",
+					"group": "3_favorite@1"
+				},
+				{
+					"command": "tufStriver.removeFavorite",
+					"when": "view == tufStriverProblems && viewItem =~ /^problem-.*-favorite$/",
+					"group": "3_favorite@1"
 				}
 			],
 			"editor/title": [
@@ -261,6 +333,20 @@
 					"when": "tufStriver.hasActiveProblem && tufStriver.activeSolved",
 					"group": "navigation@4"
 				}
+			],
+			"commandPalette": [
+				{
+					"command": "tufStriver.addFavorite",
+					"when": "false"
+				},
+				{
+					"command": "tufStriver.removeFavorite",
+					"when": "false"
+				},
+				{
+					"command": "tufStriver.toggleFavorite",
+					"when": "tufStriver.hasActiveProblem"
+				}
 			]
 		},
 		"configuration": {
@@ -292,6 +378,39 @@
 					"type": "boolean",
 					"default": true,
 					"description": "Automatically mark a problem as solved when all sample test cases with expected output pass."
+				},
+				"tufStriver.autoPasteInBrowser": {
+					"type": "boolean",
+					"default": true,
+					"description": "When opening a problem on LeetCode, GfG, takeUforward or Codeforces, send your code along in the link so the DSA Paste Helper browser extension can put it into the site's editor (run \"TUF: Set Up Browser Auto-Paste\" once). The code is always copied to the clipboard as well. Turn off to open the plain link."
+				},
+				"tufStriver.timer.enabled": {
+					"type": "boolean",
+					"default": true,
+					"description": "Show a per-problem timer in the status bar and the problem panel."
+				},
+				"tufStriver.timer.idleMinutes": {
+					"type": "number",
+					"default": 5,
+					"minimum": 1,
+					"description": "Pause the problem timer automatically after this many minutes without typing or switching editors."
+				},
+				"tufStriver.session.defaultMinutes": {
+					"type": "number",
+					"default": 60,
+					"minimum": 1,
+					"description": "Default length of a practice session, in minutes."
+				},
+				"tufStriver.session.defaultTarget": {
+					"type": "number",
+					"default": 10,
+					"minimum": 1,
+					"description": "Default number of problems to solve in a practice session."
+				},
+				"tufStriver.session.showStartButton": {
+					"type": "boolean",
+					"default": true,
+					"description": "Show a \"Start session\" button in the status bar when no practice session is running."
 				}
 			}
 		}

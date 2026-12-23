@@ -126,6 +126,36 @@ class ProgressStore {
     this.writeQueue = next.catch(() => {});
     return next;
   }
+
+  // Favourites live next to the statuses; files written before they existed simply have none.
+  async getAllFavorites() {
+    const store = await this.load();
+    return { ...(store.favorites || {}) };
+  }
+
+  async isFavorite(id) {
+    const store = await this.load();
+    return Boolean(store.favorites && store.favorites[id]);
+  }
+
+  /** Remembers where the problem was starred, because the same id can appear in several sheets. */
+  async setFavorite(problem, on) {
+    const store = await this.load();
+    const favorites = store.favorites && typeof store.favorites === "object" ? store.favorites : {};
+    if (on) {
+      favorites[problem.id] = {
+        title: problem.title,
+        sheetType: problem.sheetType || "",
+        stepNumber: problem.stepNumber || null,
+        subtopicNumber: problem.subtopicNumber || null,
+        addedAt: Date.now()
+      };
+    } else {
+      delete favorites[problem.id];
+    }
+    store.favorites = favorites;
+    await writeJsonAtomic(this.filePath, store);
+  }
 }
 
 module.exports = {

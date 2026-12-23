@@ -19,11 +19,38 @@ const {
 const {
   ensureSolutionFile,
   extractSubmissionCode,
-  detectLanguageFromPath
+  detectLanguageFromPath,
+  buildSolutionPath,
+  isWholeProgram,
+  LANGUAGE_EXT
 } = require("./solutionFiles");
-const { runSamples } = require("./codeRunner");
-const { ProblemTreeProvider } = require("./problemTreeProvider");
+const { runSamples, normalizeOutput } = require("./codeRunner");
+const { ProblemTreeProvider, primaryView } = require("./problemTreeProvider");
 const { ProblemPanel } = require("./problemPanel");
+const { argsToStdin } = require("./gfg/gfgApi");
+const { GFG_CASE_HINTS, gfgDefaultCases, gfgSanitizeCases, gfgCaseToSample } = require("./gfg/gfgCases");
+const { hasCode } = require("./gfg/gfgDriver");
+const { lcFormat, lcCasesView, lcSanitizeCases, lcDefaultCases, lcArgsToRaw, lcCaseToSample } = require("./leetcode/lcCases");
+const { runLeetCodeSamples } = require("./leetcode/lcRunner");
+const { createPracticeTracker } = require("./practice/practiceTracker");
+const browserHelper = require("./practice/browserHelper");
+
+const LABEL = "TUF";
+const CASES_KEY = "tufStriver.cases";
+const MAX_CASES = 30;
+const CODE_FILE = /\.(cpp|cc|cxx|java|py|js|c)$/i;
+const CASE_HINTS = {
+  rawLabel: "Input (stdin)",
+  rawPlaceholder: "What your program reads from standard input",
+  raw: "Sent to your program exactly as typed, so main() has to read it in this format."
+};
+const SITE_NAMES = {
+  leetcode: "LeetCode",
+  gfg: "GeeksforGeeks",
+  codeforces: "Codeforces",
+  takeuforward: "takeUforward",
+  cses: "CSES"
+};
 
 function getWorkspaceRoot() {
   const folders = vscode.workspace.workspaceFolders;
@@ -43,6 +70,84 @@ function getConfig() {
   };
 }
 
+async function fileExists(filePath) {
+  try {
+    await fs.access(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** GfG details know the function's arguments and the judge's input; the version says in which format. */
+function gfgVersion(details) {
+  return (details && details.platform === "gfg" && details.detailVersion) || undefined;
+}
+
+/** Labels and hints of the test-case block. */
+function casesView(details) {
+  if (lcFormat(details)) return lcCasesView(details);
+  if (!gfgVersion(details)) return { labels: null, hints: CASE_HINTS };
+  return { labels: details.inputFormat ? details.inputFormat.labels : null, hints: GFG_CASE_HINTS };
+}
+
+/** The statement's samples as editable cases, or one blank case when there are none. */
+function defaultCases(details) {
+  if (gfgVersion(details)) return gfgDefaultCases(details);
+  if (lcFormat(details)) return lcDefaultCases(details);
+  const samples = Array.isArray(details && details.samples) ? details.samples : [];
+  if (!samples.length) {
+    return [{ mode: "raw", args: [], raw: "", expected: "", custom: true }];
+  }
+  return samples.map((s) => ({
+    mode: "raw",
+    args: [],
+    raw: String((s && s.input) || ""),
+    expected: String((s && s.output) || ""),
+    custom: false
+  }));
+}
+
+function sanitizeCases(details, rawCases) {
+  if (!Array.isArray(rawCases)) return [];
+  if (gfgVersion(details)) return gfgSanitizeCases(details, rawCases.slice(0, MAX_CASES));
+  if (lcFormat(details)) return lcSanitizeCases(details, rawCases.slice(0, MAX_CASES));
+  return rawCases.slice(0, MAX_CASES).map((c) => ({
+    mode: "raw",
+    args: [],
+    raw: String((c && c.raw) || ""),
+    expected: String((c && c.expected) || ""),
+    custom: Boolean(c && c.custom)
+  }));
+}
+
+/** A case as the runner's sample. */
+function caseToSample(details, testCase) {
+  if (gfgVersion(details)) return gfgCaseToSample(details, testCase);
+  if (lcFormat(details)) return lcCaseToSample(testCase);
+  return { input: testCase.raw, output: testCase.expected };
+}
+
+/** codeRunner's report in the shape the test-case block shows. */
+function toPanelReport(report) {
+  return {
+    compileError: report.compiled ? "" : report.compileError || "Compilation failed",
+    results: (report.results || []).map((r) => ({
+      passed: r.passed,
+      ...(r.skipped ? { skipped: true } : {}),
+      timedOut: r.timedOut,
+      hasExpected: normalizeOutput(r.expected) !== "",
+      actualOutput: r.actual,
+      expectedOutput: r.expected,
+      errorOutput:
+        r.exitCode !== 0 && !r.timedOut
+          ? `Runtime error (exit code ${r.exitCode})${r.stderr ? `\n${r.stderr}` : ""}`
+          : r.stderr,
+      durationMs: r.durationMs
+    }))
+  };
+}
+
 function activate(context) {
   const storageDir = context.globalStorageUri.fsPath;
   const cacheStore = new CacheStore(storageDir);
@@ -51,6 +156,15 @@ function activate(context) {
 
   let activeProblem = null;
   const problemByFile = new Map();
+  const fileByProblem = new Map();
+
+  // 47 and 46: right after this extension's own status bar item (50).
+  const tracker = createPracticeTracker(context, {
+    configSection: "tufStriver",
+    commandPrefix: "tufStriver",
+    label: LABEL,
+    priority: 46
+  });
 
   const panel = new ProblemPanel({
     onRunSamples: async (problem) => {
@@ -82,10 +196,251 @@ function activate(context) {
     onMatchLeetCode: async (problem) => {
       await handleMatchPlatform(problem);
     },
-    onRunCustom: async (problem, customInput, customExpected) => {
-      await handleRunSample(problem, [{ input: customInput, output: customExpected }]);
+    onFindOnPlatform: async (problem, platform) => {
+      await handleMatchPlatform(problem, platform);
+    },
+    onOpenOnSite: async (problem, site) => {
+      const url = { leetcode: problem.leetcodeUrl, gfg: problem.gfgUrl, takeuforward: problem.tufUrl }[site];
+      if (url) await openWithCode(problem, url);
+    },
+    onToggleFavorite: async (problem) => {
+      await handleToggleFavorite(problem);
+    },
+    onToggleTimer: (problem) => {
+      // The panel can show another problem than the one being timed: the first click switches to it.
+      if (tracker.active && tracker.active.id === problem.id) {
+        tracker.togglePause();
+      } else {
+        tracker.setActiveProblem({ id: problem.id, title: problem.title });
+      }
+    },
+    onSessionMenu: async () => {
+      await vscode.commands.executeCommand("tufStriver.sessionMenu");
+    },
+    onSaveCases: async (problem, details, cases) => {
+      await saveCases(problem, details, cases);
+    },
+    onRunCases: async (problem, details, cases, indices) => {
+      await saveCases(problem, details, cases);
+      await handleRunSample(problem, indices);
+    },
+    onResetCases: async (problem, details) => {
+      await saveCases(problem, details, null);
+      panel.post(problem.id, {
+        type: "cases:set",
+        cases: defaultCases(details),
+        ...casesView(details)
+      });
+    },
+    onCasesToRaw: (problem, details, index, args) => {
+      const values = Array.isArray(args) ? args.map((v) => String(v ?? "")) : [];
+      const raw = lcFormat(details) ? lcArgsToRaw(values) : argsToStdin(values, details && details.inputFormat);
+      panel.post(problem.id, { type: "cases:rawValue", index, raw });
     }
   });
+
+  // ---- test cases, stored per problem --------------------------------------
+
+  /**
+   * Saved cases are a plain array, or { v, cases, other? } once a GfG statement was
+   * shown: `cases` belong to the GfG statement (v is the detail version they were
+   * edited against), `other` to any other statement of the same problem (a linked
+   * LeetCode problem, the offline placeholder). Each statement only reads and
+   * writes its own list, so switching between them loses nothing.
+   */
+  function readSavedCases(problem) {
+    const saved = (context.globalState.get(CASES_KEY) || {})[problem.id];
+    if (Array.isArray(saved)) return { plain: saved, isObject: false };
+    if (saved && typeof saved === "object") {
+      return {
+        v: saved.v,
+        gfg: Array.isArray(saved.cases) ? saved.cases : undefined,
+        plain: Array.isArray(saved.other) ? saved.other : undefined,
+        isObject: true
+      };
+    }
+    return { isObject: false };
+  }
+
+  function getCases(problem, details) {
+    const saved = readSavedCases(problem);
+    const version = gfgVersion(details);
+    if (!version) {
+      const cases = sanitizeCases(details, saved.plain);
+      return cases.length ? cases : defaultCases(details);
+    }
+    // A plain array here was stored before GfG statements had arguments.
+    const cases = sanitizeCases(details, saved.gfg || saved.plain);
+    if (!cases.length) return defaultCases(details);
+    if (saved.gfg && saved.v === version) return cases;
+    // Another version: the examples are the fresh ones again, the cases the user added are kept.
+    return [...defaultCases(details), ...cases.filter((c) => c.custom)].slice(0, MAX_CASES);
+  }
+
+  async function saveCases(problem, details, cases) {
+    const all = { ...(context.globalState.get(CASES_KEY) || {}) };
+    const saved = readSavedCases(problem);
+    const clean = sanitizeCases(details, cases);
+    const v = gfgVersion(details);
+    // Untouched examples are not stored, so a refreshed statement can still update them.
+    const edited = clean.length && JSON.stringify(clean) !== JSON.stringify(defaultCases(details)) ? clean : null;
+    let entry;
+    if (v) {
+      const other = saved.isObject ? saved.plain : undefined;
+      if (edited || other) entry = { v, cases: edited || [], ...(other ? { other } : {}) };
+    } else if (saved.gfg && saved.gfg.length) {
+      entry = { v: saved.v, cases: saved.gfg, ...(edited ? { other: edited } : {}) };
+    } else if (edited) {
+      entry = edited;
+    }
+    if (entry) all[problem.id] = entry;
+    else delete all[problem.id];
+    await context.globalState.update(CASES_KEY, all);
+  }
+
+  // ---- problem panel -------------------------------------------------------
+
+  async function showPanel(problem, details) {
+    const status = await progressStore.getStatus(problem.id);
+    const favorite = await progressStore.isFavorite(problem.id);
+    panel.show(problem, details, {
+      status,
+      favorite,
+      seconds: tracker.getSeconds(problem.id),
+      running: tracker.isRunning() && tracker.active.id === problem.id,
+      timerEnabled: tracker.timerEnabled,
+      cases: getCases(problem, details),
+      ...casesView(details)
+    });
+  }
+
+  function postTimerToPanel(snapshot) {
+    const shown = panel.currentProblem;
+    if (!shown) return;
+    const isActive = snapshot.activeId === shown.id;
+    panel.updateTimer({
+      seconds: isActive ? snapshot.seconds : tracker.getSeconds(shown.id),
+      running: isActive && snapshot.running,
+      timerEnabled: snapshot.timerEnabled
+    });
+  }
+
+  // A cross link must not change which site a problem's statement comes from.
+  function fetchDetails(problem, forceRefresh = false) {
+    return fetchProblemDetails(primaryView(problem), cacheStore, forceRefresh);
+  }
+
+  /** Stores a status and tells the tree, status bar, panel and running session about it. */
+  async function applyStatus(problem, status) {
+    await progressStore.setStatus(problem.id, status);
+    if (status === "solved") {
+      tracker.markSolved(problem.id, problem.title);
+    } else if (status === "unsolved") {
+      tracker.markUnsolved(problem.id);
+    }
+    await treeProvider.reloadStatuses();
+    treeProvider.refresh();
+    await updateStatusBar();
+    if (activeProblem && activeProblem.id === problem.id) {
+      await vscode.commands.executeCommand("setContext", "tufStriver.activeSolved", status === "solved");
+    }
+    panel.updateStatus(problem.id, status);
+  }
+
+  // ---- which file holds a problem's solution -------------------------------
+
+  function activeFileEditor() {
+    const editor = vscode.window.activeTextEditor;
+    return editor && editor.document.uri.scheme === "file" ? editor : null;
+  }
+
+  function fileKey(filePath) {
+    return path.resolve(filePath).toLowerCase();
+  }
+
+  function problemForFile(filePath) {
+    return problemByFile.get(fileKey(filePath)) || treeProvider.findProblemByFilePath(filePath);
+  }
+
+  function rememberFile(problem, filePath) {
+    problemByFile.set(fileKey(filePath), problem);
+    fileByProblem.set(problem.id, filePath);
+  }
+
+  function openDocumentFor(filePath) {
+    const editor = activeFileEditor();
+    if (editor && fileKey(editor.document.uri.fsPath) === fileKey(filePath)) {
+      return editor.document;
+    }
+    return (vscode.workspace.textDocuments || []).find(
+      (doc) => doc.uri.scheme === "file" && fileKey(doc.uri.fsPath) === fileKey(filePath)
+    );
+  }
+
+  /**
+   * The file to run or send for a problem. The active editor wins when it holds
+   * this problem (or is an unrelated code file while this problem is active);
+   * otherwise - e.g. when a panel button has the focus - the file opened last,
+   * then one that already exists on disk. Another problem's code is never used.
+   */
+  async function resolveSolutionFile(problem) {
+    const editor = activeFileEditor();
+    const activePath = editor ? editor.document.uri.fsPath : null;
+    if (!problem) return activePath;
+    if (activePath && CODE_FILE.test(activePath)) {
+      const owner = problemForFile(activePath);
+      if (owner ? owner.id === problem.id : activeProblem && activeProblem.id === problem.id) {
+        return activePath;
+      }
+    }
+    const remembered = fileByProblem.get(problem.id);
+    if (remembered && (await fileExists(remembered))) return remembered;
+    const root = getWorkspaceRoot();
+    if (!root) return null;
+    const cfg = getConfig();
+    const languages = [cfg.defaultLanguage, ...Object.keys(LANGUAGE_EXT).filter((l) => l !== cfg.defaultLanguage)];
+    for (const language of languages) {
+      const candidate = buildSolutionPath(root, cfg.workspaceStorageFolder, problem, language);
+      if (await fileExists(candidate)) return candidate;
+    }
+    return null;
+  }
+
+  // ---- opening a site with the code ----------------------------------------
+
+  /** Whether the site expects the whole file for this problem: GfG's starter code has its own main. */
+  async function siteWantsWholeFile(problem, url, language) {
+    const { platform, slug } = parseUrlInfo(url);
+    if (platform !== "gfg") return false;
+    const details = panel.isShowing(problem.id) ? panel.currentDetails : await cacheStore.getProblem(problem.id);
+    return Boolean(details && details.slug === slug) && isWholeProgram(details, language);
+  }
+
+  /** Copies the solution and opens `url`; the browser helper pastes it when it is set up. */
+  async function openWithCode(problem, url, { save = false, wholeFile = false } = {}) {
+    const filePath = await resolveSolutionFile(problem);
+    let code = null;
+    let language;
+    if (filePath) {
+      const doc = openDocumentFor(filePath);
+      if (doc && save) await doc.save();
+      const source = doc ? doc.getText() : await fs.readFile(filePath, "utf8");
+      language = detectLanguageFromPath(filePath);
+      const whole = wholeFile || (await siteWantsWholeFile(problem, url, language));
+      code = whole ? source : extractSubmissionCode(source, language);
+      // A program that is only a main (GfG has such problems) has nothing left once main is taken out.
+      if (!whole && !hasCode(code, language)) code = source;
+    }
+    await browserHelper.openOnSite(vscode, context, {
+      url,
+      code,
+      language,
+      siteName: SITE_NAMES[parseUrlInfo(url).platform] || "the problem page",
+      configSection: "tufStriver",
+      commandPrefix: "tufStriver",
+      label: LABEL
+    });
+  }
 
   const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);
   statusBarItem.command = "tufStriver.search";
@@ -144,11 +499,7 @@ function activate(context) {
     }
     const editor = vscode.window.activeTextEditor;
     if (editor) {
-      const key = path.resolve(editor.document.uri.fsPath).toLowerCase();
-      if (problemByFile.has(key)) {
-        return problemByFile.get(key);
-      }
-      const matched = treeProvider.findProblemByFilePath(editor.document.uri.fsPath);
+      const matched = problemForFile(editor.document.uri.fsPath);
       if (matched) {
         return matched;
       }
@@ -160,11 +511,14 @@ function activate(context) {
     if (!editor || editor.document.uri.scheme !== "file") {
       return;
     }
-    const key = path.resolve(editor.document.uri.fsPath).toLowerCase();
-    const matched =
-      problemByFile.get(key) ||
-      treeProvider.findProblemByFilePath(editor.document.uri.fsPath);
+    const filePath = editor.document.uri.fsPath;
+    const matched = problemForFile(filePath);
     if (matched) {
+      // Only a solution file moves the timer; notes, the panel or the terminal don't stop it.
+      if (CODE_FILE.test(filePath)) {
+        fileByProblem.set(matched.id, filePath);
+        tracker.setActiveProblem({ id: matched.id, title: matched.title });
+      }
       await setActiveContext(matched);
     } else {
       await vscode.commands.executeCommand(
@@ -189,6 +543,7 @@ function activate(context) {
     }
 
     await setActiveContext(problem);
+    tracker.setActiveProblem({ id: problem.id, title: problem.title });
 
     const cfg = getConfig();
     const details = await vscode.window.withProgress(
@@ -197,7 +552,7 @@ function activate(context) {
         title: `Loading ${problem.title}...`,
         cancellable: false
       },
-      async () => fetchProblemDetails(problem, cacheStore, forceRefresh)
+      async () => fetchDetails(problem, forceRefresh)
     );
 
     if (details && (details.platform === "leetcode" || details.platform === "codeforces")) {
@@ -217,87 +572,97 @@ function activate(context) {
       cfg.defaultLanguage
     );
 
-    problemByFile.set(path.resolve(filePath).toLowerCase(), problem);
+    rememberFile(problem, filePath);
 
     const doc = await vscode.workspace.openTextDocument(filePath);
     await vscode.window.showTextDocument(doc, vscode.ViewColumn.One);
 
-    const status = await progressStore.getStatus(problem.id);
-    panel.show(problem, details, status);
+    await showPanel(problem, details);
   }
 
-  async function handleRunSample(arg, customSamples = null) {
+  /** Runs the saved test cases - all of them, or only `onlyIndices` - and reports to the panel. */
+  async function handleRunSample(arg, onlyIndices = null) {
     const problem = resolveProblemFromContext(arg);
-    const editor = vscode.window.activeTextEditor;
-    if (!problem && !editor) {
+    if (!problem && !vscode.window.activeTextEditor) {
       vscode.window.showWarningMessage("Open a solution file or TUF Striver problem first.");
       return;
     }
 
-    const targetEditor =
-      editor && editor.document.uri.scheme === "file" ? editor : null;
-    if (!targetEditor) {
-      vscode.window.showWarningMessage("Focus your solution file editor to run samples.");
+    const filePath = await resolveSolutionFile(problem);
+    if (!filePath) {
+      const message = "Open this problem's solution file first, then run the test cases.";
+      vscode.window.showWarningMessage(`TUF Striver: ${message}`);
+      // The panel already shows "Running": give it an answer.
+      if (problem) panel.postRunResult(problem.id, { compileError: message, results: [] }, []);
       return;
     }
 
-    await targetEditor.document.save();
-    const filePath = targetEditor.document.uri.fsPath;
-    const language = detectLanguageFromPath(filePath);
-    const cfg = getConfig();
-
-    let details = null;
-    if (problem) {
-      details = await fetchProblemDetails(problem, cacheStore, false);
-    }
-    const samples = Array.isArray(customSamples)
-      ? customSamples
-      : ((details && details.samples) || []);
-
-    const report = await vscode.window.withProgress(
-      {
-        location: vscode.ProgressLocation.Notification,
-        title: `Running ${problem ? problem.title : path.basename(filePath)}...`,
-        cancellable: false
-      },
-      async () => runSamples(filePath, language, samples, cfg.compilerPaths)
-    );
-
-    const hasExpected = samples.some((s) => String(s && s.output ? s.output : "").trim() !== "");
-    const total = report.results.length;
-    const passed = report.results.filter((r) => r.passed).length;
-
-    if (problem) {
-      const currentStatus = await progressStore.getStatus(problem.id);
-      if (report.compiled && cfg.autoMarkSolved && hasExpected && total > 0 && passed === total) {
-        if (currentStatus !== "solved") {
-          await progressStore.setStatus(problem.id, "solved");
-          await treeProvider.reloadStatuses();
-          treeProvider.refresh();
-          await updateStatusBar();
-          if (activeProblem && activeProblem.id === problem.id) {
-            await vscode.commands.executeCommand("setContext", "tufStriver.activeSolved", true);
-          }
+    let indices = [];
+    let ranEverything = false;
+    let report;
+    try {
+      const doc = openDocumentFor(filePath);
+      if (doc) await doc.save();
+      const cfg = getConfig();
+      let samples = [];
+      let details = null;
+      if (problem) {
+        tracker.setActiveProblem({ id: problem.id, title: problem.title });
+        if (!panel.isShowing(problem.id)) {
+          await showPanel(problem, await fetchDetails(problem));
         }
-      } else if (currentStatus === "unsolved") {
-        await progressStore.setStatus(problem.id, "attempted");
-        await treeProvider.reloadStatuses();
-        treeProvider.refresh();
-        await updateStatusBar();
+        details = panel.currentDetails;
+        const cases = getCases(problem, details);
+        const all = cases.map((_, i) => i);
+        indices = Array.isArray(onlyIndices) ? all.filter((i) => onlyIndices.includes(i)) : all;
+        ranEverything = indices.length === cases.length;
+        samples = indices.map((i) => caseToSample(details, cases[i]));
+        panel.postRunning(problem.id, indices);
       }
-      const updatedStatus = await progressStore.getStatus(problem.id);
-      panel.show(problem, details, updatedStatus, report);
+      const run = lcFormat(details) ? runLeetCodeSamples : runSamples;
+      report = await vscode.window.withProgress(
+        {
+          location: vscode.ProgressLocation.Notification,
+          title: `Running ${problem ? problem.title : path.basename(filePath)}...`,
+          cancellable: false
+        },
+        async () => run(filePath, detectLanguageFromPath(filePath), samples, cfg.compilerPaths, details)
+      );
+    } catch (err) {
+      const message = `Could not run the test cases: ${err.message}`;
+      if (problem) panel.postRunResult(problem.id, { compileError: message, results: [] }, indices);
+      vscode.window.showErrorMessage(`TUF Striver: ${message}`);
+      return;
+    }
+
+    const shown = toPanelReport(report);
+    const total = shown.results.length;
+    const passed = shown.results.filter((r) => r.passed).length;
+    const checked = shown.results.filter((r) => r.hasExpected).length;
+
+    if (problem) {
+      panel.postRunResult(problem.id, shown, indices);
+      const currentStatus = await progressStore.getStatus(problem.id);
+      // Printing nothing matches an expected empty list; that is not proof enough to mark it solved.
+      const silent = shown.results.some((r) => r.hasExpected && !String(r.actualOutput || "").trim());
+      const solved = report.compiled && ranEverything && checked > 0 && passed === total && !silent;
+      if (solved && getConfig().autoMarkSolved) {
+        if (currentStatus !== "solved") await applyStatus(problem, "solved");
+      } else if (currentStatus === "unsolved") {
+        await applyStatus(problem, "attempted");
+      }
     }
 
     if (!report.compiled) {
       vscode.window.showErrorMessage("Compilation failed. Check the TUF Striver panel for details.");
-      return;
-    }
-
-    if (passed === total) {
-      vscode.window.showInformationMessage(`TUF Striver: ${passed}/${total} sample case(s) passed.`);
+    } else if (passed < total) {
+      vscode.window.showWarningMessage(`TUF Striver: ${passed}/${total} test case(s) passed.`);
+    } else if (checked > 0) {
+      vscode.window.showInformationMessage(`TUF Striver: ${passed}/${total} test case(s) passed.`);
     } else {
-      vscode.window.showWarningMessage(`TUF Striver: ${passed}/${total} sample case(s) passed.`);
+      vscode.window.showInformationMessage(
+        `TUF Striver: ran ${total} test case(s). Add an expected output to have them checked.`
+      );
     }
   }
 
@@ -308,24 +673,15 @@ function activate(context) {
       return;
     }
 
-    const editor = vscode.window.activeTextEditor;
-    if (editor && editor.document.uri.scheme === "file") {
-      const lang = detectLanguageFromPath(editor.document.uri.fsPath);
-      const submissionCode = extractSubmissionCode(editor.document.getText(), lang);
-      await vscode.env.clipboard.writeText(submissionCode);
-      vscode.window.showInformationMessage(
-        `Copied submission code for "${problem.title}" to clipboard. Opening browser...`
-      );
-    }
-
+    const target = primaryView(problem);
     const targetUrl =
-      problem.leetcodeUrl ||
-      problem.gfgUrl ||
-      problem.codeforcesUrl ||
-      problem.tufUrl ||
-      problem.url;
+      target.leetcodeUrl ||
+      target.gfgUrl ||
+      target.codeforcesUrl ||
+      target.tufUrl ||
+      target.url;
     if (targetUrl) {
-      await vscode.env.openExternal(vscode.Uri.parse(targetUrl));
+      await openWithCode(problem, targetUrl);
     }
   }
 
@@ -335,21 +691,21 @@ function activate(context) {
       vscode.window.showWarningMessage("Select a TUF Striver problem first.");
       return;
     }
-    await progressStore.setStatus(problem.id, status);
-    await treeProvider.reloadStatuses();
-    treeProvider.refresh();
-    await updateStatusBar();
-    if (activeProblem && activeProblem.id === problem.id) {
-      await vscode.commands.executeCommand(
-        "setContext",
-        "tufStriver.activeSolved",
-        status === "solved"
-      );
-    }
-    if (panel.currentProblem && panel.currentProblem.id === problem.id) {
-      panel.updateStatus(status);
-    }
+    await applyStatus(problem, status);
     vscode.window.showInformationMessage(`Marked "${problem.title}" as ${status}.`);
+  }
+
+  /** `force` true/false adds or removes the star; without it the star is flipped. */
+  async function handleToggleFavorite(arg, force) {
+    const problem = resolveProblemFromContext(arg);
+    if (!problem) {
+      vscode.window.showWarningMessage("Select or open a TUF Striver problem to change its favourite star.");
+      return;
+    }
+    const on = typeof force === "boolean" ? force : !(await progressStore.isFavorite(problem.id));
+    await progressStore.setFavorite(problem, on);
+    treeProvider.refresh();
+    panel.updateFavorite(problem.id, on);
   }
 
   async function handleSearch() {
@@ -486,9 +842,8 @@ function activate(context) {
     treeProvider.applyCustomMatch(problem.id, combined);
     Object.assign(problem, combined);
 
-    const details = await fetchProblemDetails(problem, cacheStore, true);
-    const status = await progressStore.getStatus(problem.id);
-    panel.show(problem, details, status);
+    const details = await fetchDetails(problem, true);
+    await showPanel(problem, details);
     vscode.window.showInformationMessage(`Linked "${problem.title}" on ${platform}.`);
     return combined;
   }
@@ -503,15 +858,7 @@ function activate(context) {
       const linked = await handleMatchPlatform(problem, "gfg");
       if (!linked || !linked.gfgUrl) return;
     }
-    const editor = vscode.window.activeTextEditor;
-    if (editor && editor.document.uri.scheme === "file") {
-      await editor.document.save();
-      const lang = detectLanguageFromPath(editor.document.uri.fsPath);
-      const code = extractSubmissionCode(editor.document.getText(), lang);
-      await vscode.env.clipboard.writeText(code);
-      vscode.window.showInformationMessage(`Copied clean submission code for "${problem.title}" — paste & submit on GeeksforGeeks.`);
-    }
-    await vscode.env.openExternal(vscode.Uri.parse(problem.gfgUrl));
+    await openWithCode(problem, problem.gfgUrl, { save: true });
   }
 
   async function handleSubmitToCodeforces(arg) {
@@ -524,16 +871,11 @@ function activate(context) {
       const linked = await handleMatchPlatform(problem, "codeforces");
       if (!linked || !linked.codeforcesUrl) return;
     }
-    const editor = vscode.window.activeTextEditor;
-    if (editor && editor.document.uri.scheme === "file") {
-      await editor.document.save();
-      await vscode.env.clipboard.writeText(editor.document.getText());
-      vscode.window.showInformationMessage(`Copied solution code for "${problem.title}" — paste & submit on Codeforces.`);
-    }
     const submitUrl = problem.contestId
       ? `https://codeforces.com/contest/${problem.contestId}/submit`
       : problem.codeforcesUrl;
-    await vscode.env.openExternal(vscode.Uri.parse(submitUrl));
+    // Codeforces takes a whole program, so main() and the includes go along.
+    await openWithCode(problem, submitUrl, { save: true, wholeFile: true });
   }
 
   async function handleSubmitToLeetCode(arg) {
@@ -545,11 +887,19 @@ function activate(context) {
     }
 
     let targetEditor = editor && editor.document.uri.scheme === "file" ? editor : null;
+    if (targetEditor && problem) {
+      // Called on a problem in the tree while another problem's file is open: submit this problem's file.
+      const ownFile = await resolveSolutionFile(problem);
+      if (ownFile && ownFile !== targetEditor.document.uri.fsPath) {
+        const doc = await vscode.workspace.openTextDocument(ownFile);
+        targetEditor = await vscode.window.showTextDocument(doc, vscode.ViewColumn.One);
+      }
+    }
     if (!targetEditor && problem) {
       const wsRoot = getWorkspaceRoot();
       if (wsRoot) {
         const cfg = getConfig();
-        const details = await fetchProblemDetails(problem, cacheStore, false);
+        const details = await fetchDetails(problem);
         const { filePath } = await ensureSolutionFile(
           wsRoot,
           cfg.workspaceStorageFolder,
@@ -557,7 +907,7 @@ function activate(context) {
           details,
           cfg.defaultLanguage
         );
-        problemByFile.set(path.resolve(filePath).toLowerCase(), problem);
+        rememberFile(problem, filePath);
         const doc = await vscode.workspace.openTextDocument(filePath);
         targetEditor = await vscode.window.showTextDocument(doc, vscode.ViewColumn.One);
       }
@@ -580,15 +930,25 @@ function activate(context) {
       return;
     }
 
+    if (/^[ \t]*(?:\/\/|#)[ \t]*\{[ \t]*Driver Code Starts/m.test(targetEditor.document.getText())) {
+      // A file made from GfG's template: LeetCode usually names the function and its arguments differently.
+      const go = await vscode.window.showWarningMessage(
+        "This solution file was created from the GeeksforGeeks template. LeetCode usually expects a different function name and arguments, so it may not compile there.",
+        { modal: true },
+        "Submit anyway"
+      );
+      if (go !== "Submit anyway") return;
+    }
+
     await targetEditor.document.save();
     const filePath = targetEditor.document.uri.fsPath;
     const lang = detectLanguageFromPath(filePath);
     const submissionCode = extractSubmissionCode(targetEditor.document.getText(), lang);
 
-    const details = problem ? await fetchProblemDetails(problem, cacheStore, false) : null;
+    const details = problem ? await fetchDetails(problem) : null;
     const questionId = (problem && problem.leetcodeQuestionId) || (details && details.questionId);
     if (!questionId) {
-      const refreshed = await fetchProblemDetails(problem, cacheStore, true);
+      const refreshed = await fetchDetails(problem, true);
       if (!refreshed.questionId) {
         vscode.window.showErrorMessage("Could not resolve LeetCode numeric questionId for submission.");
         return;
@@ -639,21 +999,14 @@ function activate(context) {
 
     if (problem) {
       if (result.accepted) {
-        await progressStore.setStatus(problem.id, "solved");
-        await treeProvider.reloadStatuses();
-        treeProvider.refresh();
-        await updateStatusBar();
-        if (activeProblem && activeProblem.id === problem.id) {
-          await vscode.commands.executeCommand("setContext", "tufStriver.activeSolved", true);
-        }
+        await applyStatus(problem, "solved");
       } else if ((await progressStore.getStatus(problem.id)) === "unsolved") {
-        await progressStore.setStatus(problem.id, "attempted");
-        await treeProvider.reloadStatuses();
-        treeProvider.refresh();
-        await updateStatusBar();
+        await applyStatus(problem, "attempted");
       }
-      const latestStatus = await progressStore.getStatus(problem.id);
-      panel.show(problem, details, latestStatus, null, result);
+      if (!panel.isShowing(problem.id)) {
+        await showPanel(problem, details);
+      }
+      panel.updateSubmission(problem.id, result);
     }
 
     if (result.accepted) {
@@ -742,7 +1095,6 @@ function activate(context) {
       if (!matched) continue;
 
       const lang = detectLanguageFromPath(fullPath);
-      const { buildSolutionPath } = require("./solutionFiles");
       const targetPath = buildSolutionPath(workspaceRoot, cfg.workspaceStorageFolder, matched, lang);
       if (path.resolve(targetPath) === path.resolve(fullPath)) continue;
 
@@ -783,6 +1135,11 @@ function activate(context) {
     vscode.commands.registerCommand("tufStriver.openInBrowser", (arg) => handleOpenInBrowser(arg)),
     vscode.commands.registerCommand("tufStriver.markSolved", (arg) => setProblemStatus(arg, "solved")),
     vscode.commands.registerCommand("tufStriver.markUnsolved", (arg) => setProblemStatus(arg, "unsolved")),
+    vscode.commands.registerCommand("tufStriver.toggleFavorite", (arg) => handleToggleFavorite(arg)),
+    vscode.commands.registerCommand("tufStriver.addFavorite", (arg) => handleToggleFavorite(arg, true)),
+    vscode.commands.registerCommand("tufStriver.removeFavorite", (arg) => handleToggleFavorite(arg, false)),
+    browserHelper.registerSetupCommand(vscode, context, "tufStriver", LABEL),
+    tracker.onDidTick((snapshot) => postTimerToPanel(snapshot)),
     vscode.commands.registerCommand("tufStriver.pickLanguage", () => handlePickLanguage()),
     vscode.commands.registerCommand("tufStriver.organizeFolder", () => handleOrganizeFolder())
   );

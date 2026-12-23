@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "DSA Paste Helper",
+  "version": "1.0.0",
+  "description": "Puts the solution sent from the DSA practice VS Code extensions into the code editor on LeetCode, GeeksforGeeks, takeUforward and Codeforces. It never submits, never reads the page and never uses the network.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/*",
+        "https://www.geeksforgeeks.org/*",
+        "https://takeuforward.org/*",
+        "https://codeforces.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
