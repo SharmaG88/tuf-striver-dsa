@@ -82,6 +82,48 @@ test("[win32-sim] other files: input as typed, CRLF output still compares equal"
   assert.strictEqual(result.passed, true);
 });
 
+/** Answers like the generated LeetCode program: "\\r\\n" line ends, one block per case from the given number on. */
+const lcAnswer = (answers) => (call) => {
+  if (isCompiler(call.command)) return {};
+  const delimiter = /"(##lc-[0-9a-f]+) case "/.exec(lcProgram)[1];
+  let stdout = "";
+  for (let i = Number(call.args[0]); i < answers.length; i += 1) {
+    stdout += `\n${delimiter} case ${i}\n`;
+    if (answers[i] === null) return { code: 0xc0000005, stdout: crlf(stdout), stderr: crlf(`\n${delimiter} case ${i}\nboom\n`) };
+    stdout += `\n${delimiter} result ${i}\n${answers[i]}\n\n${delimiter} end ${i} 1\n`;
+  }
+  return { stdout: crlf(stdout) };
+};
+let lcProgram = "";
+
+test("[win32-sim] LeetCode C++: the generated program is compiled in the temp folder; a crash continues with the next case", async () => {
+  const { runLeetCodeSamples } = out("leetcode/lcRunner.js");
+  const file = `${FOLDER}\\two-sum.cpp`;
+  sim.disk.write(file, crlf("class Solution {\npublic:\n    int f(vector<int>& nums) {\n        return 1;\n    }\n};\nint main()\n{\n}\n"));
+  sim.spawned.length = 0;
+  const answer = lcAnswer(["1", null, "3"]);
+  sim.onSpawn = (call) => {
+    if (isCompiler(call.command)) lcProgram = sim.disk.read(call.args[4]);
+    return answer(call);
+  };
+  const samples = ["[1]", "[2]", "[3]"].map((text) => ({ input: text, args: [text], output: text.slice(1, -1) }));
+  const { results } = await runLeetCodeSamples(file, "cpp", samples, {}, { platform: "leetcode" });
+  const [compile, first, second] = sim.spawned;
+  const exe = first.command;
+  const dir = exe.slice(0, -"\\solution.exe".length);
+  assert.ok(exe.startsWith(TEMP) && exe.endsWith("\\solution.exe"), exe);
+  assert.deepStrictEqual(compile.args, ["-std=gnu++17", "-O2", "-iquote", FOLDER, `${dir}\\generated.cpp`, "-o", exe]);
+  assert.ok(lcProgram.includes(`#line 1 "${file.replace(/\\/g, "\\\\")}"`), "backslashes are escaped");
+  assert.ok(!lcProgram.includes("\r") && !/^int main/m.test(lcProgram));
+  assert.deepStrictEqual([first.args, second.args, second.command], [["0"], ["2"], exe]);
+  for (const call of sim.spawned) {
+    assert.ok(!call.options.shell && !call.options.detached);
+    assert.ok(call.options.env.PATH.startsWith("C:\\msys64\\mingw64\\bin;"), "the program needs the compiler's DLLs");
+  }
+  assert.deepStrictEqual(results.map((r) => [r.passed, r.actual, r.exitCode]), [[true, "1", 0], [false, "", 0xc0000005], [true, "3", 0]]);
+  assert.strictEqual(results[1].stderr, "boom");
+});
+
 test("[win32-sim] GfG Java: compiled under the public class name in the temp folder, the driver class started", async () => {
   const details = await detailOf(PROBLEMS.scaledSum);
   const template = solvedTemplate(details, "java", "return a * b + a;");

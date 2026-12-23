@@ -62,7 +62,11 @@ function killProcessTree(child) {
   }
 }
 
-function runCommandWithInput(cmd, args, cwd, stdinText = "", timeoutMs = 10000, env = undefined) {
+/**
+ * `progress` = { marker, limit }: the time limit starts again whenever the program
+ * prints `marker` (at most `limit` times), for a program that runs several cases.
+ */
+function runCommandWithInput(cmd, args, cwd, stdinText = "", timeoutMs = 10000, env = undefined, progress = null) {
   return new Promise((resolve) => {
     const start = Date.now();
     let stdout = "";
@@ -94,18 +98,36 @@ function runCommandWithInput(cmd, args, cwd, stdinText = "", timeoutMs = 10000, 
       return;
     }
 
-    timer = setTimeout(() => {
+    const onTimeout = () => {
       timedOut = true;
       killProcessTree(child);
       // Don't wait for "close" forever: a grandchild may still hold the pipes open.
       graceTimer = setTimeout(() => finish(-1), 1500);
-    }, timeoutMs);
+    };
+    timer = setTimeout(onTimeout, timeoutMs);
+
+    let restartsLeft = progress ? progress.limit : 0;
+    let searchFrom = 0;
+    const restartTimerOnProgress = () => {
+      if (settled || timedOut || restartsLeft <= 0) return;
+      const at = stdout.indexOf(progress.marker, searchFrom);
+      if (at < 0) {
+        // The marker may be split between two chunks.
+        searchFrom = Math.max(searchFrom, stdout.length - progress.marker.length);
+        return;
+      }
+      searchFrom = stdout.lastIndexOf(progress.marker) + progress.marker.length;
+      restartsLeft -= 1;
+      clearTimeout(timer);
+      timer = setTimeout(onTimeout, timeoutMs);
+    };
 
     // Decode as a stream: a multi-byte character can be split between two chunks.
     child.stdout.setEncoding("utf8");
     child.stderr.setEncoding("utf8");
     child.stdout.on("data", (chunk) => {
       if (stdout.length < MAX_OUTPUT_CHARS) stdout += chunk;
+      if (progress) restartTimerOnProgress();
     });
     child.stderr.on("data", (chunk) => {
       if (stderr.length < MAX_OUTPUT_CHARS) stderr += chunk;
@@ -177,8 +199,11 @@ function normalizeOutput(text) {
     .trim();
 }
 
-/** `siteSource` is the text of a file built around GfG's driver, otherwise null. */
-async function compileAndPrepare(filePath, language, compilerPaths = {}, siteSource = null) {
+/**
+ * `siteSource` is the text of a file built around GfG's driver, otherwise null.
+ * `generatedCpp` is a C++ program made from the file, compiled in its place.
+ */
+async function compileAndPrepare(filePath, language, compilerPaths = {}, siteSource = null, generatedCpp = null) {
   const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "tuf-striver-"));
   const sourceDir = path.dirname(filePath);
 
@@ -188,9 +213,15 @@ async function compileAndPrepare(filePath, language, compilerPaths = {}, siteSou
     const env = envForCompiler(compiler);
     // gnu11, not c11: GfG's C drivers use POSIX calls such as getline. -lm goes after the source for the linker.
     const stdFlag = language === "cpp" ? "-std=gnu++17" : "-std=gnu11";
+    let sourceArgs = [filePath];
+    if (generatedCpp !== null) {
+      const generatedPath = path.join(tempDir, "generated.cpp");
+      await fs.writeFile(generatedPath, generatedCpp, "utf8");
+      sourceArgs = ["-iquote", sourceDir, generatedPath]; // #include "x.h" still means the file next to the solution
+    }
     const compileResult = await runCommandWithInput(
       compiler,
-      [stdFlag, "-O2", filePath, "-o", outBinary, ...(language === "c" ? ["-lm"] : [])],
+      [stdFlag, "-O2", ...sourceArgs, "-o", outBinary, ...(language === "c" ? ["-lm"] : [])],
       sourceDir,
       "",
       20000,
@@ -384,7 +415,9 @@ async function runSamples(filePath, language, samples = [], compilerPaths = {}, 
 }
 
 module.exports = {
+  compileAndPrepare,
   resolveCompiler,
+  runCommandWithInput,
   runSamples,
   normalizeOutput
 };

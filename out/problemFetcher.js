@@ -108,7 +108,7 @@ function normalizeLeetCodeSamples(exampleTestcaseList, contentHtml) {
   const rawList = Array.isArray(exampleTestcaseList) ? exampleTestcaseList : [];
   const outputs = [];
   if (contentHtml) {
-    const regex = /<strong>Output:<\/strong>\s*(?:<span[^>]*>)?([^<\n]+)/gi;
+    const regex = /<strong>Output:<\/strong>\s*(?:<(?:span|code)[^>]*>)?([^<\n]+)/gi;
     let m;
     while ((m = regex.exec(contentHtml)) !== null) {
       outputs.push(stripHtmlToText(m[1]).trim());
@@ -123,7 +123,17 @@ function normalizeLeetCodeSamples(exampleTestcaseList, contentHtml) {
   return examples;
 }
 
-async function fetchLeetCodeProblem(slug) {
+/** LeetCode's description of the method (name, params, return), a JSON string in its API; null when there is none. */
+function parseLeetCodeMetaData(text) {
+  try {
+    const meta = JSON.parse(text);
+    return meta && typeof meta === "object" && !Array.isArray(meta) ? meta : null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchLeetCodeProblem(slug, timeout = undefined) {
   const query = `
     query questionData($titleSlug: String!) {
       question(titleSlug: $titleSlug) {
@@ -134,6 +144,7 @@ async function fetchLeetCodeProblem(slug) {
         difficulty
         content
         exampleTestcaseList
+        metaData
         topicTags {
           name
           slug
@@ -154,6 +165,7 @@ async function fetchLeetCodeProblem(slug) {
     "https://leetcode.com/graphql",
     {
       method: "POST",
+      timeout,
       headers: {
         "Content-Type": "application/json",
         Referer: `https://leetcode.com/problems/${slug}/`
@@ -192,6 +204,7 @@ async function fetchLeetCodeProblem(slug) {
     statementHtml: q.content || "",
     statementText: stripHtmlToText(q.content || ""),
     samples: normalizeLeetCodeSamples(q.exampleTestcaseList, q.content),
+    metaData: parseLeetCodeMetaData(q.metaData),
     snippets,
     initialCode: null
   };
@@ -434,6 +447,11 @@ function isOutdatedGfgDetail(details) {
   return details.platform === "gfg" && details.detailVersion !== API_DETAIL_VERSION;
 }
 
+/** LeetCode details cached before `metaData` was fetched (it is null when the site has none). */
+function isOutdatedLeetCodeDetail(details) {
+  return details.platform === "leetcode" && details.metaData === undefined;
+}
+
 function escapeHtml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
@@ -660,6 +678,8 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
 
   // What to show when the site cannot be reached: the cached statement, never an empty one.
   let outdated = null;
+  // A cached statement that only lacks metaData is complete enough: a slow network must not hold it up.
+  let timeout;
   if (cacheStore) {
     const cached = await cacheStore.getProblem(effectiveProblem.id);
     if (cached && !cached.isFallback) {
@@ -667,7 +687,10 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
       // A problem that got a GfG link later (cross links) may still have its older statement cached.
       const otherThanGfgTarget = platform === "gfg" && Boolean(slug) && (cached.platform !== "gfg" || cached.slug !== slug);
       const current = (!targetSlug || cached.slug === targetSlug) && !otherThanGfgTarget;
-      if (current && !forceRefresh && !isOutdatedGfgDetail(cached)) return cached;
+      if (current && !forceRefresh) {
+        if (platform === "leetcode" && isOutdatedLeetCodeDetail(cached)) timeout = 4000;
+        else if (!isOutdatedGfgDetail(cached)) return cached;
+      }
       if (current || otherThanGfgTarget) outdated = cached;
     }
   }
@@ -675,7 +698,7 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
 
   try {
     if (platform === "leetcode" && slug) {
-      fetched = await fetchLeetCodeProblem(slug);
+      fetched = await fetchLeetCodeProblem(slug, timeout);
     } else if (platform === "gfg" && slug) {
       fetched = await fetchGfgProblem(slug);
     } else if (platform === "cses" && targetUrl) {
@@ -689,7 +712,7 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
     fetched = null;
   }
 
-  if (!fetched && effectiveProblem.gfgUrl && platform !== "gfg") {
+  if (!fetched && !outdated && effectiveProblem.gfgUrl && platform !== "gfg") {
     try {
       const gfgInfo = parseUrlInfo(effectiveProblem.gfgUrl);
       if (gfgInfo.slug) {
@@ -727,6 +750,7 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
               detailVersion: fetched.detailVersion
             }
           : {}),
+        ...(fetched.platform === "leetcode" ? { metaData: fetched.metaData } : {}),
         isFallback: false
       }
     : buildFallbackDetails(effectiveProblem);

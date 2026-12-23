@@ -7,6 +7,7 @@ const path = require("path");
 const { vscode } = require("../support/register");
 const { ROOT, tempDir, waitFor } = require("../support/harness");
 const fixtures = require("./fixtures");
+const LEETCODE = require("./fixtures/leetcode.json");
 
 const out = (file) => require(path.join(ROOT, "out", file));
 const gfgUrl = (fixture) => `https://www.geeksforgeeks.org/problems/${fixture.results.slug}/1`;
@@ -36,7 +37,7 @@ https.request = (url, _options, onResponse) => {
   return request;
 };
 
-/** Serves the fixtures as the practice API and one made-up LeetCode problem for every slug. */
+/** Serves the fixtures as the practice API, the recorded LeetCode problems, and a made-up one for every other slug. */
 function serve(problems = fixtures.PROBLEMS) {
   net.requests.length = 0;
   net.reply = (url, body) => {
@@ -44,6 +45,7 @@ function serve(problems = fixtures.PROBLEMS) {
     if (gfg) return Object.values(problems).find((p) => p.results.slug === decodeURIComponent(gfg[1])) || 404;
     if (url === "https://leetcode.com/graphql") {
       const slug = JSON.parse(body).variables.titleSlug;
+      if (LEETCODE[slug]) return LEETCODE[slug];
       return {
         data: {
           question: {
@@ -131,4 +133,4 @@ async function startExtension({ rows, crossLinks, cache, cases, config = {} }) {
   return app;
 }
 
-module.exports = { vscode, out, net, serve, gfgUrl, rowOf, detailOf, solvedTemplate, sheetFolder, startExtension, ...fixtures };
+module.exports = { LEETCODE, vscode, out, net, serve, gfgUrl, rowOf, detailOf, solvedTemplate, sheetFolder, startExtension, ...fixtures };

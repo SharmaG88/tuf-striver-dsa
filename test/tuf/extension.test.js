@@ -28,7 +28,9 @@ test("activation: no network, no messages, old files load", async () => {
   app = await startExtension({
     rows: [
       ...["scaledSum", "countBelow", "hiddenArgument", "noExamples", "wholeProgram", "singleRun"].map((name) => rowOf(PROBLEMS[name])),
-      { id: "add-two", title: "Add Two", difficulty: "Easy", leetcodeUrl: LC("add-two"), tufUrl: "https://takeuforward.org/add-two" }
+      { id: "add-two", title: "Add Two", difficulty: "Easy", leetcodeUrl: LC("add-two"), tufUrl: "https://takeuforward.org/add-two" },
+      { id: "two-sum", title: "Two Sum", difficulty: "Easy", leetcodeUrl: LC("two-sum") },
+      { id: "lru-cache", title: "LRU Cache", difficulty: "Medium", leetcodeUrl: LC("lru-cache") }
     ],
     crossLinks: { "add-two": { gfgUrl: gfgUrl(PROBLEMS.scaledSum) }, "count-below-limit": { leetcodeUrl: LC("count-below") } },
     cache: { problems: {}, customMatches: { "no-examples": { leetcodeUrl: "", gfgUrl: gfgUrl(PROBLEMS.noExamples) } } },
@@ -173,11 +175,11 @@ test("printing nothing for an expected empty list passes but does not mark the p
 // A LeetCode problem with a GfG cross link behaves as before
 // ---------------------------------------------------------------------------
 
-test("LeetCode: raw cases without labels, stored as a plain array, exact comparison", async () => {
+test("LeetCode: raw cases for a hand-written main, stored as a plain array, exact comparison", async () => {
   skipIfMissing("g++");
   await app.open("add-two");
   assert.ok(app.panel().webview.html.includes("LeetCode statement of add-two"));
-  assert.ok(app.panel().webview.html.includes('"labels":null') && app.panel().webview.html.includes('"raw":"4 4"'));
+  assert.ok(app.panel().webview.html.includes('"labels":["a","b"]') && app.panel().webview.html.includes('"raw":"4 4"'));
   assert.match(fs.readFileSync(app.activeFile(), "utf8"), /int t;\n {4}cin >> t;/);
   fs.writeFileSync(app.activeFile(), "#include <iostream>\nusing namespace std;\nclass Solution {};\nint main() { int a, b; cin >> a >> b; cout << a << ' ' << b << endl; }\n");
   const cases = [oldCase("1 2", "1 2"), oldCase("1 2", "[1,2]")];
@@ -185,7 +187,37 @@ test("LeetCode: raw cases without labels, stored as a plain array, exact compari
   assert.deepStrictEqual(report.results.map((r) => r.passed), [true, false]);
   assert.deepStrictEqual(app.savedCases()["add-two"], cases);
   const reset = await app.ask({ type: "cases:reset" }, "cases:set");
-  assert.deepStrictEqual([reset.labels, reset.cases], [null, [{ mode: "raw", args: [], raw: "1 2", expected: "[1,2]", custom: false }]]);
+  assert.deepStrictEqual([reset.labels, reset.cases], [["a", "b"], [{ mode: "raw", args: [], raw: "1 2", expected: "[1,2]", custom: false }]]);
+});
+
+test("LeetCode: the examples fill a box per argument and run by writing only the method", async () => {
+  skipIfMissing("g++");
+  await app.open("two-sum");
+  const { html } = app.panel().webview;
+  assert.ok(html.includes('"labels":["nums","target"]') && html.includes('"args":["[2,7,11,15]","9"]') && html.includes('"expected":"[0,1]"'));
+  assert.match(html, /This is C\+\+ only/);
+  const file = app.activeFile();
+  const template = fs.readFileSync(file, "utf8");
+  fs.writeFileSync(file, template.replace(/(int target\) \{)/, "$1 for (int i = 0;; i++) for (int j = 0; j < i; j++) if (nums[i] + nums[j] == target) return {j, i};"));
+  const { cases } = await app.ask({ type: "cases:reset" }, "cases:set");
+  const { report } = await app.ask({ type: "cases:run", cases, indices: [0, 1, 2] }, "cases:result");
+  assert.strictEqual(report.compileError, "");
+  assert.deepStrictEqual(report.results.map((r) => [r.passed, r.actualOutput]), [[true, "[0,1]"], [true, "[1,2]"], [true, "[0,1]"]]);
+  await waitFor(() => app.status("two-sum") === "solved", "solved");
+  assert.strictEqual(app.savedCases()["two-sum"], undefined, "untouched examples are not stored");
+
+  const mine = { mode: "args", args: ["[1,2]", "3"], raw: "", expected: "[9]", custom: true };
+  const mixed = await app.ask({ type: "cases:run", cases: [...cases, mine], indices: [3] }, "cases:result");
+  assert.deepStrictEqual([mixed.indices, mixed.report.results[0].passed, mixed.report.results[0].actualOutput], [[3], false, "[0,1]"]);
+  assert.deepStrictEqual(app.savedCases()["two-sum"], [...cases, mine]);
+  assert.deepStrictEqual(await app.ask({ type: "cases:toRaw", index: 0, args: ["[1,2]", "3"] }, "cases:rawValue"), { type: "cases:rawValue", index: 0, raw: "[1,2]\n3" });
+});
+
+test("LeetCode: a design problem shows why its cases need a main, and has no argument boxes", async () => {
+  await app.open("lru-cache");
+  const { html } = app.panel().webview;
+  assert.ok(html.includes('"labels":null') && html.includes('"mode":"raw"'));
+  assert.match(html, /cannot be run for this problem: it asks for a class with several methods/);
 });
 
 test("GfG cases of a problem are kept while another statement of it is shown and edited", async () => {

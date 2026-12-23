@@ -23,6 +23,7 @@ yet. It counts as a failure. When the bug is fixed, change it to `test(...)`.
 | `tuf/details` | GfG API response to problem detail, examples to judge input, the detail cache |
 | `tuf/templates` | new solution files, submission code, driver detection, output comparison |
 | `tuf/runner` | real compile and run in C++, C, Java, Python, JavaScript; other platforms' exact comparison |
+| `tuf/lcHarness` | LeetCode's argument format: signatures, values, the generated program, real runs of nine problems |
 | `tuf/search` | the bundled GfG catalogue and its ranking |
 | `tuf/sheets` | cross links and favourites in the store and the tree |
 | `tuf/panel` | panel HTML, escaping, CSP, its script under the fake DOM |
@@ -31,7 +32,8 @@ yet. It counts as a failure. When the bug is fixed, change it to `test(...)`.
 
 `run-all.js`, `shared/` and `support/` are the same files as in the GfG extension:
 the command prefix and settings section are read from `package.json`. Change them in
-both places. The problems in `tuf/fixtures/` are made up.
+both places. The GfG problems in `tuf/fixtures/` are made up; `leetcode.json` holds answers
+of LeetCode's public API with the statement text removed (the example outputs are kept).
 
 ## What is simulated
 

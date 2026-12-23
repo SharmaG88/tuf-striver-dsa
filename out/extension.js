@@ -30,6 +30,8 @@ const { ProblemPanel } = require("./problemPanel");
 const { argsToStdin } = require("./gfg/gfgApi");
 const { GFG_CASE_HINTS, gfgDefaultCases, gfgSanitizeCases, gfgCaseToSample } = require("./gfg/gfgCases");
 const { hasCode } = require("./gfg/gfgDriver");
+const { lcFormat, lcCasesView, lcSanitizeCases, lcDefaultCases, lcArgsToRaw, lcCaseToSample } = require("./leetcode/lcCases");
+const { runLeetCodeSamples } = require("./leetcode/lcRunner");
 const { createPracticeTracker } = require("./practice/practiceTracker");
 const browserHelper = require("./practice/browserHelper");
 
@@ -84,6 +86,7 @@ function gfgVersion(details) {
 
 /** Labels and hints of the test-case block. */
 function casesView(details) {
+  if (lcFormat(details)) return lcCasesView(details);
   if (!gfgVersion(details)) return { labels: null, hints: CASE_HINTS };
   return { labels: details.inputFormat ? details.inputFormat.labels : null, hints: GFG_CASE_HINTS };
 }
@@ -91,6 +94,7 @@ function casesView(details) {
 /** The statement's samples as editable cases, or one blank case when there are none. */
 function defaultCases(details) {
   if (gfgVersion(details)) return gfgDefaultCases(details);
+  if (lcFormat(details)) return lcDefaultCases(details);
   const samples = Array.isArray(details && details.samples) ? details.samples : [];
   if (!samples.length) {
     return [{ mode: "raw", args: [], raw: "", expected: "", custom: true }];
@@ -107,6 +111,7 @@ function defaultCases(details) {
 function sanitizeCases(details, rawCases) {
   if (!Array.isArray(rawCases)) return [];
   if (gfgVersion(details)) return gfgSanitizeCases(details, rawCases.slice(0, MAX_CASES));
+  if (lcFormat(details)) return lcSanitizeCases(details, rawCases.slice(0, MAX_CASES));
   return rawCases.slice(0, MAX_CASES).map((c) => ({
     mode: "raw",
     args: [],
@@ -114,6 +119,13 @@ function sanitizeCases(details, rawCases) {
     expected: String((c && c.expected) || ""),
     custom: Boolean(c && c.custom)
   }));
+}
+
+/** A case as the runner's sample. */
+function caseToSample(details, testCase) {
+  if (gfgVersion(details)) return gfgCaseToSample(details, testCase);
+  if (lcFormat(details)) return lcCaseToSample(testCase);
+  return { input: testCase.raw, output: testCase.expected };
 }
 
 /** codeRunner's report in the shape the test-case block shows. */
@@ -222,7 +234,7 @@ function activate(context) {
     },
     onCasesToRaw: (problem, details, index, args) => {
       const values = Array.isArray(args) ? args.map((v) => String(v ?? "")) : [];
-      const raw = argsToStdin(values, details && details.inputFormat);
+      const raw = lcFormat(details) ? lcArgsToRaw(values) : argsToStdin(values, details && details.inputFormat);
       panel.post(problem.id, { type: "cases:rawValue", index, raw });
     }
   });
@@ -592,18 +604,17 @@ function activate(context) {
         const all = cases.map((_, i) => i);
         indices = Array.isArray(onlyIndices) ? all.filter((i) => onlyIndices.includes(i)) : all;
         ranEverything = indices.length === cases.length;
-        samples = indices.map((i) =>
-          gfgVersion(details) ? gfgCaseToSample(details, cases[i]) : { input: cases[i].raw, output: cases[i].expected }
-        );
+        samples = indices.map((i) => caseToSample(details, cases[i]));
         panel.postRunning(problem.id, indices);
       }
+      const run = lcFormat(details) ? runLeetCodeSamples : runSamples;
       report = await vscode.window.withProgress(
         {
           location: vscode.ProgressLocation.Notification,
           title: `Running ${problem ? problem.title : path.basename(filePath)}...`,
           cancellable: false
         },
-        async () => runSamples(filePath, detectLanguageFromPath(filePath), samples, cfg.compilerPaths, details)
+        async () => run(filePath, detectLanguageFromPath(filePath), samples, cfg.compilerPaths, details)
       );
     } catch (err) {
       const message = `Could not run the test cases: ${err.message}`;

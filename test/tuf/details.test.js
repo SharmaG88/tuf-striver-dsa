@@ -135,7 +135,7 @@ test("an old cached GfG detail survives a failed fetch and is still upgraded lat
 test("cached details of other platforms are used as they are", async () => {
   serve();
   const other = {
-    lc: { id: "lc", platform: "leetcode", slug: "a-b", samples: [], isFallback: false },
+    lc: { id: "lc", platform: "leetcode", slug: "a-b", samples: [], metaData: null, isFallback: false },
     cf: { id: "cf", platform: "codeforces", slug: "4-A", samples: [], isFallback: false },
     cses: { id: "cses", platform: "cses", slug: "1068", samples: [], isFallback: false },
     blog: { id: "blog", platform: "takeuforward", slug: "", samples: [], isFallback: false }
@@ -181,4 +181,32 @@ test("LeetCode details carry none of the GfG fields", async () => {
   assert.strictEqual(detail.platform, "leetcode");
   assert.deepStrictEqual(detail.samples, [{ input: "1 2", output: "[1,2]" }]);
   for (const key of ["inputFormat", "multipleTestcase", "defaultCase", "languages", "detailVersion"]) assert.ok(!(key in detail), key);
+});
+
+test("LeetCode details carry the parsed metaData; Two Sum's outputs inside <code> are read", async () => {
+  serve();
+  const detail = await fetchProblemDetails({ id: "x", title: "X", leetcodeUrl: "https://leetcode.com/problems/two-sum/" }, null);
+  assert.strictEqual(detail.metaData.name, "twoSum");
+  assert.deepStrictEqual(detail.metaData.params.map((p) => p.name), ["nums", "target"]);
+  assert.deepStrictEqual(detail.samples[0], { input: "[2,7,11,15]\n9", output: "[0,1]" });
+});
+
+test("LeetCode details cached without metaData are upgraded once, and used as they are while offline", async () => {
+  const lcRow = { id: "ts", title: "Two Sum", leetcodeUrl: "https://leetcode.com/problems/two-sum/", gfgUrl: row.gfgUrl };
+  const old = { id: "ts", title: "Old", platform: "leetcode", slug: "two-sum", samples: [], snippets: {}, isFallback: false };
+  const store = storeWith({ ts: old });
+  serve();
+  const answer = net.reply;
+  for (const failure of [undefined, 503]) {
+    net.reply = (url, body) => (url.includes("leetcode") ? failure : answer(url, body));
+    assert.deepStrictEqual(await fetchProblemDetails(lcRow, store), old, "not replaced by the GfG statement either");
+  }
+  serve();
+  assert.strictEqual((await fetchProblemDetails(lcRow, store)).metaData.name, "twoSum");
+  await fetchProblemDetails(lcRow, store);
+  assert.strictEqual(net.requests.length, 1, "then the cache is used");
+  await fetchProblemDetails({ id: "none", title: "N", leetcodeUrl: "https://leetcode.com/problems/no-meta/" }, store);
+  net.requests.length = 0;
+  assert.strictEqual((await fetchProblemDetails({ id: "none", title: "N", leetcodeUrl: "https://leetcode.com/problems/no-meta/" }, store)).metaData, null);
+  assert.deepStrictEqual(net.requests, [], "a problem without metaData is not asked for again");
 });
