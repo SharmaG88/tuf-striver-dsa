@@ -175,6 +175,26 @@ test("nothing cached and no network: the fallback page, which is not cached", as
   assert.strictEqual(await store.getProblem(row.id), null);
 });
 
+test("a premium LeetCode link has no statement: the problem is read from its GfG link, and cached that way", async () => {
+  serve();
+  const serveAll = net.reply;
+  const premium = { data: { question: { questionId: "277", questionFrontendId: "277", title: "Find the Celebrity", titleSlug: "find-the-celebrity", difficulty: "Medium", content: null, exampleTestcaseList: [], topicTags: [], codeSnippets: null } } };
+  net.reply = (url, body) => (url === "https://leetcode.com/graphql" ? premium : serveAll(url, body));
+  const both = { ...row, leetcodeUrl: "https://leetcode.com/problems/find-the-celebrity/" };
+  const store = storeWith({});
+  const detail = await fetchProblemDetails(both, store);
+  assert.deepStrictEqual([detail.platform, detail.slug, detail.title], ["gfg", "scaled-sum-9001", "Scaled Sum"]);
+  assert.ok(detail.samples.length && detail.initialCode.cpp, "examples and starter code come with it");
+  assert.strictEqual(net.requests.length, 2);
+  assert.strictEqual((await fetchProblemDetails(both, new CacheStore(path.dirname(store.filePath)))).title, "Scaled Sum");
+  assert.strictEqual(net.requests.length, 2, "the second open reads the cache");
+  net.reply = () => undefined;
+  assert.strictEqual((await fetchProblemDetails(both, store, true)).title, "Scaled Sum", "a refresh without network keeps it");
+  // Without a GfG link there is nothing better to show than what LeetCode gave.
+  net.reply = () => premium;
+  assert.strictEqual((await fetchProblemDetails({ id: "only-lc", title: "X", leetcodeUrl: both.leetcodeUrl }, null)).platform, "leetcode");
+});
+
 test("LeetCode details carry none of the GfG fields", async () => {
   serve();
   const detail = await fetchProblemDetails({ id: "x", title: "X", leetcodeUrl: "https://leetcode.com/problems/x-y/" }, null);

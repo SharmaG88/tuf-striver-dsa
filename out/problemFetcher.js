@@ -686,6 +686,14 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
       const targetSlug = parseUrlInfo(effectiveProblem.leetcodeUrl || "").slug;
       // A problem that got a GfG link later (cross links) may still have its older statement cached.
       const otherThanGfgTarget = platform === "gfg" && Boolean(slug) && (cached.platform !== "gfg" || cached.slug !== slug);
+      // A premium LeetCode link has no statement to read: such a problem is served from its GfG link (see below).
+      const gfgSlugOfProblem = parseUrlInfo(effectiveProblem.gfgUrl || "").slug;
+      const servedFromGfg =
+        platform === "leetcode" && cached.insteadOfLeetCode === true && cached.platform === "gfg" && cached.slug === gfgSlugOfProblem;
+      if (servedFromGfg) {
+        if (!forceRefresh && !isOutdatedGfgDetail(cached)) return cached;
+        outdated = cached;
+      }
       const current = (!targetSlug || cached.slug === targetSlug) && !otherThanGfgTarget;
       if (current && !forceRefresh) {
         if (platform === "leetcode" && isOutdatedLeetCodeDetail(cached)) timeout = 4000;
@@ -710,6 +718,21 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
     }
   } catch {
     fetched = null;
+  }
+
+  // LeetCode answers for a premium problem, but without a statement, examples or code.
+  let insteadOfLeetCode = false;
+  if (fetched && fetched.platform === "leetcode" && !String(fetched.statementHtml || "").trim() && effectiveProblem.gfgUrl) {
+    try {
+      const gfgInfo = parseUrlInfo(effectiveProblem.gfgUrl);
+      const fromGfg = gfgInfo.slug ? await fetchGfgProblem(gfgInfo.slug) : null;
+      if (fromGfg) {
+        fetched = fromGfg;
+        insteadOfLeetCode = true;
+      }
+    } catch {
+      // GfG could not be read either: what LeetCode gave is still shown
+    }
   }
 
   if (!fetched && !outdated && effectiveProblem.gfgUrl && platform !== "gfg") {
@@ -751,6 +774,7 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
             }
           : {}),
         ...(fetched.platform === "leetcode" ? { metaData: fetched.metaData } : {}),
+        ...(insteadOfLeetCode ? { insteadOfLeetCode: true } : {}),
         isFallback: false
       }
     : buildFallbackDetails(effectiveProblem);
