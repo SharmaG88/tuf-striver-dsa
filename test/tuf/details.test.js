@@ -146,6 +146,28 @@ test("cached details of other platforms are used as they are", async () => {
   assert.deepStrictEqual(net.requests, []);
 });
 
+test("Refresh Statement without network keeps showing the cached statement", async () => {
+  serve();
+  const store = storeWith({});
+  const good = await fetchProblemDetails(row, store);
+  net.reply = () => undefined;
+  const refreshed = await fetchProblemDetails(row, store, true);
+  assert.strictEqual(refreshed.isFallback, false);
+  assert.deepStrictEqual(refreshed.inputFormat, good.inputFormat);
+});
+
+test("a statement cached from the TUF article is replaced once the problem has a GfG link", async () => {
+  const article = { id: row.id, platform: "takeuforward", slug: "", title: "From the article", samples: [], snippets: {}, isFallback: false };
+  const store = storeWith({ [row.id]: article });
+  const linked = { ...row, blogUrl: "https://takeuforward.org/x" };
+  net.reply = () => undefined;
+  assert.deepStrictEqual(await fetchProblemDetails(linked, store), article, "offline: the article is still better than nothing");
+  serve();
+  const fresh = await fetchProblemDetails(linked, store);
+  assert.deepStrictEqual([fresh.platform, fresh.title], ["gfg", "Scaled Sum"]);
+  assert.strictEqual((await store.getProblem(row.id)).platform, "gfg");
+});
+
 test("nothing cached and no network: the fallback page, which is not cached", async () => {
   net.reply = () => undefined;
   const store = storeWith({});

@@ -649,18 +649,6 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
     : null;
   const effectiveProblem = customMatch ? { ...problem, ...customMatch } : problem;
 
-  let outdated = null;
-  if (!forceRefresh && cacheStore) {
-    const cached = await cacheStore.getProblem(effectiveProblem.id);
-    if (cached && !cached.isFallback) {
-      const targetSlug = parseUrlInfo(effectiveProblem.leetcodeUrl || "").slug;
-      if (!targetSlug || cached.slug === targetSlug) {
-        if (!isOutdatedGfgDetail(cached)) return cached;
-        outdated = cached; // still good enough when the site cannot be reached
-      }
-    }
-  }
-
   const targetUrl =
     effectiveProblem.leetcodeUrl ||
     effectiveProblem.gfgUrl ||
@@ -669,6 +657,20 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
     effectiveProblem.url ||
     "";
   const { platform, slug } = parseUrlInfo(targetUrl);
+
+  // What to show when the site cannot be reached: the cached statement, never an empty one.
+  let outdated = null;
+  if (cacheStore) {
+    const cached = await cacheStore.getProblem(effectiveProblem.id);
+    if (cached && !cached.isFallback) {
+      const targetSlug = parseUrlInfo(effectiveProblem.leetcodeUrl || "").slug;
+      // A problem that got a GfG link later (cross links) may still have its older statement cached.
+      const otherThanGfgTarget = platform === "gfg" && Boolean(slug) && (cached.platform !== "gfg" || cached.slug !== slug);
+      const current = (!targetSlug || cached.slug === targetSlug) && !otherThanGfgTarget;
+      if (current && !forceRefresh && !isOutdatedGfgDetail(cached)) return cached;
+      if (current || otherThanGfgTarget) outdated = cached;
+    }
+  }
   let fetched = null;
 
   try {

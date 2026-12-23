@@ -188,6 +188,23 @@ test("LeetCode: raw cases without labels, stored as a plain array, exact compari
   assert.deepStrictEqual([reset.labels, reset.cases], [null, [{ mode: "raw", args: [], raw: "1 2", expected: "[1,2]", custom: false }]]);
 });
 
+test("GfG cases of a problem are kept while another statement of it is shown and edited", async () => {
+  // add-two shows LeetCode's statement; pretend its GfG statement was used before
+  const gfgCases = [own(["5", "5"], "30")];
+  await app.context.globalState.update("tufStriver.cases", { ...app.savedCases(), "add-two": { v: API_DETAIL_VERSION, cases: gfgCases } });
+  await app.open("add-two");
+  assert.ok(app.panel().webview.html.includes('"raw":"1 2"') && !app.panel().webview.html.includes('"args":["5","5"]'), "LeetCode's own examples are shown");
+  const typed = [oldCase("7 8", "15")];
+  app.panel().__receive({ type: "cases:save", cases: typed });
+  await waitFor(() => app.savedCases()["add-two"].other, "the save");
+  assert.deepStrictEqual(app.savedCases()["add-two"], { v: API_DETAIL_VERSION, cases: gfgCases, other: typed });
+  await app.ask({ type: "cases:reset" }, "cases:set");
+  assert.deepStrictEqual(app.savedCases()["add-two"], { v: API_DETAIL_VERSION, cases: gfgCases });
+  const all = { ...app.savedCases() };
+  delete all["add-two"];
+  await app.context.globalState.update("tufStriver.cases", all);
+});
+
 // ---------------------------------------------------------------------------
 // Open on the site
 // ---------------------------------------------------------------------------
@@ -227,6 +244,15 @@ test("each site gets its own link", async () => {
   }
 });
 
+test("a program that is only a main is sent whole when stripping would leave nothing", async () => {
+  const file = app.activeFile();
+  const before = fs.readFileSync(file, "utf8");
+  const program = "// Problem: Add Two\n#include <iostream>\nint main() { int a, b; std::cin >> a >> b; std::cout << a + b; }\n";
+  fs.writeFileSync(file, program);
+  assert.strictEqual(decode(await openOnSite("gfg")).code.trimEnd(), program.trimEnd());
+  fs.writeFileSync(file, before);
+});
+
 test("with the setting off the plain link is opened; the code is still copied", async () => {
   state.config["tufStriver.autoPasteInBrowser"] = false;
   state.clipboard = "";
@@ -244,6 +270,21 @@ test("Find on GfG searches the bundled list and links the chosen problem", async
   assert.match(app.problem("add-two").gfgUrl, /^https:\/\/www\.geeksforgeeks\.org\/problems\/[\w-]+\/1$/);
   await waitFor(() => app.panel().webview.html.includes("LeetCode statement of add-two"), "the LeetCode statement stays");
   assert.ok(net.requests.every((url) => !url.includes("search")));
+});
+
+test("Refresh Statement without network keeps the GfG statement and the saved arguments", async () => {
+  const id = rowOf(PROBLEMS.scaledSum).id;
+  const gfgCases = [...DEFAULTS, own(["5", "5"], "30")];
+  await app.context.globalState.update("tufStriver.cases", { ...app.savedCases(), [id]: { v: API_DETAIL_VERSION, cases: gfgCases } });
+  await app.open(PROBLEMS.scaledSum);
+  net.reply = () => undefined;
+  const posted = app.panel().posted.length;
+  app.panel().__receive({ type: "refreshStatement" });
+  await waitFor(() => app.panel().posted.length > posted || app.panel().webview.html.includes('"args":["5","5"]'), "the refreshed panel");
+  serve();
+  assert.ok(app.panel().webview.html.includes('"args":["5","5"]'), "the arguments are still shown");
+  assert.ok(!app.panel().webview.html.includes("Could not load"), "not the offline placeholder");
+  assert.deepStrictEqual(app.savedCases()[id], { v: API_DETAIL_VERSION, cases: gfgCases });
 });
 
 test("disposing the extension unregisters every command", () => {

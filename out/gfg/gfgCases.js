@@ -73,7 +73,7 @@ function gfgCaseToSample(details, testCase) {
   if (!blankIsInput && testCase.args.every((a) => a.trim() === "")) {
     return { input: "", output: testCase.expected, skipReason: UNFILLED };
   }
-  return { input: argsToStdin(testCase.args, format), output: testCase.expected };
+  return { input: argsToStdin(testCase.args, format), output: testCase.expected, judgeCase: true };
 }
 
 module.exports = { GFG_CASE_HINTS, gfgDefaultCases, gfgSanitizeCases, gfgCaseToSample };

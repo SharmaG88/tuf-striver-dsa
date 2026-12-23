@@ -149,6 +149,28 @@ test("a file with driver markers under another platform's detail is not treated 
   assert.deepStrictEqual([results[0].input, results[0].passed], ["1\n3\n4", true]);
 });
 
+test("c: a program that uses getline and the math library compiles", async () => {
+  skipIfMissing("gcc");
+  const source = "#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\nint main(void) { char *line = NULL; size_t cap = 0; getline(&line, &cap, stdin); double x = atof(line); printf(\"%.0f\\n\", pow(x, 2.0) + sqrt(x)); free(line); return 0; }\n";
+  assertAllPassed(await run("c", source, [{ input: "9", output: "84" }], LEETCODE), 1);
+});
+
+test("a hand-written main that reads the number of tests gets it for a case built from the argument boxes", async () => {
+  skipIfMissing("g++");
+  const details = await detailOf(PROBLEMS.scaledSum);
+  const source = "#include <iostream>\nusing namespace std;\nint main() { int t; cin >> t; while (t--) { long long a, b; cin >> a >> b; cout << a * b + a << endl; } }\n";
+  const { results } = await run("cpp", source, [{ input: "3\n4", output: "15", judgeCase: true }, { input: "1\n3\n4", output: "15" }], details);
+  assert.deepStrictEqual(results.map((r) => [r.input, r.passed]), [["1\n3\n4\n", true], ["1\n3\n4", true]], "typed input goes in as typed");
+});
+
+test("an empty last string argument is still a line of input", async () => {
+  skipIfMissing("python3");
+  const details = await detailOf(PROBLEMS.scaledSum);
+  const source = "a = input()\nb = input()\nprint(len(a) + len(b))\n";
+  const { results } = await run("python", source, [{ input: "abc\n", output: "3", judgeCase: true }], details);
+  assert.deepStrictEqual([results[0].input, results[0].passed, results[0].stderr], ["abc\n\n", true, ""]);
+});
+
 // ---------------------------------------------------------------------------
 // Processes
 // ---------------------------------------------------------------------------

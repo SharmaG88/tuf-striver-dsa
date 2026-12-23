@@ -186,10 +186,11 @@ async function compileAndPrepare(filePath, language, compilerPaths = {}, siteSou
     const compiler = await resolveCompiler(language, compilerPaths);
     const outBinary = path.join(tempDir, process.platform === "win32" ? "solution.exe" : "solution");
     const env = envForCompiler(compiler);
-    const stdFlag = language === "cpp" ? "-std=gnu++17" : "-std=c11";
+    // gnu11, not c11: GfG's C drivers use POSIX calls such as getline. -lm goes after the source for the linker.
+    const stdFlag = language === "cpp" ? "-std=gnu++17" : "-std=gnu11";
     const compileResult = await runCommandWithInput(
       compiler,
-      [stdFlag, "-O2", filePath, "-o", outBinary],
+      [stdFlag, "-O2", filePath, "-o", outBinary, ...(language === "c" ? ["-lm"] : [])],
       sourceDir,
       "",
       20000,
@@ -299,9 +300,12 @@ async function compileAndPrepare(filePath, language, compilerPaths = {}, siteSou
  */
 async function runSamples(filePath, language, samples = [], compilerPaths = {}, details = null) {
   let siteSource = null;
+  let ownMainReadsCount = false;
   if (details && details.platform === "gfg") {
     const source = await fs.readFile(filePath, "utf8");
     if (hasSiteDriver(source, language, details)) siteSource = source;
+    // A hand-written main (the template of earlier versions has one) that reads the number of tests.
+    else ownMainReadsCount = needsTestCount(source, language, details);
   }
   const testCount = siteSource !== null && needsTestCount(siteSource, language, details) ? "1\n" : "";
 
@@ -342,22 +346,26 @@ async function runSamples(filePath, language, samples = [], compilerPaths = {}, 
         continue;
       }
       let input = String(sample.input || "");
+      // `judgeCase`: the input was built from the argument boxes and is one test case in the judge's
+      // format. It is sent as built (an empty last string argument is a line of its own); typed
+      // input loses its trailing blank lines.
+      const oneCase = sample.judgeCase ? input.replace(/\r\n/g, "\n") : input.replace(/\r\n/g, "\n").replace(/\s+$/, "");
+      const judged = siteSource !== null || Boolean(sample.judgeCase && details && details.platform === "gfg");
       if (siteSource !== null) {
-        input = `${testCount}${input.replace(/\r\n/g, "\n").replace(/\s+$/, "")}\n`;
+        input = `${testCount}${oneCase}\n`;
+      } else if (judged) {
+        input = `${ownMainReadsCount ? "1\n" : ""}${oneCase}\n`;
       }
       const run = await runCommandWithInput(prep.runCmd, prep.runArgs, prep.runCwd, input, 10000, prep.runEnv);
       const expectedNorm = normalizeOutput(expected);
-      const matches =
-        siteSource !== null
-          ? outputsMatch(run.stdout, expected)
-          : normalizeOutput(run.stdout) === expectedNorm;
+      const matches = judged ? outputsMatch(run.stdout, expected) : normalizeOutput(run.stdout) === expectedNorm;
       const passed = !run.timedOut && run.exitCode === 0 && (expectedNorm === "" || matches);
 
       results.push({
         index: i + 1,
         input,
         expected,
-        actual: siteSource !== null ? cleanProgramOutput(run.stdout) : run.stdout,
+        actual: judged ? cleanProgramOutput(run.stdout) : run.stdout,
         stderr: run.stderr,
         exitCode: run.exitCode,
         timedOut: run.timedOut,

@@ -29,6 +29,7 @@ const { ProblemTreeProvider, primaryView } = require("./problemTreeProvider");
 const { ProblemPanel } = require("./problemPanel");
 const { argsToStdin } = require("./gfg/gfgApi");
 const { GFG_CASE_HINTS, gfgDefaultCases, gfgSanitizeCases, gfgCaseToSample } = require("./gfg/gfgCases");
+const { hasCode } = require("./gfg/gfgDriver");
 const { createPracticeTracker } = require("./practice/practiceTracker");
 const browserHelper = require("./practice/browserHelper");
 
@@ -229,29 +230,59 @@ function activate(context) {
   // ---- test cases, stored per problem --------------------------------------
 
   /**
-   * Saved cases are a plain array, or { v, cases } for GfG problems, v being the
-   * detail version they were edited against. When that is not the version at hand,
-   * the examples are the fresh ones again and the cases the user added are kept.
+   * Saved cases are a plain array, or { v, cases, other? } once a GfG statement was
+   * shown: `cases` belong to the GfG statement (v is the detail version they were
+   * edited against), `other` to any other statement of the same problem (a linked
+   * LeetCode problem, the offline placeholder). Each statement only reads and
+   * writes its own list, so switching between them loses nothing.
    */
-  function getCases(problem, details) {
+  function readSavedCases(problem) {
     const saved = (context.globalState.get(CASES_KEY) || {})[problem.id];
-    const { v, cases: list } = Array.isArray(saved) ? { cases: saved } : saved || {};
-    const cases = sanitizeCases(details, list);
+    if (Array.isArray(saved)) return { plain: saved, isObject: false };
+    if (saved && typeof saved === "object") {
+      return {
+        v: saved.v,
+        gfg: Array.isArray(saved.cases) ? saved.cases : undefined,
+        plain: Array.isArray(saved.other) ? saved.other : undefined,
+        isObject: true
+      };
+    }
+    return { isObject: false };
+  }
+
+  function getCases(problem, details) {
+    const saved = readSavedCases(problem);
+    const version = gfgVersion(details);
+    if (!version) {
+      const cases = sanitizeCases(details, saved.plain);
+      return cases.length ? cases : defaultCases(details);
+    }
+    // A plain array here was stored before GfG statements had arguments.
+    const cases = sanitizeCases(details, saved.gfg || saved.plain);
     if (!cases.length) return defaultCases(details);
-    if (v === gfgVersion(details)) return cases;
+    if (saved.gfg && saved.v === version) return cases;
+    // Another version: the examples are the fresh ones again, the cases the user added are kept.
     return [...defaultCases(details), ...cases.filter((c) => c.custom)].slice(0, MAX_CASES);
   }
 
   async function saveCases(problem, details, cases) {
     const all = { ...(context.globalState.get(CASES_KEY) || {}) };
+    const saved = readSavedCases(problem);
     const clean = sanitizeCases(details, cases);
     const v = gfgVersion(details);
     // Untouched examples are not stored, so a refreshed statement can still update them.
-    if (clean.length && JSON.stringify(clean) !== JSON.stringify(defaultCases(details))) {
-      all[problem.id] = v ? { v, cases: clean } : clean;
-    } else {
-      delete all[problem.id];
+    const edited = clean.length && JSON.stringify(clean) !== JSON.stringify(defaultCases(details)) ? clean : null;
+    let entry;
+    if (v) {
+      const other = saved.isObject ? saved.plain : undefined;
+      if (edited || other) entry = { v, cases: edited || [], ...(other ? { other } : {}) };
+    } else if (saved.gfg && saved.gfg.length) {
+      entry = { v: saved.v, cases: saved.gfg, ...(edited ? { other: edited } : {}) };
+    } else if (edited) {
+      entry = edited;
     }
+    if (entry) all[problem.id] = entry;
+    else delete all[problem.id];
     await context.globalState.update(CASES_KEY, all);
   }
 
@@ -381,6 +412,8 @@ function activate(context) {
       language = detectLanguageFromPath(filePath);
       const whole = wholeFile || (await siteWantsWholeFile(problem, url, language));
       code = whole ? source : extractSubmissionCode(source, language);
+      // A program that is only a main (GfG has such problems) has nothing left once main is taken out.
+      if (!whole && !hasCode(code, language)) code = source;
     }
     await browserHelper.openOnSite(vscode, context, {
       url,
@@ -831,6 +864,14 @@ function activate(context) {
     }
 
     let targetEditor = editor && editor.document.uri.scheme === "file" ? editor : null;
+    if (targetEditor && problem) {
+      // Called on a problem in the tree while another problem's file is open: submit this problem's file.
+      const ownFile = await resolveSolutionFile(problem);
+      if (ownFile && ownFile !== targetEditor.document.uri.fsPath) {
+        const doc = await vscode.workspace.openTextDocument(ownFile);
+        targetEditor = await vscode.window.showTextDocument(doc, vscode.ViewColumn.One);
+      }
+    }
     if (!targetEditor && problem) {
       const wsRoot = getWorkspaceRoot();
       if (wsRoot) {
@@ -864,6 +905,16 @@ function activate(context) {
     if (parsedUrl.platform !== "leetcode" || !parsedUrl.slug) {
       vscode.window.showWarningMessage("No LeetCode problem linked yet. Run 'TUF: Find / Link LeetCode Match' first.");
       return;
+    }
+
+    if (/^[ \t]*(?:\/\/|#)[ \t]*\{[ \t]*Driver Code Starts/m.test(targetEditor.document.getText())) {
+      // A file made from GfG's template: LeetCode usually names the function and its arguments differently.
+      const go = await vscode.window.showWarningMessage(
+        "This solution file was created from the GeeksforGeeks template. LeetCode usually expects a different function name and arguments, so it may not compile there.",
+        { modal: true },
+        "Submit anyway"
+      );
+      if (go !== "Submit anyway") return;
     }
 
     await targetEditor.document.save();
