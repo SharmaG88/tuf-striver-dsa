@@ -101,7 +101,12 @@ test("the star and the solved badge follow the state messages", () => {
   assert.strictEqual(page.$("#statusBadge").textContent, "ATTEMPTED", "the other half is unchanged");
   page.send({ type: "state", status: "solved" });
   assert.strictEqual(page.$("#statusBadge").textContent, "SOLVED");
-  assert.strictEqual(page.$("#solvedBtn").textContent, "Mark Unsolved");
+  assert.strictEqual(page.$("#statusBadge").className, "badge solved");
+  assert.deepStrictEqual([page.$("#solveBtn").disabled, page.$("#unsolveBtn").disabled], [true, false]);
+  page.send({ type: "state", status: "unsolved" });
+  assert.strictEqual(page.$("#statusBadge").className, "badge unsolved");
+  assert.deepStrictEqual([page.$("#solveBtn").disabled, page.$("#unsolveBtn").disabled], [false, true]);
+  assert.strictEqual(page.$("#solveBtn").textContent, "Mark as Solved");
 });
 
 test("the timer badge ticks, shows a pause, and is hidden when the timer is off", () => {

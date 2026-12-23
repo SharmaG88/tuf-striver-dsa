@@ -15,9 +15,15 @@ async function readJsonSafe(filePath, fallback) {
 
 async function writeJsonAtomic(filePath, data) {
   await fs.mkdir(path.dirname(filePath), { recursive: true });
+  const payload = JSON.stringify(data, null, 2);
   const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
-  await fs.writeFile(tmpPath, JSON.stringify(data, null, 2), "utf8");
-  await fs.rename(tmpPath, filePath);
+  try {
+    await fs.writeFile(tmpPath, payload, "utf8");
+    await fs.rename(tmpPath, filePath);
+  } catch {
+    await fs.writeFile(filePath, payload, "utf8");
+    await fs.unlink(tmpPath).catch(() => {});
+  }
 }
 
 class CacheStore {
@@ -83,6 +89,7 @@ class ProgressStore {
   constructor(storageDir) {
     this.filePath = path.join(storageDir, "tuf-striver-progress.json");
     this.data = null;
+    this.writeQueue = Promise.resolve();
   }
 
   async load() {
@@ -105,14 +112,19 @@ class ProgressStore {
     return { ...store.statuses };
   }
 
-  async setStatus(id, status) {
-    const store = await this.load();
-    if (!status || status === "unsolved") {
-      delete store.statuses[id];
-    } else {
-      store.statuses[id] = status;
-    }
-    await writeJsonAtomic(this.filePath, store);
+  setStatus(id, status) {
+    const run = async () => {
+      const store = await this.load();
+      if (!status || status === "unsolved") {
+        delete store.statuses[id];
+      } else {
+        store.statuses[id] = status;
+      }
+      await writeJsonAtomic(this.filePath, store);
+    };
+    const next = this.writeQueue.then(run, run);
+    this.writeQueue = next.catch(() => {});
+    return next;
   }
 
   // Favourites live next to the statuses; files written before they existed simply have none.

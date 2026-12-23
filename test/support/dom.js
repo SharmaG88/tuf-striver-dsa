@@ -49,6 +49,10 @@ class Element {
   get disabled() {
     return this.attributes.has("disabled");
   }
+  set disabled(value) {
+    if (value) this.attributes.set("disabled", "");
+    else this.attributes.delete("disabled");
+  }
   get textContent() {
     return this.childNodes.map((node) => node.textContent).join("");
   }

@@ -96,11 +96,27 @@ test("the tree lists favourites in the order they were starred and marks the row
   assert.deepStrictEqual(items.map((item) => item.problem), [b, a]);
   assert.strictEqual(items[0].command.command, "tufStriver.openProblem");
   const inSheet = tree.makeProblemNode(a, 1);
-  assert.strictEqual(inSheet.contextValue, "problemFavorite");
+  assert.strictEqual(inSheet.contextValue, "problem-unsolved-favorite");
   assert.match(inSheet.description, /^★ /);
   await store.setFavorite(a, false);
   await tree.reloadStatuses();
-  assert.strictEqual(tree.makeProblemNode(a, 1).contextValue, "problem");
+  assert.strictEqual(tree.makeProblemNode(a, 1).contextValue, "problem-unsolved");
+  // The menus tell the four kinds of row apart by these names.
+  const when = (command, group) =>
+    new RegExp(require(path.join(ROOT, "package.json")).contributes.menus["view/item/context"].find((m) => m.command === command && m.group.startsWith(group)).when.match(/viewItem =~ \/(.+)\/$/)[1]);
+  const kinds = ["problem-unsolved", "problem-solved", "problem-unsolved-favorite", "problem-solved-favorite"];
+  const shownOn = (command) => kinds.filter((row) => when(command, "inline").test(row));
+  assert.deepStrictEqual(shownOn("tufStriver.markSolved"), ["problem-unsolved", "problem-unsolved-favorite"]);
+  assert.deepStrictEqual(shownOn("tufStriver.markUnsolved"), ["problem-solved", "problem-solved-favorite"]);
+  assert.deepStrictEqual(shownOn("tufStriver.addFavorite"), ["problem-unsolved", "problem-solved"]);
+  assert.deepStrictEqual(shownOn("tufStriver.removeFavorite"), ["problem-unsolved-favorite", "problem-solved-favorite"]);
+  await store.setStatus(a.id, "solved");
+  await store.setFavorite(a, true);
+  await tree.reloadStatuses();
+  assert.strictEqual(tree.makeProblemNode(a, 1).contextValue, "problem-solved-favorite");
+  await store.setStatus(a.id, "unsolved");
+  await store.setFavorite(a, false);
+  await tree.reloadStatuses();
 });
 
 test("a problem in two sheets is shown from the sheet it was starred in", async () => {

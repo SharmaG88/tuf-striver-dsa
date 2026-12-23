@@ -344,6 +344,9 @@ class ProblemPanel {
     .badge.hard { background: #5a1d1d; color: #ff9c9c; }
     .badge.pass { background: #1e4620; color: #8ff596; }
     .badge.fail { background: #5a1d1d; color: #ff9c9c; }
+    .badge.solved { background: #1e4620; color: #8ff596; }
+    .badge.attempted { background: #4f3509; color: #ffcf6e; }
+    .badge.unsolved { background: rgba(127,127,127,0.22); color: var(--vscode-editor-foreground); }
     .actions {
       display: flex;
       flex-wrap: wrap;
@@ -360,16 +363,30 @@ class ProblemPanel {
       font-size: 0.85rem;
       font-weight: 600;
     }
-    button:hover {
+    button:hover:not(:disabled) {
       background: var(--vscode-button-hoverBackground);
     }
     button:disabled {
-      opacity: 0.55;
-      cursor: default;
+      opacity: 0.45;
+      cursor: not-allowed;
     }
     button.secondary {
       background: var(--vscode-button-secondaryBackground);
       color: var(--vscode-button-secondaryForeground);
+    }
+    button.solve-btn {
+      background: #1f6f3c;
+      color: #ffffff;
+    }
+    button.solve-btn:hover:not(:disabled) {
+      background: #258648;
+    }
+    button.unsolve-btn {
+      background: #6e3b1e;
+      color: #ffffff;
+    }
+    button.unsolve-btn:hover:not(:disabled) {
+      background: #874925;
     }
     .statement {
       margin: 14px 0;
@@ -445,7 +462,8 @@ class ProblemPanel {
     <button data-send="submitCodeforces">${p.codeforcesUrl ? "Submit to Codeforces" : "Match &amp; Submit on CF"}</button>
     <button class="secondary" data-send="matchLeetCode">Link LC / GfG / CF</button>
     <button class="secondary" data-send="openInBrowser">Copy &amp; Open in Browser</button>
-    <button class="secondary" id="solvedBtn"></button>
+    <button class="solve-btn" id="solveBtn" data-send="markSolved"></button>
+    <button class="unsolve-btn" id="unsolveBtn" data-send="markUnsolved">Mark as Unsolved</button>
     <button class="secondary" data-send="refreshStatement">Refresh Statement</button>
     <button class="secondary" data-send="sessionMenu" title="Timed practice session: N problems in M minutes">Session</button>
   </div>
@@ -480,9 +498,10 @@ class ProblemPanel {
     function paint() {
       const solved = view.status === 'solved';
       byId('statusBadge').textContent = String(view.status).toUpperCase();
-      byId('statusBadge').className = 'badge' + (solved ? ' pass' : '');
-      byId('solvedBtn').textContent = solved ? 'Mark Unsolved' : 'Mark Solved';
-      byId('solvedBtn').dataset.send = solved ? 'markUnsolved' : 'markSolved';
+      byId('statusBadge').className = 'badge ' + (['solved', 'attempted'].includes(view.status) ? view.status : 'unsolved');
+      byId('solveBtn').textContent = solved ? 'Solved ✓' : 'Mark as Solved';
+      byId('solveBtn').disabled = solved;
+      byId('unsolveBtn').disabled = view.status === 'unsolved';
       byId('starBtn').textContent = view.favorite ? '★' : '☆';
       byId('starBtn').className = 'star' + (view.favorite ? ' on' : '');
       byId('starBtn').title = view.favorite ? 'Remove from favourites' : 'Add to favourites';

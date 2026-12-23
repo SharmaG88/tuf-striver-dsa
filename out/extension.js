@@ -338,8 +338,12 @@ function activate(context) {
     } else if (status === "unsolved") {
       tracker.markUnsolved(problem.id);
     }
+    await treeProvider.reloadStatuses();
     treeProvider.refresh();
     await updateStatusBar();
+    if (activeProblem && activeProblem.id === problem.id) {
+      await vscode.commands.executeCommand("setContext", "tufStriver.activeSolved", status === "solved");
+    }
     panel.updateStatus(problem.id, status);
   }
 
@@ -476,13 +480,21 @@ function activate(context) {
       "tufStriver.hasActiveProblem",
       Boolean(activeProblem)
     );
+    const isSolved = activeProblem
+      ? (await progressStore.getStatus(activeProblem.id)) === "solved"
+      : false;
+    await vscode.commands.executeCommand(
+      "setContext",
+      "tufStriver.activeSolved",
+      isSolved
+    );
   }
 
   function resolveProblemFromContext(arg) {
     if (arg && arg.problem) {
       return arg.problem;
     }
-    if (arg && arg.id && arg.title) {
+    if (arg && arg.id) {
       return arg;
     }
     const editor = vscode.window.activeTextEditor;
@@ -492,7 +504,7 @@ function activate(context) {
         return matched;
       }
     }
-    return activeProblem;
+    return activeProblem || panel.currentProblem;
   }
 
   async function syncActiveEditor(editor) {

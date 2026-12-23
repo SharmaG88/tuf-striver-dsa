@@ -567,10 +567,11 @@ class ProblemTreeProvider {
     const item = new vscode.TreeItem(label, vscode.TreeItemCollapsibleState.None);
     item.nodeType = "problem";
     item.problem = problem;
-    // "problem" stays a prefix so the menu clauses can match both kinds of row.
-    item.contextValue = favorite ? "problemFavorite" : "problem";
+    // "problem-solved" / "problem-unsolved" as the menus expect, with "-favorite" added for a starred row.
+    item.contextValue = `${status === "solved" ? "problem-solved" : "problem-unsolved"}${favorite ? "-favorite" : ""}`;
 
     const descParts = [];
+    if (status === "solved") descParts.push("Solved");
     if (problem.sheetType === "pattern-mastery") {
       if (problem.topic) descParts.push(problem.topic);
       if (Array.isArray(problem.patternTags) && problem.patternTags.length) {
