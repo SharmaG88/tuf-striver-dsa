@@ -230,3 +230,49 @@ test("LeetCode details cached without metaData are upgraded once, and used as th
   assert.strictEqual((await fetchProblemDetails({ id: "none", title: "N", leetcodeUrl: "https://leetcode.com/problems/no-meta/" }, store)).metaData, null);
   assert.deepStrictEqual(net.requests, [], "a problem without metaData is not asked for again");
 });
+
+test("theory items use blog article segments and tutorial info (online and fallback)", async () => {
+  const theoryRow = {
+    id: "breaking-the-myth",
+    title: "Breaking The Myth",
+    difficulty: "Easy",
+    itemType: "theory",
+    duration: "8 min",
+    tufUrl: "https://takeuforward.org/learning/dsa/breaking-the-myth",
+    url: "https://takeuforward.org/learning/dsa/breaking-the-myth",
+    blogUrl: "https://takeuforward.org/blogs/data-structure-and-algorithm/breaking-the-myth",
+    youtubeUrl: "https://www.youtube.com/watch?v=1ie4NCszbKQ"
+  };
+
+  // Offline fallback still surfaces Tutorial & Blog links from the dataset
+  net.reply = () => undefined;
+  const offline = await fetchProblemDetails(theoryRow, storeWith({}));
+  assert.strictEqual(offline.isFallback, true);
+  assert.match(offline.statementHtml, /Watch on YouTube/);
+  assert.match(offline.statementHtml, /Read Editorial \/ Blog/);
+  assert.match(offline.statementHtml, /Open TUF Lesson/);
+
+  // Online fetch extracts data-article-segment body (stripping SVGs/TOC) + YouTube oEmbed title
+  const store = storeWith({});
+  net.reply = (url) => {
+    if (url.includes("youtube.com/oembed")) {
+      return { title: "Programming Language doesn't matter", author_name: "take U forward", thumbnail_url: "https://i.ytimg.com/vi/1ie4NCszbKQ/hqdefault.jpg" };
+    }
+    if (url.includes("takeuforward.org/blogs/")) {
+      return '<article><div class="toc"><svg></svg></div><div data-article-segment="html-0"><h2>Intro</h2><p>Core DSA reasoning transfers across languages cleanly.</p></div></article>';
+    }
+    return 404;
+  };
+  const live = await fetchProblemDetails(theoryRow, store);
+  assert.strictEqual(live.isFallback, false);
+  assert.strictEqual(live.theoryVersion, 4);
+  assert.match(live.statementHtml, /tuf-takeaway-card/);
+  assert.match(live.statementHtml, /KEY TAKEAWAY/);
+  assert.match(live.statementHtml, /https:\/\/www\.youtube-nocookie\.com\/embed\/1ie4NCszbKQ/);
+  assert.match(live.statementHtml, /Programming Language doesn&#39;t matter|Programming Language doesn't matter/);
+  assert.match(live.statementHtml, /Core DSA reasoning transfers across languages cleanly/);
+  assert.doesNotMatch(live.statementHtml, /<svg/i);
+  net.requests.length = 0;
+  await fetchProblemDetails(theoryRow, store);
+  assert.deepStrictEqual(net.requests, [], "theory v4 cache is reused without re-fetching");
+});

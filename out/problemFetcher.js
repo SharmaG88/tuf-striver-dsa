@@ -460,16 +460,223 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+const TUF_THEORY_VERSION = 4;
+
+function extractBalancedDiv(html, startIdx) {
+  if (startIdx < 0) return "";
+  const tagRe = /<\/?div\b[^>]*>/gi;
+  tagRe.lastIndex = startIdx;
+  let depth = 0;
+  let match;
+  while ((match = tagRe.exec(html)) !== null) {
+    if (match[0].startsWith("</")) {
+      depth -= 1;
+      if (depth <= 0) return html.slice(startIdx, tagRe.lastIndex);
+    } else {
+      depth += 1;
+    }
+  }
+  return html.slice(startIdx);
+}
+
+function cleanBlogHtml(raw) {
+  return String(raw || "")
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?<\/style>/gi, "")
+    .replace(/<svg[\s\S]*?<\/svg>/gi, "")
+    .replace(/<button[\s\S]*?<\/button>/gi, "")
+    .replace(/<nav[\s\S]*?<\/nav>/gi, "")
+    .replace(/<div[^>]*data-blog-ad-break[^>]*>\s*<\/div>/gi, "")
+    .trim();
+}
+
 function extractBlogSummaryHtml(html) {
   if (!html) return "";
+  const segMatches = [...html.matchAll(/<div\b[^>]*data-article-segment=/gi)];
+  if (segMatches.length > 0) {
+    const joined = segMatches
+      .map((m) => cleanBlogHtml(extractBalancedDiv(html, m.index)))
+      .filter(Boolean)
+      .join("\n");
+    if (stripHtmlToText(joined).length > 40) return joined;
+  }
   const articleMatch = /<article[\s\S]*?<\/article>/i.exec(html);
   const rawBlock = articleMatch ? articleMatch[0] : "";
   if (!rawBlock) return "";
-  const cleaned = rawBlock
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/<style[\s\S]*?<\/style>/gi, "")
-    .trim();
+  const cleaned = cleanBlogHtml(rawBlock);
   return cleaned.length > 100 ? cleaned : "";
+}
+
+function extractYouTubeVideoId(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return "";
+  try {
+    const u = new URL(rawUrl.trim());
+    const host = u.hostname.toLowerCase();
+    if (host.includes("youtu.be")) {
+      return u.pathname.split("/").filter(Boolean)[0] || "";
+    }
+    if (host.includes("youtube.com")) {
+      const v = u.searchParams.get("v");
+      if (v) return v;
+      const parts = u.pathname.split("/").filter(Boolean);
+      const idx = parts.findIndex((p) => p === "embed" || p === "shorts" || p === "live");
+      if (idx >= 0 && parts[idx + 1]) return parts[idx + 1];
+    }
+  } catch {
+    return "";
+  }
+  return "";
+}
+
+async function fetchYouTubeTutorialInfo(youtubeUrl) {
+  const cleanUrl = String(youtubeUrl || "").trim();
+  const videoId = extractYouTubeVideoId(cleanUrl);
+  const fallback = {
+    videoId,
+    url: cleanUrl,
+    title: "",
+    author: "take U forward",
+    thumbnailUrl: videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : "",
+    fetched: false
+  };
+  if (!cleanUrl) return fallback;
+  const watchUrl = videoId ? `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}` : cleanUrl;
+  try {
+    const res = await httpsRequest(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(watchUrl)}&format=json`,
+      { timeout: 4000 }
+    );
+    if (res.status >= 200 && res.status < 300 && res.text) {
+      const json = JSON.parse(res.text);
+      return {
+        videoId,
+        url: cleanUrl,
+        title: String(json.title || "").trim(),
+        author: String(json.author_name || "take U forward").trim(),
+        thumbnailUrl: String(json.thumbnail_url || fallback.thumbnailUrl).trim(),
+        fetched: true
+      };
+    }
+  } catch {
+    // Fall back gracefully to dataset URL & derived thumbnail
+  }
+  return fallback;
+}
+
+function extractYouTubeStartSeconds(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return 0;
+  try {
+    const u = new URL(rawUrl.trim());
+    const t = u.searchParams.get("t") || u.searchParams.get("start") || "";
+    if (!t) return 0;
+    if (/^\d+$/.test(t)) return Number(t);
+    const m = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i.exec(t);
+    if (!m) return 0;
+    return Number(m[1] || 0) * 3600 + Number(m[2] || 0) * 60 + Number(m[3] || 0);
+  } catch {
+    return 0;
+  }
+}
+
+function formatIntroTakeawayHtml(articleHtml) {
+  const html = String(articleHtml || "").trim();
+  if (!html) return "";
+  // Wrap an explicit Introduction / Overview section into a subtle Key Takeaway callout without altering text.
+  const introRe = /(<h2\b[^>]*>\s*(?:Introduction|Intro|Overview|Summary|Key Takeaway)\s*<\/h2>\s*(?:<p\b[^>]*>[\s\S]*?<\/p>\s*)+)/i;
+  if (introRe.test(html)) {
+    return html.replace(
+      introRe,
+      '<div class="tuf-takeaway-card"><div class="tuf-theory-kicker">KEY TAKEAWAY</div>$1</div>'
+    );
+  }
+  return html;
+}
+function buildTheorySummaryHtml(problem, tutorialInfo = null, hasBlogBody = false) {
+  const blocks = [];
+  if (problem.youtubeUrl) {
+    const videoId = (tutorialInfo && tutorialInfo.videoId) || extractYouTubeVideoId(problem.youtubeUrl);
+    const startSec = extractYouTubeStartSeconds(problem.youtubeUrl);
+    const yt = tutorialInfo || {
+      videoId,
+      url: problem.youtubeUrl,
+      title: "",
+      author: "take U forward",
+      thumbnailUrl: ""
+    };
+    const videoTitle = yt.title || problem.title || "Video Tutorial";
+    const meta = [yt.author || "take U forward", problem.duration ? `~${String(problem.duration).replace(/^~/, "")}` : ""].filter(Boolean).join(" · ");
+    const embedSrc = videoId
+      ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0${startSec > 0 ? `&start=${startSec}` : ""}`
+      : "";
+    const playerHtml = embedSrc
+      ? `<div class="tuf-video-wrap"><iframe src="${escapeHtml(embedSrc)}" title="${escapeHtml(videoTitle)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
+      : "";
+    blocks.push(
+      `<div class="tuf-tutorial-card">${playerHtml}<div class="tuf-tutorial-meta"><div class="tuf-theory-kicker">TUTORIAL VIDEO</div><div class="tuf-tutorial-title">${escapeHtml(videoTitle)}</div><div class="muted">${escapeHtml(meta)}</div><div class="tuf-theory-links"><a href="${escapeHtml(problem.youtubeUrl)}">Watch on YouTube \u2197</a></div></div></div>`
+    );
+  }
+  if (!hasBlogBody) {
+    const sourceLinks = [];
+    if (problem.blogUrl) sourceLinks.push(`<a href="${escapeHtml(problem.blogUrl)}">Read Editorial / Blog \u2197</a>`);
+    if (problem.tufUrl && problem.tufUrl !== problem.blogUrl) {
+      sourceLinks.push(`<a href="${escapeHtml(problem.tufUrl)}">Open TUF Lesson \u2197</a>`);
+    }
+    const topicSummary = problem.topic
+      ? `Conceptual lesson in ${problem.topic}${problem.duration ? ` (~${String(problem.duration).replace(/^~/, "")})` : ""}.`
+      : "Conceptual takeUforward lesson.";
+    const note = `<p class="muted">${escapeHtml(topicSummary)} ${escapeHtml(
+      problem.blogUrl
+        ? "Could not load the full article body offline; use Read Editorial / Blog above or open in browser."
+        : "Open TUF or Watch Video above to view the complete lesson."
+    )}</p>`;
+    const linksHtml = sourceLinks.length ? `<div class="tuf-theory-links">${sourceLinks.join(" · ")}</div>` : "";
+    blocks.push(`<div class="tuf-takeaway-card"><div class="tuf-theory-kicker">KEY TAKEAWAY</div>${note}${linksHtml}</div>`);
+  }
+  return blocks.join("\n");
+}
+
+async function fetchTufTheoryDetails(problem) {
+  const blogCandidates = [problem.blogUrl, problem.tufUrl, problem.url].filter(
+    (u, idx, arr) => u && arr.indexOf(u) === idx
+  );
+  const blogPromise = (async () => {
+    for (const candidate of blogCandidates) {
+      if (!/takeuforward\.org/i.test(candidate)) continue;
+      try {
+        return await fetchTufBlogProblem(candidate);
+      } catch {
+        // try next URL
+      }
+    }
+    return null;
+  })();
+  const ytPromise = problem.youtubeUrl ? fetchYouTubeTutorialInfo(problem.youtubeUrl) : Promise.resolve(null);
+  const [blog, tutorialInfo] = await Promise.all([blogPromise, ytPromise]);
+
+  if (!blog && (!tutorialInfo || !tutorialInfo.fetched)) {
+    return null;
+  }
+
+  const headerHtml = buildTheorySummaryHtml(problem, tutorialInfo, Boolean(blog));
+  const bodyHtml = blog ? formatIntroTakeawayHtml(blog.statementHtml) : "";
+  const combinedHtml = [headerHtml, bodyHtml].filter(Boolean).join("\n");
+  const textParts = [];
+  if (tutorialInfo && (tutorialInfo.title || problem.youtubeUrl)) {
+    textParts.push(`Tutorial: ${tutorialInfo.title || problem.title} (${problem.youtubeUrl})`);
+  }
+  if (problem.blogUrl) textParts.push(`Blog: ${problem.blogUrl}`);
+  if (blog && blog.statementText) textParts.push(blog.statementText);
+
+  return {
+    platform: "takeuforward",
+    slug: (blog && blog.slug) || parseUrlInfo(problem.tufUrl || problem.blogUrl || "").slug || "",
+    statementHtml: combinedHtml,
+    statementText: textParts.join("\n\n"),
+    samples: [],
+    snippets: {},
+    initialCode: null,
+    theoryVersion: TUF_THEORY_VERSION
+  };
 }
 
 async function fetchTufBlogProblem(blogUrl) {
@@ -638,12 +845,19 @@ function buildFallbackDetails(problem) {
     metaRows.push(`<li><strong>Patterns:</strong> ${escapeHtml(problem.patternTags.join(", "))}</li>`);
   }
 
+  const theoryHtml =
+    problem.itemType === "theory" ? buildTheorySummaryHtml(problem, null, false) : "";
   const kindNote =
     problem.itemType === "theory"
-      ? "This item is a takeUforward theory/article lesson. Open TUF Prep Hub or Editorial Blog above to study the full guide."
+      ? "This item is a takeUforward theory/article lesson."
       : problem.itemType === "contest"
         ? "This item is a takeUforward timed contest module."
         : "Practice this problem locally in your editor and use the platform links above to view examples or submit online.";
+
+  const fallbackMetaHtml = metaRows.length ? `<ul>${metaRows.join("")}</ul>` : "";
+  const statementHtml = theoryHtml
+    ? `${theoryHtml}${fallbackMetaHtml}`
+    : `<p><strong>${escapeHtml(problem.title)}</strong></p>${fallbackMetaHtml}<p>${escapeHtml(kindNote)}</p>`;
 
   return {
     id: problem.id,
@@ -652,8 +866,8 @@ function buildFallbackDetails(problem) {
     url: targetUrl,
     platform,
     slug,
-    statementHtml: `<p><strong>${escapeHtml(problem.title)}</strong></p><ul>${metaRows.join("")}</ul><p>${escapeHtml(kindNote)}</p>`,
-    statementText: `${problem.title}\nURL: ${targetUrl}`,
+    statementHtml,
+    statementText: `${problem.title}\n${problem.blogUrl ? `Blog: ${problem.blogUrl}\n` : ""}${problem.youtubeUrl ? `Tutorial: ${problem.youtubeUrl}\n` : ""}URL: ${targetUrl}`,
     samples: [],
     snippets: {},
     initialCode: null,
@@ -695,9 +909,10 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
         outdated = cached;
       }
       const current = (!targetSlug || cached.slug === targetSlug) && !otherThanGfgTarget;
+      const outdatedTheory = effectiveProblem.itemType === "theory" && cached.theoryVersion !== TUF_THEORY_VERSION;
       if (current && !forceRefresh) {
         if (platform === "leetcode" && isOutdatedLeetCodeDetail(cached)) timeout = 4000;
-        else if (!isOutdatedGfgDetail(cached)) return cached;
+        else if (!isOutdatedGfgDetail(cached) && !outdatedTheory) return cached;
       }
       if (current || otherThanGfgTarget) outdated = cached;
     }
@@ -705,7 +920,9 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
   let fetched = null;
 
   try {
-    if (platform === "leetcode" && slug) {
+    if (effectiveProblem.itemType === "theory" && !effectiveProblem.leetcodeUrl && !effectiveProblem.gfgUrl) {
+      fetched = await fetchTufTheoryDetails(effectiveProblem);
+    } else if (platform === "leetcode" && slug) {
       fetched = await fetchLeetCodeProblem(slug, timeout);
     } else if (platform === "gfg" && slug) {
       fetched = await fetchGfgProblem(slug);
@@ -774,6 +991,7 @@ async function fetchProblemDetails(problem, cacheStore, forceRefresh = false) {
             }
           : {}),
         ...(fetched.platform === "leetcode" ? { metaData: fetched.metaData } : {}),
+        ...(fetched.theoryVersion ? { theoryVersion: fetched.theoryVersion } : {}),
         ...(insteadOfLeetCode ? { insteadOfLeetCode: true } : {}),
         isFallback: false
       }
