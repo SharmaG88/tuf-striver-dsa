@@ -34,7 +34,9 @@
 		"leetcode",
 		"geeksforgeeks"
 	],
-	"activationEvents": [],
+	"activationEvents": [
+		"onStartupFinished"
+	],
 	"main": "./out/extension.js",
 	"scripts": {
 		"test": "node test/run-all.js"
@@ -116,6 +118,10 @@
 				"command": "tufStriver.submitToCodeforces",
 				"title": "TUF: Submit to Codeforces",
 				"icon": "$(flame)"
+			},
+			{
+				"command": "tufStriver.quickOpenPlatform",
+				"title": "TUF: Open on Platform (Quick Pick if Multiple)"
 			},
 			{
 				"command": "tufStriver.matchLeetCode",
@@ -205,6 +211,24 @@
 				"key": "ctrl+alt+r",
 				"mac": "cmd+alt+r",
 				"when": "editorTextFocus && tufStriver.hasActiveProblem"
+			},
+			{
+				"command": "tufStriver.submitToTuf",
+				"key": "ctrl+alt+t",
+				"mac": "cmd+alt+t",
+				"when": "editorTextFocus && tufStriver.hasActiveProblem && !gfgPractice.hasActiveProblem"
+			},
+			{
+				"command": "tufStriver.submitToGfg",
+				"key": "ctrl+alt+g",
+				"mac": "cmd+alt+g",
+				"when": "editorTextFocus && tufStriver.hasActiveProblem && !gfgPractice.hasActiveProblem"
+			},
+			{
+				"command": "tufStriver.submitToLeetCode",
+				"key": "ctrl+alt+l",
+				"mac": "cmd+alt+l",
+				"when": "editorTextFocus && tufStriver.hasActiveProblem && !gfgPractice.hasActiveProblem"
 			}
 		],
 		"menus": {

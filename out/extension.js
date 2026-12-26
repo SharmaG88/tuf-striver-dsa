@@ -527,7 +527,12 @@ function activate(context) {
       await vscode.commands.executeCommand(
         "setContext",
         "tufStriver.hasActiveProblem",
-        Boolean(activeProblem)
+        false
+      );
+      await vscode.commands.executeCommand(
+        "setContext",
+        "tufStriver.activeSolved",
+        false
       );
     }
   }
@@ -930,6 +935,76 @@ function activate(context) {
     await openWithCode(problem, submitUrl, { save: true, wholeFile: true });
   }
 
+  async function handleQuickOpenPlatform(arg) {
+    const problem = resolveProblemFromContext(arg);
+    if (!problem) {
+      vscode.window.showWarningMessage("Open a solution file or TUF Striver problem first.");
+      return;
+    }
+    const editor = vscode.window.activeTextEditor;
+    const editorText = editor && editor.document.uri.scheme === "file" ? editor.document.getText() : "";
+    const directTuf = /takeuforward\.org/i.test(problem.url || "") ? problem.url : "";
+    const headerTuf = /https?:\/\/takeuforward\.org\/[^\s*)\]"'<>]+/i.exec(editorText)?.[0] || "";
+    const tufUrl = problem.tufUrl || directTuf || headerTuf || problem.blogUrl || "";
+    const headerLc = /https?:\/\/leetcode\.com\/problems\/[a-z0-9-]+\/?/i.exec(editorText)?.[0] || "";
+    const lcUrl = problem.leetcodeUrl || headerLc;
+    const gfgUrl = problem.gfgUrl || "";
+    const cfUrl = problem.codeforcesUrl || "";
+    const csesUrl = problem.csesUrl || "";
+
+    const options = [];
+    if (tufUrl) {
+      options.push({
+        label: "TUF (takeUforward)",
+        description: "Open on takeUforward with code",
+        run: () => handleSubmitToTuf(problem)
+      });
+    }
+    if (lcUrl) {
+      options.push({
+        label: "LeetCode",
+        description: "Open on LeetCode with code",
+        run: () => openWithCode(problem, lcUrl, { save: true })
+      });
+    }
+    if (gfgUrl) {
+      options.push({
+        label: "GeeksforGeeks (GfG)",
+        description: "Open on GeeksforGeeks with code",
+        run: () => openWithCode(problem, gfgUrl, { save: true })
+      });
+    }
+    if (cfUrl) {
+      options.push({
+        label: "Codeforces",
+        description: "Open on Codeforces with full code",
+        run: () => handleSubmitToCodeforces(problem)
+      });
+    }
+    if (csesUrl) {
+      options.push({
+        label: "CSES",
+        description: "Open on CSES with full code",
+        run: () => openWithCode(problem, csesUrl, { save: true, wholeFile: true })
+      });
+    }
+
+    if (options.length === 0) {
+      vscode.window.showWarningMessage(`No platform link available for "${problem.title}".`);
+      return;
+    }
+    if (options.length === 1) {
+      await options[0].run();
+      return;
+    }
+    const picked = await vscode.window.showQuickPick(options, {
+      placeHolder: `Open "${problem.title}" on which platform?`
+    });
+    if (picked) {
+      await picked.run();
+    }
+  }
+
   async function handleSubmitToLeetCode(arg) {
     let problem = resolveProblemFromContext(arg);
     const editor = vscode.window.activeTextEditor;
@@ -1114,6 +1189,7 @@ function activate(context) {
     vscode.commands.registerCommand("tufStriver.submitToTuf", (arg) => handleSubmitToTuf(arg)),
     vscode.commands.registerCommand("tufStriver.submitToGfg", (arg) => handleSubmitToGfg(arg)),
     vscode.commands.registerCommand("tufStriver.submitToCodeforces", (arg) => handleSubmitToCodeforces(arg)),
+    vscode.commands.registerCommand("tufStriver.quickOpenPlatform", (arg) => handleQuickOpenPlatform(arg)),
     vscode.commands.registerCommand("tufStriver.matchLeetCode", (arg) => handleMatchPlatform(arg)),
     vscode.commands.registerCommand("tufStriver.leetcodeSignIn", () => signInToLeetCode(context.secrets)),
     vscode.commands.registerCommand("tufStriver.leetcodeSignOut", () => signOutFromLeetCode(context.secrets)),

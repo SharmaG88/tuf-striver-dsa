@@ -319,6 +319,32 @@ test("Refresh Statement without network keeps the GfG statement and the saved ar
   assert.deepStrictEqual(app.savedCases()[id], { v: API_DETAIL_VERSION, cases: gfgCases });
 });
 
+test("quickOpenPlatform opens directly for single-platform problems and shows QuickPick for multi-platform ones", async () => {
+  // Single platform (LeetCode only): opens immediately without QuickPick
+  let quickPickCalled = false;
+  state.quickPickAnswer = () => { quickPickCalled = true; return undefined; };
+  state.opened.length = 0;
+  await app.open("two-sum");
+  await app.run("quickOpenPlatform");
+  await waitFor(() => state.opened.length, "single platform direct open");
+  assert.strictEqual(quickPickCalled, false);
+  assert.ok(state.opened[0].startsWith(LC("two-sum")));
+
+  // Multi-platform (add-two has TUF + LeetCode + GfG): QuickPick lists only available platforms
+  let seenLabels = [];
+  state.quickPickAnswer = (items) => {
+    seenLabels = items.map((i) => i.label);
+    return items.find((i) => i.label.includes("GeeksforGeeks"));
+  };
+  state.opened.length = 0;
+  await app.open("add-two");
+  await app.run("quickOpenPlatform");
+  await waitFor(() => state.opened.length, "multi platform pick open");
+  assert.deepStrictEqual(seenLabels, ["TUF (takeUforward)", "LeetCode", "GeeksforGeeks (GfG)"]);
+  assert.strictEqual(state.opened[0].split("#")[0], app.problem("add-two").gfgUrl);
+  state.quickPickAnswer = undefined;
+});
+
 test("disposing the extension unregisters every command", () => {
   for (const item of app.context.subscriptions) item.dispose();
   assert.deepStrictEqual([...state.commands.keys()].filter((id) => id.startsWith("tufStriver.")), []);
