@@ -1,0 +1,83 @@
+"use strict";
+/** Tests for 5. Suggested Practice A2Z (unique unsolved LC + GfG problems per A2Z problem). */
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const { out } = require("./support");
+const { ROOT, test, tempDir } = require("../support/harness");
+const { ProblemTreeProvider } = out("problemTreeProvider.js");
+const { buildSolutionPath } = out("solutionFiles.js");
+const { ProgressStore } = out("stores.js");
+
+const SUGGESTIONS_FILE = path.join(ROOT, "data/a2zSuggestions.json");
+const A2Z_FILE = path.join(ROOT, "data/a2zSheet.json");
+
+test("bundled a2zSuggestions.json has >= 10 unique LC/GfG items per A2Z coding problem with zero duplicates", () => {
+  const map = JSON.parse(fs.readFileSync(SUGGESTIONS_FILE, "utf8"));
+  const a2z = JSON.parse(fs.readFileSync(A2Z_FILE, "utf8"));
+
+  const a2zLc = new Set();
+  const a2zGfg = new Set();
+  for (const st of a2z) {
+    for (const sub of st.subtopics || []) {
+      for (const q of sub.questions || []) {
+        if (q.leetcodeSlug) a2zLc.add(q.leetcodeSlug.toLowerCase());
+        if (q.gfgSlug) a2zGfg.add(q.gfgSlug.toLowerCase());
+      }
+    }
+  }
+
+  const seen = new Set();
+  const entries = Object.entries(map);
+  assert.ok(entries.length >= 460, `Expected >= 460 covered A2Z problems, got ${entries.length}`);
+
+  for (const [parentId, list] of entries) {
+    assert.ok(Array.isArray(list) && list.length >= 10, `${parentId} has < 10 suggestions`);
+    for (const s of list) {
+      const slug = (s.leetcodeSlug || s.gfgSlug || "").toLowerCase();
+      assert.ok(slug, `${parentId} has item missing slug`);
+      const key = `${s.platform}:${slug}`;
+      assert.ok(!seen.has(key), `Duplicate suggestion ${key}`);
+      seen.add(key);
+      if (s.platform === "leetcode") {
+        assert.ok(!a2zLc.has(slug), `LC suggestion ${slug} duplicates A2Z`);
+      } else if (s.platform === "gfg") {
+        assert.ok(!a2zGfg.has(slug), `GfG suggestion ${slug} duplicates A2Z`);
+      }
+    }
+  }
+});
+
+test("ProblemTreeProvider exposes 5. Suggested Practice A2Z hierarchy, lookup, filters, and solution path", async () => {
+  const store = new ProgressStore(tempDir("sug-progress"));
+  const tree = new ProblemTreeProvider(ROOT, store);
+  const roots = await tree.getChildren();
+  assert.strictEqual(roots.length, 6, "Should have Favourites + 5 sheets");
+  const sugSheet = roots[5];
+  assert.strictEqual(sugSheet.nodeType, "suggested-sheet");
+  assert.ok(sugSheet.label.startsWith("5. Suggested Practice A2Z"));
+
+  const steps = await tree.getChildren(sugSheet);
+  assert.strictEqual(steps.length, 20);
+  const step3 = steps.find((s) => s.group.stepNumber === 3);
+  const subtopics = await tree.getChildren(step3);
+  assert.ok(subtopics.length > 0);
+  const anchors = await tree.getChildren(subtopics[0]);
+  assert.ok(anchors.length > 0 && anchors[0].nodeType === "suggested-anchor");
+
+  const suggestedItems = await tree.getChildren(anchors[0]);
+  assert.ok(suggestedItems.length >= 10);
+  const firstProblem = suggestedItems[0].problem;
+  assert.strictEqual(firstProblem.sheetType, "a2z-suggested");
+  assert.strictEqual(tree.findProblemById(firstProblem.id).id, firstProblem.id);
+
+  const solPath = buildSolutionPath("C:\\work", "Striver", firstProblem, "cpp");
+  assert.ok(solPath.includes(`${path.sep}Suggested Practice${path.sep}`), `Unexpected path: ${solPath}`);
+  assert.strictEqual(tree.findProblemByFilePath(solPath).id, firstProblem.id);
+
+  // Filter checks
+  tree.setSearchQuery(anchors[0].anchor.title);
+  const filteredAnchors = await tree.getChildren(subtopics[0]);
+  assert.ok(filteredAnchors.some((a) => a.anchor.id === anchors[0].anchor.id));
+  tree.clearFilters();
+});

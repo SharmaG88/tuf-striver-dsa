@@ -51,10 +51,11 @@ const SHEET_FOLDERS = {
   a2z: "A2Z",
   sde: "SDE Sheet",
   "planly-mark": "Planly",
-  "pattern-mastery": "Pattern Mastery"
+  "pattern-mastery": "Pattern Mastery",
+  "a2z-suggested": "Suggested Practice"
 };
 
-const SEQUENTIAL_FOLDER_SHEETS = new Set(["a2z", "planly-mark", "pattern-mastery"]);
+const SEQUENTIAL_FOLDER_SHEETS = new Set(["a2z", "planly-mark", "pattern-mastery", "a2z-suggested"]);
 const FLAT_FOLDER_SHEETS = new Set(["planly-mark", "pattern-mastery"]);
 
 function buildSolutionPath(workspaceRoot, storageFolder, problem, language = "cpp") {

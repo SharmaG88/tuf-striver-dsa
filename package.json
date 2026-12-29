@@ -1,8 +1,8 @@
 {
 	"name": "tuf-striver-dsa",
 	"displayName": "TUF Striver DSA",
-	"description": "takeUforward Striver A2Z DSA Sheet (20 Steps, 511 items), SDE Sheet (29 Topics), Planly (354 sequential items), & Pattern Mastery (179 sequential items) for Antigravity IDE & VS Code with LeetCode, GeeksforGeeks & Codeforces matching, tags, and Submit support.",
-	"version": "1.6.1",
+	"description": "takeUforward Striver A2Z DSA Sheet (20 Steps, 511 items), SDE Sheet (29 Topics), Planly (354 sequential items), Pattern Mastery (179 sequential items), & Suggested Practice A2Z (4,690 unique unsolved LC+GfG problems) for Antigravity IDE & VS Code.",
+	"version": "1.7.0",
 	"publisher": "SharmaG88",
 	"author": {
 		"name": "SharmaG88"
@@ -55,7 +55,7 @@
 			"tufStriver": [
 				{
 					"id": "tufStriverProblems",
-					"name": "A2Z, SDE, Planly & Patterns"
+					"name": "A2Z, SDE, Planly, Patterns & Suggested"
 				}
 			]
 		},
@@ -159,6 +159,11 @@
 				"command": "tufStriver.organizeFolder",
 				"title": "TUF: Organize Striver Workspace Folders",
 				"icon": "$(folder-library)"
+			},
+			{
+				"command": "tufStriver.syncLeetCodeProfile",
+				"title": "TUF: Sync Solved Status from LeetCode Profile (sky_13)",
+				"icon": "$(sync)"
 			},
 			{
 				"command": "tufStriver.toggleFavorite",
@@ -417,6 +422,11 @@
 					"type": "boolean",
 					"default": true,
 					"description": "Automatically mark a problem as solved when all sample test cases with expected output pass."
+				},
+				"tufStriver.leetcodeUsername": {
+					"type": "string",
+					"default": "sky_13",
+					"description": "Public LeetCode username used when syncing recently accepted submissions."
 				},
 				"tufStriver.autoPasteInBrowser": {
 					"type": "boolean",

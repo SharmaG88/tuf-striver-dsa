@@ -1,6 +1,7 @@
 "use strict";
 
 const fs = require("node:fs/promises");
+const https = require("node:https");
 const path = require("node:path");
 const vscode = require("vscode");
 const { CacheStore, ProgressStore } = require("./stores");
@@ -1171,6 +1172,77 @@ function activate(context) {
     );
   }
 
+  async function handleSyncLeetCodeProfile() {
+    const cfg = vscode.workspace.getConfiguration("tufStriver");
+    const defaultUser = cfg.get("leetcodeUsername", "sky_13");
+    const username = await vscode.window.showInputBox({
+      prompt: "Enter your public LeetCode username to sync solved problems",
+      value: defaultUser || "sky_13"
+    });
+    if (!username || !username.trim()) return;
+    const cleanUser = username.trim();
+    if (cleanUser !== defaultUser) {
+      await cfg.update("leetcodeUsername", cleanUser, vscode.ConfigurationTarget.Global);
+    }
+
+    const recentSlugs = await new Promise((resolve, reject) => {
+      const payload = JSON.stringify({
+        query: "query($u:String!, $limit:Int!){ recentAcSubmissionList(username:$u, limit:$limit){ titleSlug } }",
+        variables: { u: cleanUser, limit: 100 }
+      });
+      const req = https.request(
+        "https://leetcode.com/graphql",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0",
+            Referer: "https://leetcode.com/"
+          },
+          timeout: 15000
+        },
+        (res) => {
+          const chunks = [];
+          res.on("data", (c) => chunks.push(c));
+          res.on("end", () => {
+            try {
+              const json = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+              const rows = json && json.data && json.data.recentAcSubmissionList;
+              resolve(
+                Array.isArray(rows)
+                  ? rows.map((r) => String(r.titleSlug || "").toLowerCase()).filter(Boolean)
+                  : []
+              );
+            } catch (err) {
+              reject(err);
+            }
+          });
+        }
+      );
+      req.on("timeout", () => req.destroy(new Error("LeetCode profile request timed out")));
+      req.on("error", reject);
+      req.write(payload);
+      req.end();
+    });
+
+    const slugSet = new Set(recentSlugs);
+    let newlyMarked = 0;
+    const allProblems = [...treeProvider.getAllProblems(), ...(treeProvider.allSuggestedProblems || [])];
+    for (const p of allProblems) {
+      const slug = String(p.leetcodeSlug || "").toLowerCase();
+      if (!slug || !slugSet.has(slug)) continue;
+      if (treeProvider.statuses[p.id] !== "solved") {
+        await progressStore.setStatus(p.id, "solved");
+        newlyMarked += 1;
+      }
+    }
+    treeProvider.refresh();
+    await updateStatusBar();
+    vscode.window.showInformationMessage(
+      `Synced ${slugSet.size} recent AC problem(s) from LeetCode (${cleanUser}). Marked ${newlyMarked} problem(s) as solved.`
+    );
+  }
+
   context.subscriptions.push(
     treeView,
     statusBarItem,
@@ -1202,7 +1274,8 @@ function activate(context) {
     browserHelper.registerSetupCommand(vscode, context, "tufStriver", LABEL),
     tracker.onDidTick((snapshot) => postTimerToPanel(snapshot)),
     vscode.commands.registerCommand("tufStriver.pickLanguage", () => handlePickLanguage()),
-    vscode.commands.registerCommand("tufStriver.organizeFolder", () => handleOrganizeFolder())
+    vscode.commands.registerCommand("tufStriver.organizeFolder", () => handleOrganizeFolder()),
+    vscode.commands.registerCommand("tufStriver.syncLeetCodeProfile", () => handleSyncLeetCodeProfile())
   );
 
   if (typeof cacheStore.getAllLeetCodeMatches === "function") {

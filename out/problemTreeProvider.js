@@ -120,6 +120,83 @@ function loadCrossLinks(filePath) {
   }
 }
 
+/** Suggested unsolved LC + GfG practice problems keyed by parent A2Z problem id. */
+function loadSuggestions(filePath) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function buildSuggestedGroups(a2zGroups, suggestionsMap) {
+  if (!suggestionsMap || Object.keys(suggestionsMap).length === 0) return [];
+  const groups = [];
+  for (const g of a2zGroups) {
+    const mapAnchor = (q, idx) => {
+      const list = suggestionsMap[q.id];
+      if (!Array.isArray(list) || list.length === 0) return null;
+      const suggestions = list.map((s, sIdx) =>
+        mapQuestion(
+          {
+            ...s,
+            topic: q.subtopicName || g.groupName,
+            patternTags: [...(q.patternTags || []), `From A2Z: ${q.title}`]
+          },
+          sIdx,
+          "a2z-suggested",
+          g.stepNumber,
+          g.groupName,
+          q.subtopicNumber,
+          q.subtopicName
+        )
+      );
+      suggestions.forEach((sp) => {
+        sp.parentId = q.id;
+        sp.parentTitle = q.title;
+      });
+      return {
+        ...q,
+        orderIndex: idx + 1,
+        suggestions
+      };
+    };
+
+    let subtopics = [];
+    let anchors = [];
+    if (Array.isArray(g.subtopics) && g.subtopics.length > 0) {
+      subtopics = g.subtopics
+        .map((sub) => {
+          const subAnchors = sub.questions.map((q, idx) => mapAnchor(q, idx)).filter(Boolean);
+          anchors.push(...subAnchors);
+          return {
+            sheetType: "a2z-suggested",
+            stepNumber: g.stepNumber,
+            groupName: g.groupName,
+            subtopicNumber: sub.subtopicNumber,
+            subtopicName: sub.subtopicName,
+            anchors: subAnchors
+          };
+        })
+        .filter((sub) => sub.anchors.length > 0);
+    } else {
+      anchors = g.questions.map((q, idx) => mapAnchor(q, idx)).filter(Boolean);
+    }
+
+    if (anchors.length > 0) {
+      groups.push({
+        sheetType: "a2z-suggested",
+        stepNumber: g.stepNumber,
+        groupName: g.groupName,
+        subtopics,
+        anchors
+      });
+    }
+  }
+  return groups;
+}
+
 /** Adds the platforms the sheet has no link for; never touches a link the sheet already has. */
 function mergeCrossLink(q, link) {
   if (!link || typeof link !== "object") return;
@@ -197,13 +274,21 @@ class ProblemTreeProvider {
         mergeCrossLink(q, crossLinks[q.id]);
       }
     }
+    const suggestionsMap = loadSuggestions(path.join(extensionPath, "data", "a2zSuggestions.json"));
+    this.a2zSuggestedGroups = buildSuggestedGroups(this.a2zGroups, suggestionsMap);
+    this.allSuggestedProblems = [];
+    for (const sg of this.a2zSuggestedGroups) {
+      for (const anchor of sg.anchors) {
+        this.allSuggestedProblems.push(...anchor.suggestions);
+      }
+    }
     this.statuses = {};
     this.favorites = {};
   }
 
   applyCustomMatch(problemId, match) {
     if (!problemId || !match) return;
-    for (const q of this.getAllProblems()) {
+    for (const q of [...this.getAllProblems(), ...this.allSuggestedProblems]) {
       if (q.id !== problemId) continue;
       // The user's own match replaces a cross link completely, including its ids.
       if (match.leetcodeUrl && q.crossLinked && q.crossLinked.leetcode) {
@@ -237,7 +322,7 @@ class ProblemTreeProvider {
   getAvailableTags() {
     const counts = new Map();
     const seenIds = new Set();
-    for (const q of this.getAllProblems()) {
+    for (const q of [...this.getAllProblems(), ...this.allSuggestedProblems]) {
       if (seenIds.has(q.id)) continue;
       seenIds.add(q.id);
       const tags = new Set([...(q.topicTags || []), ...(q.patternTags || [])]);
@@ -277,12 +362,12 @@ class ProblemTreeProvider {
       const found = group.questions.find((q) => q.id === id);
       if (found) return found;
     }
-    return null;
+    return this.allSuggestedProblems.find((q) => q.id === id) || null;
   }
 
   /** Favourite problems in the order they were starred, each from the sheet it was starred in when possible. */
   getFavoriteProblems() {
-    const all = this.getAllProblems();
+    const all = [...this.getAllProblems(), ...this.allSuggestedProblems];
     return Object.entries(this.favorites)
       .sort((a, b) => ((a[1] && a[1].addedAt) || 0) - ((b[1] && b[1].addedAt) || 0))
       .map(([id, fav]) => {
@@ -303,9 +388,10 @@ class ProblemTreeProvider {
     if (!filePath) return null;
     const normalized = path.resolve(filePath).toLowerCase();
     const baseName = path.basename(filePath, path.extname(filePath)).toLowerCase();
-    const all = this.getAllProblems();
+    const all = [...this.getAllProblems(), ...this.allSuggestedProblems];
 
     const folderMap = [
+      ["suggested practice", "a2z-suggested"],
       ["sde sheet", "sde"],
       ["pattern mastery", "pattern-mastery"],
       ["planly mark", "planly-mark"],
@@ -342,7 +428,7 @@ class ProblemTreeProvider {
     if (this.searchQuery) {
       const q = this.searchQuery.toLowerCase();
       const tags = [...(problem.topicTags || []), ...(problem.patternTags || [])].join(" ");
-      const hay = `${problem.title} ${problem.id} ${problem.leetcodeId || ""} ${platformSlug(problem, "leetcode")} ${problem.groupName} ${problem.subtopicName || ""} ${problem.topic} ${tags}`.toLowerCase();
+      const hay = `${problem.title} ${problem.id} ${problem.parentTitle || ""} ${problem.leetcodeId || ""} ${platformSlug(problem, "leetcode")} ${problem.groupName} ${problem.subtopicName || ""} ${problem.topic} ${tags}`.toLowerCase();
       if (!hay.includes(q)) {
         return false;
       }
@@ -388,13 +474,49 @@ class ProblemTreeProvider {
     if (!element) {
       const markTotal = this.planlyMarkGroups.reduce((acc, g) => acc + g.questions.length, 0);
       const pmTotal = this.patternMasteryGroups.reduce((acc, g) => acc + g.questions.length, 0);
-      return [
+      const roots = [
         this.makeFavoritesNode(),
         this.makeSheetNode("a2z", `1. Striver's A2Z DSA Sheet (${this.a2zGroups.length} Steps)`, this.a2zGroups),
         this.makeSheetNode("sde", `2. Striver's SDE Sheet (${this.sdeGroups.length} Topics)`, this.sdeGroups),
         this.makeSheetNode("planly-mark", `3. Planly (${markTotal} Items)`, this.planlyMarkGroups),
         this.makeSheetNode("pattern-mastery", `4. Pattern Mastery (${pmTotal} Items)`, this.patternMasteryGroups)
       ];
+      if (this.a2zSuggestedGroups.length > 0) {
+        roots.push(
+          this.makeSuggestedSheetNode(
+            `5. Suggested Practice A2Z (${this.a2zSuggestedGroups.length} Steps)`,
+            this.a2zSuggestedGroups
+          )
+        );
+      }
+      return roots;
+    }
+
+    if (element.nodeType === "suggested-sheet") {
+      return element.groups
+        .map((g) => this.makeSuggestedStepNode(g))
+        .filter((node) => node.filteredCount > 0);
+    }
+
+    if (element.nodeType === "suggested-group") {
+      if (Array.isArray(element.group.subtopics) && element.group.subtopics.length > 0) {
+        return element.group.subtopics
+          .map((sub) => this.makeSuggestedSubtopicNode(sub))
+          .filter((node) => node.filteredCount > 0);
+      }
+      return element.group.anchors
+        .map((a) => this.makeSuggestedAnchorNode(a))
+        .filter((node) => node.filteredCount > 0);
+    }
+
+    if (element.nodeType === "suggested-subtopic") {
+      return element.subtopic.anchors
+        .map((a) => this.makeSuggestedAnchorNode(a))
+        .filter((node) => node.filteredCount > 0);
+    }
+
+    if (element.nodeType === "suggested-anchor") {
+      return element.filteredSuggestions.map((p, idx) => this.makeProblemNode(p, idx + 1));
     }
 
     if (element.nodeType === "favorites") {
@@ -459,6 +581,99 @@ class ProblemTreeProvider {
     }
 
     return [];
+  }
+
+  makeSuggestedSheetNode(label, groups) {
+    let total = 0;
+    let solved = 0;
+    for (const g of groups) {
+      for (const anchor of g.anchors) {
+        for (const s of anchor.suggestions) {
+          if (!this.matchesFilter(s)) continue;
+          total += 1;
+          if (this.statuses[s.id] === "solved") solved += 1;
+        }
+      }
+    }
+    const item = new vscode.TreeItem(label, vscode.TreeItemCollapsibleState.Collapsed);
+    item.nodeType = "suggested-sheet";
+    item.sheetType = "a2z-suggested";
+    item.groups = groups;
+    item.contextValue = "sheet";
+    item.description = `${solved}/${total} LC+GfG`;
+    item.iconPath = new vscode.ThemeIcon("sparkle");
+    return item;
+  }
+
+  makeSuggestedStepNode(group) {
+    let total = 0;
+    let solved = 0;
+    for (const anchor of group.anchors) {
+      for (const s of anchor.suggestions) {
+        if (!this.matchesFilter(s)) continue;
+        total += 1;
+        if (this.statuses[s.id] === "solved") solved += 1;
+      }
+    }
+    const item = new vscode.TreeItem(
+      `${group.stepNumber}. ${group.groupName}`,
+      vscode.TreeItemCollapsibleState.Collapsed
+    );
+    item.nodeType = "suggested-group";
+    item.group = group;
+    item.filteredCount = total;
+    item.contextValue = "group";
+    item.description = `${solved}/${total}`;
+    item.iconPath = new vscode.ThemeIcon("folder");
+    return item;
+  }
+
+  makeSuggestedSubtopicNode(subtopic) {
+    let total = 0;
+    let solved = 0;
+    for (const anchor of subtopic.anchors) {
+      for (const s of anchor.suggestions) {
+        if (!this.matchesFilter(s)) continue;
+        total += 1;
+        if (this.statuses[s.id] === "solved") solved += 1;
+      }
+    }
+    const item = new vscode.TreeItem(
+      `${subtopic.subtopicNumber}. ${subtopic.subtopicName}`,
+      vscode.TreeItemCollapsibleState.Collapsed
+    );
+    item.nodeType = "suggested-subtopic";
+    item.subtopic = subtopic;
+    item.filteredCount = total;
+    item.contextValue = "subtopic";
+    item.description = `${solved}/${total}`;
+    item.iconPath = new vscode.ThemeIcon("list-tree");
+    return item;
+  }
+
+  makeSuggestedAnchorNode(anchor) {
+    const filtered = anchor.suggestions.filter((s) => this.matchesFilter(s));
+    const solved = filtered.filter((s) => this.statuses[s.id] === "solved").length;
+    const lcCount = filtered.filter((s) => Boolean(s.leetcodeUrl)).length;
+    const gfgCount = filtered.filter((s) => Boolean(s.gfgUrl)).length;
+    const item = new vscode.TreeItem(
+      `${anchor.orderIndex}. ${anchor.title}`,
+      vscode.TreeItemCollapsibleState.Collapsed
+    );
+    item.nodeType = "suggested-anchor";
+    item.anchor = anchor;
+    item.filteredSuggestions = filtered;
+    item.filteredCount = filtered.length;
+    item.contextValue = "suggestedAnchor";
+    item.description = `${solved}/${filtered.length} · ${lcCount} LC | ${gfgCount} GfG`;
+    item.tooltip = `${anchor.title} (${anchor.difficulty})\n${filtered.length} unique unsolved practice problems (${lcCount} LeetCode, ${gfgCount} GeeksforGeeks)`;
+    item.iconPath = new vscode.ThemeIcon(
+      filtered.length > 0 && solved === filtered.length ? "pass-filled" : "lightbulb",
+      filtered.length > 0 && solved === filtered.length
+        ? new vscode.ThemeColor("charts.green")
+        : undefined
+    );
+    return item;
   }
 
   makeFavoritesNode() {
