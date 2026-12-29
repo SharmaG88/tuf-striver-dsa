@@ -166,6 +166,11 @@
 				"icon": "$(sync)"
 			},
 			{
+				"command": "tufStriver.syncGfgProfile",
+				"title": "TUF: Sync Solved Status from GeeksforGeeks Profile",
+				"icon": "$(sync)"
+			},
+			{
 				"command": "tufStriver.toggleFavorite",
 				"title": "TUF: Toggle Favourite",
 				"icon": "$(star)"
@@ -427,6 +432,11 @@
 					"type": "string",
 					"default": "sky_13",
 					"description": "Public LeetCode username used when syncing recently accepted submissions."
+				},
+				"tufStriver.gfgUsername": {
+					"type": "string",
+					"default": "",
+					"description": "GeeksforGeeks handle used when syncing solved GfG submissions."
 				},
 				"tufStriver.autoPasteInBrowser": {
 					"type": "boolean",

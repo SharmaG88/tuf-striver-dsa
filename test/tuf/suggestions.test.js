@@ -11,18 +11,23 @@ const { ProgressStore } = out("stores.js");
 
 const SUGGESTIONS_FILE = path.join(ROOT, "data/a2zSuggestions.json");
 const A2Z_FILE = path.join(ROOT, "data/a2zSheet.json");
+const CROSS_FILE = path.join(ROOT, "data/crossLinks.json");
 
 test("bundled a2zSuggestions.json has >= 10 unique LC/GfG items per A2Z coding problem with zero duplicates", () => {
   const map = JSON.parse(fs.readFileSync(SUGGESTIONS_FILE, "utf8"));
   const a2z = JSON.parse(fs.readFileSync(A2Z_FILE, "utf8"));
+  const cross = JSON.parse(fs.readFileSync(CROSS_FILE, "utf8"));
 
   const a2zLc = new Set();
   const a2zGfg = new Set();
   for (const st of a2z) {
     for (const sub of st.subtopics || []) {
       for (const q of sub.questions || []) {
-        if (q.leetcodeSlug) a2zLc.add(q.leetcodeSlug.toLowerCase());
-        if (q.gfgSlug) a2zGfg.add(q.gfgSlug.toLowerCase());
+        const cl = cross[q.id] || {};
+        const lcSlug = (q.leetcodeSlug || cl.leetcodeSlug || "").toLowerCase();
+        const gfgSlug = (q.gfgSlug || cl.gfgSlug || "").toLowerCase();
+        if (lcSlug) a2zLc.add(lcSlug);
+        if (gfgSlug) a2zGfg.add(gfgSlug);
       }
     }
   }
@@ -75,9 +80,13 @@ test("ProblemTreeProvider exposes 5. Suggested Practice A2Z hierarchy, lookup, f
   assert.ok(solPath.includes(`${path.sep}Suggested Practice${path.sep}`), `Unexpected path: ${solPath}`);
   assert.strictEqual(tree.findProblemByFilePath(solPath).id, firstProblem.id);
 
-  // Filter checks
-  tree.setSearchQuery(anchors[0].anchor.title);
-  const filteredAnchors = await tree.getChildren(subtopics[0]);
-  assert.ok(filteredAnchors.some((a) => a.anchor.id === anchors[0].anchor.id));
+  // Solved problems must disappear from default unsolved suggestions view
+  await store.setStatus(firstProblem.id, "solved");
+  const afterSolved = await tree.getChildren(anchors[0]);
+  assert.ok(!afterSolved.some((item) => item.problem.id === firstProblem.id), "Solved problem must be excluded from suggestions");
+  tree.setStatusFilter("solved");
+  const onlySolved = await tree.getChildren(anchors[0]);
+  assert.ok(onlySolved.some((item) => item.problem.id === firstProblem.id));
   tree.clearFilters();
+  await store.setStatus(firstProblem.id, "unsolved");
 });

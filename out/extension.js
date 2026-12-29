@@ -1172,6 +1172,57 @@ function activate(context) {
     );
   }
 
+  async function markSlugsSolved(lcSlugs, gfgSlugs) {
+    let newlyMarked = 0;
+    const allProblems = [...treeProvider.getAllProblems(), ...(treeProvider.allSuggestedProblems || [])];
+    for (const p of allProblems) {
+      const lcSlug = String(p.leetcodeSlug || "").toLowerCase();
+      const gfgSlug = String(p.gfgSlug || "").toLowerCase();
+      const hit = (lcSlug && lcSlugs.has(lcSlug)) || (gfgSlug && gfgSlugs.has(gfgSlug));
+      if (!hit) continue;
+      if (treeProvider.statuses[p.id] !== "solved") {
+        await progressStore.setStatus(p.id, "solved");
+        newlyMarked += 1;
+      }
+    }
+    treeProvider.refresh();
+    await updateStatusBar();
+    return newlyMarked;
+  }
+
+  function postHttpsJson(url, headers, payloadObj) {
+    return new Promise((resolve, reject) => {
+      const payload = JSON.stringify(payloadObj);
+      const req = https.request(
+        url,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0",
+            ...headers
+          },
+          timeout: 15000
+        },
+        (res) => {
+          const chunks = [];
+          res.on("data", (c) => chunks.push(c));
+          res.on("end", () => {
+            try {
+              resolve(JSON.parse(Buffer.concat(chunks).toString("utf8")));
+            } catch (err) {
+              reject(err);
+            }
+          });
+        }
+      );
+      req.on("timeout", () => req.destroy(new Error(`Request timed out: ${url}`)));
+      req.on("error", reject);
+      req.write(payload);
+      req.end();
+    });
+  }
+
   async function handleSyncLeetCodeProfile() {
     const cfg = vscode.workspace.getConfiguration("tufStriver");
     const defaultUser = cfg.get("leetcodeUsername", "sky_13");
@@ -1185,61 +1236,97 @@ function activate(context) {
       await cfg.update("leetcodeUsername", cleanUser, vscode.ConfigurationTarget.Global);
     }
 
-    const recentSlugs = await new Promise((resolve, reject) => {
-      const payload = JSON.stringify({
-        query: "query($u:String!, $limit:Int!){ recentAcSubmissionList(username:$u, limit:$limit){ titleSlug } }",
-        variables: { u: cleanUser, limit: 100 }
-      });
-      const req = https.request(
-        "https://leetcode.com/graphql",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "User-Agent": "Mozilla/5.0",
-            Referer: "https://leetcode.com/"
-          },
-          timeout: 15000
-        },
-        (res) => {
-          const chunks = [];
-          res.on("data", (c) => chunks.push(c));
-          res.on("end", () => {
-            try {
-              const json = JSON.parse(Buffer.concat(chunks).toString("utf8"));
-              const rows = json && json.data && json.data.recentAcSubmissionList;
-              resolve(
-                Array.isArray(rows)
-                  ? rows.map((r) => String(r.titleSlug || "").toLowerCase()).filter(Boolean)
-                  : []
-              );
-            } catch (err) {
-              reject(err);
-            }
-          });
-        }
-      );
-      req.on("timeout", () => req.destroy(new Error("LeetCode profile request timed out")));
-      req.on("error", reject);
-      req.write(payload);
-      req.end();
-    });
+    const session = context.secrets ? await context.secrets.get("tufStriver.leetcodeSession") : "";
+    const csrf = context.secrets ? await context.secrets.get("tufStriver.leetcodeCsrf") : "";
+    const slugSet = new Set();
 
-    const slugSet = new Set(recentSlugs);
-    let newlyMarked = 0;
-    const allProblems = [...treeProvider.getAllProblems(), ...(treeProvider.allSuggestedProblems || [])];
-    for (const p of allProblems) {
-      const slug = String(p.leetcodeSlug || "").toLowerCase();
-      if (!slug || !slugSet.has(slug)) continue;
-      if (treeProvider.statuses[p.id] !== "solved") {
-        await progressStore.setStatus(p.id, "solved");
-        newlyMarked += 1;
+    // If user is signed in to LeetCode in extension, fetch full solved list across pages.
+    if (session && csrf) {
+      try {
+        for (let skip = 0; skip < 1000; skip += 100) {
+          const json = await postHttpsJson(
+            "https://leetcode.com/graphql",
+            {
+              Referer: "https://leetcode.com/",
+              "x-csrftoken": csrf,
+              Cookie: `LEETCODE_SESSION=${session}; csrftoken=${csrf}`
+            },
+            {
+              query: "query($f:UserProgressQuestionListInput){ userProgressQuestionList(filters:$f){ totalNum questions{ titleSlug questionStatus } } }",
+              variables: { f: { skip, limit: 100, questionStatus: "SOLVED" } }
+            }
+          );
+          const rows = json && json.data && json.data.userProgressQuestionList && json.data.userProgressQuestionList.questions;
+          if (!Array.isArray(rows) || rows.length === 0) break;
+          for (const r of rows) {
+            if (r.titleSlug) slugSet.add(String(r.titleSlug).toLowerCase());
+          }
+          if (rows.length < 100) break;
+        }
+      } catch {
+        // Fall through to public recentAcSubmissionList
       }
     }
-    treeProvider.refresh();
-    await updateStatusBar();
+
+    try {
+      const json = await postHttpsJson(
+        "https://leetcode.com/graphql",
+        { Referer: "https://leetcode.com/" },
+        {
+          query: "query($u:String!, $limit:Int!){ recentAcSubmissionList(username:$u, limit:$limit){ titleSlug } }",
+          variables: { u: cleanUser, limit: 100 }
+        }
+      );
+      const rows = json && json.data && json.data.recentAcSubmissionList;
+      for (const r of Array.isArray(rows) ? rows : []) {
+        if (r.titleSlug) slugSet.add(String(r.titleSlug).toLowerCase());
+      }
+    } catch (err) {
+      if (slugSet.size === 0) throw err;
+    }
+
+    const newlyMarked = await markSlugsSolved(slugSet, new Set());
     vscode.window.showInformationMessage(
-      `Synced ${slugSet.size} recent AC problem(s) from LeetCode (${cleanUser}). Marked ${newlyMarked} problem(s) as solved.`
+      `Synced ${slugSet.size} solved LeetCode problem(s) for "${cleanUser}". Marked ${newlyMarked} problem(s) as solved.`
+    );
+  }
+
+  async function handleSyncGfgProfile() {
+    const cfg = vscode.workspace.getConfiguration("tufStriver");
+    const defaultUser = cfg.get("gfgUsername", "");
+    const handle = await vscode.window.showInputBox({
+      prompt: "Enter your GeeksforGeeks handle to sync solved problems",
+      placeHolder: "your-gfg-handle",
+      value: defaultUser || ""
+    });
+    if (!handle || !handle.trim()) return;
+    const cleanHandle = handle.trim();
+    if (cleanHandle !== defaultUser) {
+      await cfg.update("gfgUsername", cleanHandle, vscode.ConfigurationTarget.Global);
+    }
+
+    const json = await postHttpsJson(
+      "https://practiceapi.geeksforgeeks.org/api/v1/user/problems/submissions/",
+      {},
+      { handle: cleanHandle, requestType: "", year: "", month: "" }
+    );
+    if (!json || json.status !== "success") {
+      throw new Error((json && json.message) || `Could not load GfG submissions for "${cleanHandle}"`);
+    }
+
+    const gfgSlugs = new Set();
+    const result = json.result && typeof json.result === "object" ? json.result : {};
+    for (const bucket of Object.values(result)) {
+      if (!bucket || typeof bucket !== "object") continue;
+      for (const item of Object.values(bucket)) {
+        const slug = String((item && item.slug) || "").trim().toLowerCase();
+        if (slug) gfgSlugs.add(slug);
+      }
+    }
+
+    const newlyMarked = await markSlugsSolved(new Set(), gfgSlugs);
+    vscode.window.showInformationMessage(
+      `Synced ${gfgSlugs.size} solved GfG problem(s) for "${cleanHandle}". Marked ${newlyMarked} problem(s) as solved.`
     );
   }
 
@@ -1275,7 +1362,8 @@ function activate(context) {
     tracker.onDidTick((snapshot) => postTimerToPanel(snapshot)),
     vscode.commands.registerCommand("tufStriver.pickLanguage", () => handlePickLanguage()),
     vscode.commands.registerCommand("tufStriver.organizeFolder", () => handleOrganizeFolder()),
-    vscode.commands.registerCommand("tufStriver.syncLeetCodeProfile", () => handleSyncLeetCodeProfile())
+    vscode.commands.registerCommand("tufStriver.syncLeetCodeProfile", () => handleSyncLeetCodeProfile()),
+    vscode.commands.registerCommand("tufStriver.syncGfgProfile", () => handleSyncGfgProfile())
   );
 
   if (typeof cacheStore.getAllLeetCodeMatches === "function") {

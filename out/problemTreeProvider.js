@@ -516,7 +516,9 @@ class ProblemTreeProvider {
     }
 
     if (element.nodeType === "suggested-anchor") {
-      return element.filteredSuggestions.map((p, idx) => this.makeProblemNode(p, idx + 1));
+      return element.anchor.suggestions
+        .filter((s) => this.matchesSuggestionFilter(s))
+        .map((p, idx) => this.makeProblemNode(p, idx + 1));
     }
 
     if (element.nodeType === "favorites") {
@@ -583,13 +585,23 @@ class ProblemTreeProvider {
     return [];
   }
 
+  matchesSuggestionFilter(problem) {
+    const status = this.statuses[problem.id] || "unsolved";
+    // Suggested Practice section must only show problems unsolved on their respective platforms
+    // (unless the user explicitly filters to "solved" or "attempted").
+    if (this.statusFilter === "all" && status === "solved") {
+      return false;
+    }
+    return this.matchesFilter(problem);
+  }
+
   makeSuggestedSheetNode(label, groups) {
     let total = 0;
     let solved = 0;
     for (const g of groups) {
       for (const anchor of g.anchors) {
         for (const s of anchor.suggestions) {
-          if (!this.matchesFilter(s)) continue;
+          if (!this.matchesSuggestionFilter(s)) continue;
           total += 1;
           if (this.statuses[s.id] === "solved") solved += 1;
         }
@@ -600,19 +612,17 @@ class ProblemTreeProvider {
     item.sheetType = "a2z-suggested";
     item.groups = groups;
     item.contextValue = "sheet";
-    item.description = `${solved}/${total} LC+GfG`;
+    item.description = `${total} unsolved LC+GfG`;
     item.iconPath = new vscode.ThemeIcon("sparkle");
     return item;
   }
 
   makeSuggestedStepNode(group) {
     let total = 0;
-    let solved = 0;
     for (const anchor of group.anchors) {
       for (const s of anchor.suggestions) {
-        if (!this.matchesFilter(s)) continue;
+        if (!this.matchesSuggestionFilter(s)) continue;
         total += 1;
-        if (this.statuses[s.id] === "solved") solved += 1;
       }
     }
     const item = new vscode.TreeItem(
@@ -623,19 +633,17 @@ class ProblemTreeProvider {
     item.group = group;
     item.filteredCount = total;
     item.contextValue = "group";
-    item.description = `${solved}/${total}`;
+    item.description = `${total} unsolved`;
     item.iconPath = new vscode.ThemeIcon("folder");
     return item;
   }
 
   makeSuggestedSubtopicNode(subtopic) {
     let total = 0;
-    let solved = 0;
     for (const anchor of subtopic.anchors) {
       for (const s of anchor.suggestions) {
-        if (!this.matchesFilter(s)) continue;
+        if (!this.matchesSuggestionFilter(s)) continue;
         total += 1;
-        if (this.statuses[s.id] === "solved") solved += 1;
       }
     }
     const item = new vscode.TreeItem(
@@ -646,14 +654,13 @@ class ProblemTreeProvider {
     item.subtopic = subtopic;
     item.filteredCount = total;
     item.contextValue = "subtopic";
-    item.description = `${solved}/${total}`;
+    item.description = `${total} unsolved`;
     item.iconPath = new vscode.ThemeIcon("list-tree");
     return item;
   }
 
   makeSuggestedAnchorNode(anchor) {
-    const filtered = anchor.suggestions.filter((s) => this.matchesFilter(s));
-    const solved = filtered.filter((s) => this.statuses[s.id] === "solved").length;
+    const filtered = anchor.suggestions.filter((s) => this.matchesSuggestionFilter(s));
     const lcCount = filtered.filter((s) => Boolean(s.leetcodeUrl)).length;
     const gfgCount = filtered.filter((s) => Boolean(s.gfgUrl)).length;
     const item = new vscode.TreeItem(
@@ -665,14 +672,9 @@ class ProblemTreeProvider {
     item.filteredSuggestions = filtered;
     item.filteredCount = filtered.length;
     item.contextValue = "suggestedAnchor";
-    item.description = `${solved}/${filtered.length} · ${lcCount} LC | ${gfgCount} GfG`;
+    item.description = `${filtered.length} (${lcCount} LC | ${gfgCount} GfG)`;
     item.tooltip = `${anchor.title} (${anchor.difficulty})\n${filtered.length} unique unsolved practice problems (${lcCount} LeetCode, ${gfgCount} GeeksforGeeks)`;
-    item.iconPath = new vscode.ThemeIcon(
-      filtered.length > 0 && solved === filtered.length ? "pass-filled" : "lightbulb",
-      filtered.length > 0 && solved === filtered.length
-        ? new vscode.ThemeColor("charts.green")
-        : undefined
-    );
+    item.iconPath = new vscode.ThemeIcon("lightbulb");
     return item;
   }
 
