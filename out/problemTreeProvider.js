@@ -132,6 +132,7 @@ function loadSuggestions(filePath) {
 
 function buildSuggestedGroups(a2zGroups, suggestionsMap) {
   if (!suggestionsMap || Object.keys(suggestionsMap).length === 0) return [];
+  const diffOrd = { Easy: 0, Medium: 1, Hard: 2 };
   const groups = [];
   for (const g of a2zGroups) {
     const mapAnchor = (q, idx) => {
@@ -163,12 +164,24 @@ function buildSuggestedGroups(a2zGroups, suggestionsMap) {
       };
     };
 
+    const orderAnchorsForBeginners = (list) => {
+      const sorted = [...list].sort(
+        (a, b) => (diffOrd[a.difficulty] ?? 1) - (diffOrd[b.difficulty] ?? 1)
+      );
+      sorted.forEach((a, i) => {
+        a.orderIndex = i + 1;
+      });
+      return sorted;
+    };
+
     let subtopics = [];
     let anchors = [];
     if (Array.isArray(g.subtopics) && g.subtopics.length > 0) {
       subtopics = g.subtopics
         .map((sub) => {
-          const subAnchors = sub.questions.map((q, idx) => mapAnchor(q, idx)).filter(Boolean);
+          const subAnchors = orderAnchorsForBeginners(
+            sub.questions.map((q, idx) => mapAnchor(q, idx)).filter(Boolean)
+          );
           anchors.push(...subAnchors);
           return {
             sheetType: "a2z-suggested",
@@ -181,7 +194,9 @@ function buildSuggestedGroups(a2zGroups, suggestionsMap) {
         })
         .filter((sub) => sub.anchors.length > 0);
     } else {
-      anchors = g.questions.map((q, idx) => mapAnchor(q, idx)).filter(Boolean);
+      anchors = orderAnchorsForBeginners(
+        g.questions.map((q, idx) => mapAnchor(q, idx)).filter(Boolean)
+      );
     }
 
     if (anchors.length > 0) {
@@ -797,6 +812,9 @@ class ProblemTreeProvider {
       descParts.push(problem.difficulty);
     } else {
       descParts.push(problem.difficulty);
+    }
+    if (problem.sheetType === "a2z-suggested" && problem.duration) {
+      descParts.push(problem.duration);
     }
     if (problem.itemType === "theory") descParts.push("Theory");
     if (problem.itemType === "contest") descParts.push("Contest");

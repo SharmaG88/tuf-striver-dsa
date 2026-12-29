@@ -35,10 +35,15 @@ test("bundled a2zSuggestions.json has >= 10 unique LC/GfG items per A2Z coding p
   const seen = new Set();
   const entries = Object.entries(map);
   assert.ok(entries.length >= 460, `Expected >= 460 covered A2Z problems, got ${entries.length}`);
+  const diffRank = { Easy: 0, Medium: 1, Hard: 2 };
 
   for (const [parentId, list] of entries) {
     assert.ok(Array.isArray(list) && list.length >= 10, `${parentId} has < 10 suggestions`);
+    let prevDiff = 0;
     for (const s of list) {
+      const dr = diffRank[s.difficulty] ?? 1;
+      assert.ok(dr >= prevDiff, `${parentId} suggestions not sorted Easy->Medium->Hard`);
+      prevDiff = dr;
       const slug = (s.leetcodeSlug || s.gfgSlug || "").toLowerCase();
       assert.ok(slug, `${parentId} has item missing slug`);
       const key = `${s.platform}:${slug}`;
@@ -69,6 +74,13 @@ test("ProblemTreeProvider exposes 5. Suggested Practice A2Z hierarchy, lookup, f
   assert.ok(subtopics.length > 0);
   const anchors = await tree.getChildren(subtopics[0]);
   assert.ok(anchors.length > 0 && anchors[0].nodeType === "suggested-anchor");
+  const diffRank = { Easy: 0, Medium: 1, Hard: 2 };
+  for (let i = 1; i < anchors.length; i += 1) {
+    assert.ok(
+      diffRank[anchors[i].anchor.difficulty] >= diffRank[anchors[i - 1].anchor.difficulty],
+      "Anchors inside subtopic must be ordered Easy -> Medium -> Hard"
+    );
+  }
 
   const suggestedItems = await tree.getChildren(anchors[0]);
   assert.ok(suggestedItems.length >= 10);
