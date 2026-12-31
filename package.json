@@ -1,477 +1,659 @@
 {
-	"name": "tuf-striver-dsa",
-	"displayName": "TUF Striver DSA",
-	"description": "takeUforward Striver A2Z DSA Sheet (20 Steps, 511 items), SDE Sheet (29 Topics), Planly (354 sequential items), Pattern Mastery (179 sequential items), & Suggested Practice A2Z (4,690 unique unsolved LC+GfG problems) for Antigravity IDE & VS Code.",
-	"version": "1.7.0",
-	"publisher": "SharmaG88",
-	"author": {
-		"name": "SharmaG88"
-	},
-	"license": "MIT",
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/SharmaG88/tuf-striver-dsa.git"
-	},
-	"homepage": "https://github.com/SharmaG88/tuf-striver-dsa#readme",
-	"bugs": {
-		"url": "https://github.com/SharmaG88/tuf-striver-dsa/issues"
-	},
-	"engines": {
-		"vscode": "^1.85.0"
-	},
-	"categories": [
-		"Education",
-		"Programming Languages",
-		"Testing"
-	],
-	"keywords": [
-		"takeuforward",
-		"striver",
-		"a2z dsa",
-		"sde sheet",
-		"dsa",
-		"cpp",
-		"leetcode",
-		"geeksforgeeks"
-	],
-	"activationEvents": [
-		"onStartupFinished"
-	],
-	"main": "./out/extension.js",
-	"scripts": {
-		"test": "node test/run-all.js"
-	},
-	"contributes": {
-		"viewsContainers": {
-			"activitybar": [
-				{
-					"id": "tufStriver",
-					"title": "TUF Striver DSA",
-					"icon": "media/icon.svg"
-				}
-			]
-		},
-		"views": {
-			"tufStriver": [
-				{
-					"id": "tufStriverProblems",
-					"name": "A2Z, SDE, Planly, Patterns & Suggested"
-				}
-			]
-		},
-		"commands": [
-			{
-				"command": "tufStriver.refresh",
-				"title": "TUF: Refresh Sheet Cache",
-				"icon": "$(refresh)"
-			},
-			{
-				"command": "tufStriver.openProblem",
-				"title": "TUF: Open Problem Description",
-				"icon": "$(book)"
-			},
-			{
-				"command": "tufStriver.search",
-				"title": "TUF: Search Problems",
-				"icon": "$(search)"
-			},
-			{
-				"command": "tufStriver.filterByDifficulty",
-				"title": "TUF: Filter by Difficulty",
-				"icon": "$(filter)"
-			},
-			{
-				"command": "tufStriver.filterByTag",
-				"title": "TUF: Filter by Topic Tag",
-				"icon": "$(tag)"
-			},
-			{
-				"command": "tufStriver.setStatusFilter",
-				"title": "TUF: Filter by Status"
-			},
-			{
-				"command": "tufStriver.clearFilters",
-				"title": "TUF: Clear All Filters",
-				"icon": "$(clear-all)"
-			},
-			{
-				"command": "tufStriver.runSample",
-				"title": "TUF: Run Test Cases",
-				"icon": "$(play)"
-			},
-			{
-				"command": "tufStriver.submitToLeetCode",
-				"title": "TUF: Submit to LeetCode",
-				"icon": "$(cloud-upload)"
-			},
-			{
-				"command": "tufStriver.submitToTuf",
-				"title": "TUF: Submit to takeUforward",
-				"icon": "$(globe)"
-			},
-			{
-				"command": "tufStriver.submitToGfg",
-				"title": "TUF: Submit to GeeksforGeeks",
-				"icon": "$(symbol-method)"
-			},
-			{
-				"command": "tufStriver.submitToCodeforces",
-				"title": "TUF: Submit to Codeforces",
-				"icon": "$(flame)"
-			},
-			{
-				"command": "tufStriver.quickOpenPlatform",
-				"title": "TUF: Open on Platform (Quick Pick if Multiple)"
-			},
-			{
-				"command": "tufStriver.matchLeetCode",
-				"title": "TUF: Find / Link LeetCode, GfG or Codeforces Match",
-				"icon": "$(link)"
-			},
-			{
-				"command": "tufStriver.leetcodeSignIn",
-				"title": "TUF: Sign In to LeetCode"
-			},
-			{
-				"command": "tufStriver.leetcodeSignOut",
-				"title": "TUF: Sign Out of LeetCode"
-			},
-			{
-				"command": "tufStriver.openInBrowser",
-				"title": "TUF: Open in Browser with My Code (copies it; auto-pastes with the browser helper)",
-				"icon": "$(link-external)"
-			},
-			{
-				"command": "tufStriver.markSolved",
-				"title": "TUF: Mark as Solved",
-				"icon": "$(check)"
-			},
-			{
-				"command": "tufStriver.markUnsolved",
-				"title": "TUF: Mark as Unsolved",
-				"icon": "$(circle-slash)"
-			},
-			{
-				"command": "tufStriver.pickLanguage",
-				"title": "TUF: Change Language for This Problem"
-			},
-			{
-				"command": "tufStriver.organizeFolder",
-				"title": "TUF: Organize Striver Workspace Folders",
-				"icon": "$(folder-library)"
-			},
-			{
-				"command": "tufStriver.syncLeetCodeProfile",
-				"title": "TUF: Sync Solved Status from LeetCode Profile (sky_13)",
-				"icon": "$(sync)"
-			},
-			{
-				"command": "tufStriver.syncGfgProfile",
-				"title": "TUF: Sync Solved Status from GeeksforGeeks Profile",
-				"icon": "$(sync)"
-			},
-			{
-				"command": "tufStriver.toggleFavorite",
-				"title": "TUF: Toggle Favourite",
-				"icon": "$(star)"
-			},
-			{
-				"command": "tufStriver.addFavorite",
-				"title": "TUF: Add to Favourites",
-				"icon": "$(star-empty)"
-			},
-			{
-				"command": "tufStriver.removeFavorite",
-				"title": "TUF: Remove from Favourites",
-				"icon": "$(star-full)"
-			},
-			{
-				"command": "tufStriver.startSession",
-				"title": "TUF: Start Practice Session (time + target)",
-				"icon": "$(target)"
-			},
-			{
-				"command": "tufStriver.endSession",
-				"title": "TUF: End Practice Session"
-			},
-			{
-				"command": "tufStriver.sessionMenu",
-				"title": "TUF: Practice Session..."
-			},
-			{
-				"command": "tufStriver.timerMenu",
-				"title": "TUF: Problem Timer..."
-			},
-			{
-				"command": "tufStriver.toggleTimer",
-				"title": "TUF: Pause / Resume Problem Timer"
-			},
-			{
-				"command": "tufStriver.resetTimer",
-				"title": "TUF: Reset Problem Timer"
-			},
-			{
-				"command": "tufStriver.setupBrowserHelper",
-				"title": "TUF: Set Up Browser Auto-Paste"
-			}
-		],
-		"keybindings": [
-			{
-				"command": "tufStriver.runSample",
-				"key": "ctrl+alt+r",
-				"mac": "cmd+alt+r",
-				"when": "editorTextFocus && tufStriver.hasActiveProblem"
-			},
-			{
-				"command": "tufStriver.submitToTuf",
-				"key": "ctrl+alt+t",
-				"mac": "cmd+alt+t",
-				"when": "editorTextFocus && tufStriver.hasActiveProblem && !gfgPractice.hasActiveProblem"
-			},
-			{
-				"command": "tufStriver.submitToGfg",
-				"key": "ctrl+alt+g",
-				"mac": "cmd+alt+g",
-				"when": "editorTextFocus && tufStriver.hasActiveProblem && !gfgPractice.hasActiveProblem"
-			},
-			{
-				"command": "tufStriver.submitToLeetCode",
-				"key": "ctrl+alt+l",
-				"mac": "cmd+alt+l",
-				"when": "editorTextFocus && tufStriver.hasActiveProblem && !gfgPractice.hasActiveProblem"
-			}
-		],
-		"menus": {
-			"view/title": [
-				{
-					"command": "tufStriver.search",
-					"when": "view == tufStriverProblems",
-					"group": "navigation@1"
-				},
-				{
-					"command": "tufStriver.filterByDifficulty",
-					"when": "view == tufStriverProblems",
-					"group": "navigation@2"
-				},
-				{
-					"command": "tufStriver.filterByTag",
-					"when": "view == tufStriverProblems",
-					"group": "navigation@3"
-				},
-				{
-					"command": "tufStriver.setStatusFilter",
-					"when": "view == tufStriverProblems",
-					"group": "navigation@4"
-				},
-				{
-					"command": "tufStriver.clearFilters",
-					"when": "view == tufStriverProblems",
-					"group": "navigation@5"
-				},
-				{
-					"command": "tufStriver.organizeFolder",
-					"when": "view == tufStriverProblems",
-					"group": "navigation@6"
-				},
-				{
-					"command": "tufStriver.refresh",
-					"when": "view == tufStriverProblems",
-					"group": "navigation@7"
-				},
-				{
-					"command": "tufStriver.startSession",
-					"when": "view == tufStriverProblems",
-					"group": "1_session@1"
-				}
-			],
-			"view/item/context": [
-				{
-					"command": "tufStriver.markSolved",
-					"when": "view == tufStriverProblems && viewItem =~ /^problem-unsolved/",
-					"group": "inline@1"
-				},
-				{
-					"command": "tufStriver.markUnsolved",
-					"when": "view == tufStriverProblems && viewItem =~ /^problem-solved/",
-					"group": "inline@1"
-				},
-				{
-					"command": "tufStriver.addFavorite",
-					"when": "view == tufStriverProblems && viewItem =~ /^problem-(un)?solved$/",
-					"group": "inline@2"
-				},
-				{
-					"command": "tufStriver.removeFavorite",
-					"when": "view == tufStriverProblems && viewItem =~ /^problem-.*-favorite$/",
-					"group": "inline@2"
-				},
-				{
-					"command": "tufStriver.submitToLeetCode",
-					"when": "view == tufStriverProblems && viewItem =~ /^problem/",
-					"group": "1_actions@1"
-				},
-				{
-					"command": "tufStriver.submitToTuf",
-					"when": "view == tufStriverProblems && viewItem =~ /^problem/",
-					"group": "1_actions@2"
-				},
-				{
-					"command": "tufStriver.matchLeetCode",
-					"when": "view == tufStriverProblems && viewItem =~ /^problem/",
-					"group": "1_actions@3"
-				},
-				{
-					"command": "tufStriver.openInBrowser",
-					"when": "view == tufStriverProblems && viewItem =~ /^problem/",
-					"group": "1_actions@4"
-				},
-				{
-					"command": "tufStriver.markSolved",
-					"when": "view == tufStriverProblems && viewItem =~ /^problem-unsolved/",
-					"group": "2_status@1"
-				},
-				{
-					"command": "tufStriver.markUnsolved",
-					"when": "view == tufStriverProblems && viewItem =~ /^problem-solved/",
-					"group": "2_status@1"
-				},
-				{
-					"command": "tufStriver.addFavorite",
-					"when": "view == tufStriverProblems && viewItem =~ /^problem-(un)?solved$/",
-					"group": "3_favorite@1"
-				},
-				{
-					"command": "tufStriver.removeFavorite",
-					"when": "view == tufStriverProblems && viewItem =~ /^problem-.*-favorite$/",
-					"group": "3_favorite@1"
-				}
-			],
-			"editor/title": [
-				{
-					"command": "tufStriver.openProblem",
-					"when": "tufStriver.hasActiveProblem",
-					"group": "navigation@0"
-				},
-				{
-					"command": "tufStriver.runSample",
-					"when": "tufStriver.hasActiveProblem",
-					"group": "navigation@1"
-				},
-				{
-					"command": "tufStriver.submitToLeetCode",
-					"when": "tufStriver.hasActiveProblem",
-					"group": "navigation@2"
-				},
-				{
-					"command": "tufStriver.submitToTuf",
-					"when": "tufStriver.hasActiveProblem",
-					"group": "navigation@3"
-				},
-				{
-					"command": "tufStriver.openInBrowser",
-					"when": "tufStriver.hasActiveProblem",
-					"group": "navigation@4"
-				},
-				{
-					"command": "tufStriver.markSolved",
-					"when": "tufStriver.hasActiveProblem && !tufStriver.activeSolved",
-					"group": "navigation@5"
-				},
-				{
-					"command": "tufStriver.markUnsolved",
-					"when": "tufStriver.hasActiveProblem && tufStriver.activeSolved",
-					"group": "navigation@5"
-				}
-			],
-			"commandPalette": [
-				{
-					"command": "tufStriver.addFavorite",
-					"when": "false"
-				},
-				{
-					"command": "tufStriver.removeFavorite",
-					"when": "false"
-				},
-				{
-					"command": "tufStriver.toggleFavorite",
-					"when": "tufStriver.hasActiveProblem"
-				}
-			]
-		},
-		"configuration": {
-			"title": "TUF Striver DSA",
-			"properties": {
-				"tufStriver.defaultLanguage": {
-					"type": "string",
-					"enum": [
-						"cpp",
-						"java",
-						"python",
-						"javascript",
-						"c"
-					],
-					"default": "cpp",
-					"description": "Default language used when opening a problem."
-				},
-				"tufStriver.workspaceStorageFolder": {
-					"type": "string",
-					"default": "Striver",
-					"description": "Folder relative to workspace root where takeUforward / Striver solution files are stored."
-				},
-				"tufStriver.compilerPaths": {
-					"type": "object",
-					"default": {},
-					"description": "Override compiler/interpreter executables per language (e.g. {\"cpp\": \"C:/msys64/mingw64/bin/g++.exe\"})."
-				},
-				"tufStriver.autoMarkSolved": {
-					"type": "boolean",
-					"default": true,
-					"description": "Automatically mark a problem as solved when all sample test cases with expected output pass."
-				},
-				"tufStriver.leetcodeUsername": {
-					"type": "string",
-					"default": "sky_13",
-					"description": "Public LeetCode username used when syncing recently accepted submissions."
-				},
-				"tufStriver.gfgUsername": {
-					"type": "string",
-					"default": "",
-					"description": "GeeksforGeeks handle used when syncing solved GfG submissions."
-				},
-				"tufStriver.autoPasteInBrowser": {
-					"type": "boolean",
-					"default": true,
-					"description": "When opening a problem on LeetCode, GfG, takeUforward or Codeforces, send your code along in the link so the DSA Paste Helper browser extension can put it into the site's editor (run \"TUF: Set Up Browser Auto-Paste\" once). The code is always copied to the clipboard as well. Turn off to open the plain link."
-				},
-				"tufStriver.timer.enabled": {
-					"type": "boolean",
-					"default": true,
-					"description": "Show a per-problem timer in the status bar and the problem panel."
-				},
-				"tufStriver.timer.idleMinutes": {
-					"type": "number",
-					"default": 5,
-					"minimum": 1,
-					"description": "Pause the problem timer automatically after this many minutes without typing or switching editors."
-				},
-				"tufStriver.session.defaultMinutes": {
-					"type": "number",
-					"default": 60,
-					"minimum": 1,
-					"description": "Default length of a practice session, in minutes."
-				},
-				"tufStriver.session.defaultTarget": {
-					"type": "number",
-					"default": 10,
-					"minimum": 1,
-					"description": "Default number of problems to solve in a practice session."
-				},
-				"tufStriver.session.showStartButton": {
-					"type": "boolean",
-					"default": true,
-					"description": "Show a \"Start session\" button in the status bar when no practice session is running."
-				}
-			}
-		}
-	}
+  "name": "tuf-striver-dsa",
+  "displayName": "TUF Striver DSA",
+  "description": "Standalone VS Code & Antigravity IDE extension for solving Striver's A2Z DSA Sheet, SDE Sheet, Planly, Pattern Mastery, and Suggested Practice A2Z — with Glassmorphic Judge UI, 9-language runner, LeetCode/GfG harnesses, Preview webview, handle sync, practice sessions, and problem timer.",
+  "version": "2.0.0",
+  "publisher": "SharmaG88",
+  "author": {
+    "name": "SharmaG88"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SharmaG88/tuf-striver-dsa.git"
+  },
+  "homepage": "https://github.com/SharmaG88/tuf-striver-dsa#readme",
+  "bugs": {
+    "url": "https://github.com/SharmaG88/tuf-striver-dsa/issues"
+  },
+  "icon": "resources/tuf.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Education",
+    "Programming Languages",
+    "Testing"
+  ],
+  "keywords": [
+    "takeuforward",
+    "striver",
+    "a2z",
+    "sde sheet",
+    "planly",
+    "pattern mastery",
+    "dsa",
+    "leetcode",
+    "geeksforgeeks",
+    "judge"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tuf-striver-container",
+          "title": "TUF Striver",
+          "icon": "resources/tuf.svg"
+        }
+      ]
+    },
+    "views": {
+      "tuf-striver-container": [
+        {
+          "id": "tufExplorer",
+          "name": "Problems"
+        },
+        {
+          "type": "webview",
+          "id": "tuf.judgeView",
+          "name": "Judge"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "tuf.refreshExplorer",
+        "title": "Refresh",
+        "category": "TUF Striver",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "tuf.searchProblem",
+        "title": "Search Problem",
+        "category": "TUF Striver",
+        "icon": "$(search)"
+      },
+      {
+        "command": "tuf.pickOne",
+        "title": "Pick One",
+        "category": "TUF Striver",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "tuf.sortProblems",
+        "title": "Sort Problems",
+        "category": "TUF Striver",
+        "icon": "$(sort-precedence)"
+      },
+      {
+        "command": "tuf.toggleHideSolved",
+        "title": "Toggle Hide Solved Problems",
+        "category": "TUF Striver",
+        "icon": "$(eye-closed)"
+      },
+      {
+        "command": "tuf.filterByDifficulty",
+        "title": "Filter by Difficulty",
+        "category": "TUF Striver",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "tuf.filterByTag",
+        "title": "Filter by Topic / Pattern Tag",
+        "category": "TUF Striver",
+        "icon": "$(tag)"
+      },
+      {
+        "command": "tuf.clearFilters",
+        "title": "Clear Filters",
+        "category": "TUF Striver",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "tuf.previewProblem",
+        "title": "Preview Problem",
+        "category": "TUF Striver",
+        "icon": "$(book)"
+      },
+      {
+        "command": "tuf.showProblem",
+        "title": "Show Problem / Code Now",
+        "category": "TUF Striver",
+        "icon": "$(code)"
+      },
+      {
+        "command": "tuf.testSolution",
+        "title": "Test Solution (Run All)",
+        "category": "TUF Striver",
+        "icon": "$(play)"
+      },
+      {
+        "command": "tuf.submitSolution",
+        "title": "Smart Submit / Copy & Open",
+        "category": "TUF Striver",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "tuf.submitToLeetCode",
+        "title": "Submit to LeetCode",
+        "category": "TUF Striver"
+      },
+      {
+        "command": "tuf.submitToTuf",
+        "title": "Submit to takeUforward",
+        "category": "TUF Striver"
+      },
+      {
+        "command": "tuf.submitToGfg",
+        "title": "Submit to GeeksforGeeks",
+        "category": "TUF Striver"
+      },
+      {
+        "command": "tuf.submitToCodeforces",
+        "title": "Submit to Codeforces",
+        "category": "TUF Striver"
+      },
+      {
+        "command": "tuf.quickOpenPlatform",
+        "title": "Open on Platform...",
+        "category": "TUF Striver",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "tuf.matchPlatform",
+        "title": "Link / Match LeetCode, GfG or Codeforces",
+        "category": "TUF Striver",
+        "icon": "$(link)"
+      },
+      {
+        "command": "tuf.addFavorite",
+        "title": "Add to Favorites",
+        "category": "TUF Striver",
+        "icon": "$(star-empty)"
+      },
+      {
+        "command": "tuf.removeFavorite",
+        "title": "Remove from Favorites",
+        "category": "TUF Striver",
+        "icon": "$(star-full)"
+      },
+      {
+        "command": "tuf.toggleFavorite",
+        "title": "Toggle Favorite (★)",
+        "category": "TUF Striver",
+        "icon": "$(star)"
+      },
+      {
+        "command": "tuf.toggleSolved",
+        "title": "Toggle Solved / Unsolved",
+        "category": "TUF Striver",
+        "icon": "$(check)"
+      },
+      {
+        "command": "tuf.switchDefaultLanguage",
+        "title": "Switch Default Language",
+        "category": "TUF Striver"
+      },
+      {
+        "command": "tuf.organizeFolder",
+        "title": "Organize Striver Workspace Folders",
+        "category": "TUF Striver",
+        "icon": "$(folder-library)"
+      },
+      {
+        "command": "tuf.syncLeetCodeProfile",
+        "title": "Sync Solved from LeetCode Profile",
+        "category": "TUF Striver",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "tuf.syncGfgProfile",
+        "title": "Sync Solved from GeeksforGeeks Profile",
+        "category": "TUF Striver",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "tuf.leetcodeSignIn",
+        "title": "Sign In to LeetCode (Session Cookie)",
+        "category": "TUF Striver"
+      },
+      {
+        "command": "tuf.leetcodeSignOut",
+        "title": "Sign Out from LeetCode",
+        "category": "TUF Striver"
+      },
+      {
+        "command": "tuf.setupBrowserHelper",
+        "title": "Set Up Browser Auto-Paste Helper",
+        "category": "TUF Striver"
+      },
+      {
+        "command": "tuf.clearCache",
+        "title": "Clear Problem Cache",
+        "category": "TUF Striver"
+      },
+      {
+        "command": "tuf.startSession",
+        "title": "Start Practice Session (N problems in M minutes)",
+        "category": "TUF Striver",
+        "icon": "$(target)"
+      },
+      {
+        "command": "tuf.endSession",
+        "title": "End Practice Session",
+        "category": "TUF Striver"
+      },
+      {
+        "command": "tuf.sessionMenu",
+        "title": "Practice Session...",
+        "category": "TUF Striver"
+      },
+      {
+        "command": "tuf.timerMenu",
+        "title": "Problem Timer...",
+        "category": "TUF Striver"
+      },
+      {
+        "command": "tuf.toggleTimer",
+        "title": "Pause / Resume Problem Timer",
+        "category": "TUF Striver"
+      },
+      {
+        "command": "tuf.resetTimer",
+        "title": "Reset Problem Timer",
+        "category": "TUF Striver"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "tuf.searchProblem",
+          "when": "view == tufExplorer",
+          "group": "navigation@0"
+        },
+        {
+          "command": "tuf.filterByDifficulty",
+          "when": "view == tufExplorer",
+          "group": "navigation@1"
+        },
+        {
+          "command": "tuf.filterByTag",
+          "when": "view == tufExplorer",
+          "group": "navigation@2"
+        },
+        {
+          "command": "tuf.refreshExplorer",
+          "when": "view == tufExplorer",
+          "group": "navigation@3"
+        },
+        {
+          "command": "tuf.startSession",
+          "when": "view == tufExplorer",
+          "group": "navigation@4"
+        },
+        {
+          "command": "tuf.pickOne",
+          "when": "view == tufExplorer",
+          "group": "overflow@0"
+        },
+        {
+          "command": "tuf.sortProblems",
+          "when": "view == tufExplorer",
+          "group": "overflow@1"
+        },
+        {
+          "command": "tuf.toggleHideSolved",
+          "when": "view == tufExplorer",
+          "group": "overflow@2"
+        },
+        {
+          "command": "tuf.clearFilters",
+          "when": "view == tufExplorer",
+          "group": "overflow@3"
+        },
+        {
+          "command": "tuf.organizeFolder",
+          "when": "view == tufExplorer",
+          "group": "overflow@4"
+        },
+        {
+          "command": "tuf.syncLeetCodeProfile",
+          "when": "view == tufExplorer",
+          "group": "overflow@5"
+        },
+        {
+          "command": "tuf.syncGfgProfile",
+          "when": "view == tufExplorer",
+          "group": "overflow@6"
+        },
+        {
+          "command": "tuf.switchDefaultLanguage",
+          "when": "view == tufExplorer",
+          "group": "overflow@7"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "tuf.previewProblem",
+          "when": "view == tufExplorer && viewItem =~ /^problem/",
+          "group": "tuf@1"
+        },
+        {
+          "command": "tuf.showProblem",
+          "when": "view == tufExplorer && viewItem =~ /^problem/",
+          "group": "tuf@2"
+        },
+        {
+          "command": "tuf.toggleSolved",
+          "when": "view == tufExplorer && viewItem =~ /^problem/",
+          "group": "tuf@3"
+        },
+        {
+          "command": "tuf.matchPlatform",
+          "when": "view == tufExplorer && viewItem =~ /^problem/",
+          "group": "tuf@4"
+        },
+        {
+          "command": "tuf.quickOpenPlatform",
+          "when": "view == tufExplorer && viewItem =~ /^problem/",
+          "group": "tuf@5"
+        },
+        {
+          "command": "tuf.addFavorite",
+          "when": "view == tufExplorer && viewItem == problem",
+          "group": "inline"
+        },
+        {
+          "command": "tuf.removeFavorite",
+          "when": "view == tufExplorer && viewItem == problem-favorite",
+          "group": "inline"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "tuf.addFavorite",
+          "when": "never"
+        },
+        {
+          "command": "tuf.removeFavorite",
+          "when": "never"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "tuf.testSolution",
+          "when": "explorerResourceIsFolder == false",
+          "group": "tuf@1"
+        },
+        {
+          "command": "tuf.submitSolution",
+          "when": "explorerResourceIsFolder == false",
+          "group": "tuf@2"
+        },
+        {
+          "command": "tuf.previewProblem",
+          "when": "explorerResourceIsFolder == false",
+          "group": "tuf@3"
+        }
+      ],
+      "editor/context": [
+        {
+          "submenu": "tuf.editorAction",
+          "group": "navigation"
+        }
+      ],
+      "tuf.editorAction": [
+        {
+          "command": "tuf.testSolution",
+          "group": "tuf@1"
+        },
+        {
+          "command": "tuf.submitSolution",
+          "group": "tuf@2"
+        },
+        {
+          "command": "tuf.previewProblem",
+          "group": "tuf@3"
+        },
+        {
+          "command": "tuf.matchPlatform",
+          "group": "tuf@4"
+        },
+        {
+          "command": "tuf.toggleSolved",
+          "group": "tuf@5"
+        },
+        {
+          "command": "tuf.switchDefaultLanguage",
+          "group": "tuf@6"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "tuf.editorAction",
+        "label": "TUF Striver"
+      }
+    ],
+    "colors": [
+      {
+        "id": "tuf.easy",
+        "description": "Color for Easy difficulty TUF problems",
+        "defaults": {
+          "dark": "#22c55e",
+          "light": "#16a34a",
+          "highContrast": "#4ade80"
+        }
+      },
+      {
+        "id": "tuf.medium",
+        "description": "Color for Medium difficulty TUF problems",
+        "defaults": {
+          "dark": "#f59e0b",
+          "light": "#d97706",
+          "highContrast": "#fbbf24"
+        }
+      },
+      {
+        "id": "tuf.hard",
+        "description": "Color for Hard difficulty TUF problems",
+        "defaults": {
+          "dark": "#ef4444",
+          "light": "#dc2626",
+          "highContrast": "#f87171"
+        }
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "ctrl+alt+b",
+        "command": "tuf.testSolution"
+      },
+      {
+        "key": "ctrl+alt+s",
+        "command": "tuf.submitSolution"
+      },
+      {
+        "key": "ctrl+alt+d",
+        "command": "tuf.judgeView.focus"
+      }
+    ],
+    "configuration": {
+      "title": "TUF Striver Solver",
+      "properties": {
+        "tuf.leetcodeUsername": {
+          "type": "string",
+          "default": "sky_13",
+          "scope": "application",
+          "description": "Public LeetCode username for syncing accepted submissions"
+        },
+        "tuf.gfgUsername": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "GeeksforGeeks handle for syncing solved submissions"
+        },
+        "tuf.colorizeProblems": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "Colorize problems by difficulty in the Problems Explorer tree"
+        },
+        "tuf.hideSolved": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "description": "Hide solved problems in the Problems Explorer tree"
+        },
+        "tuf.problems.sortStrategy": {
+          "type": "string",
+          "default": "Default",
+          "scope": "application",
+          "enum": [
+            "Default",
+            "Difficulty (Easy -> Hard)",
+            "Difficulty (Hard -> Easy)",
+            "Name (A -> Z)"
+          ],
+          "description": "Sort strategy for problems in the Explorer tree"
+        },
+        "tuf.showDescription": {
+          "type": "string",
+          "default": "In Webview",
+          "enum": [
+            "In Webview",
+            "In File Comment",
+            "Both",
+            "None"
+          ],
+          "scope": "application",
+          "description": "Where to show problem description when opening/creating a solution file"
+        },
+        "tuf.general.defaultLanguage": {
+          "type": "string",
+          "default": "cpp",
+          "enum": [
+            "none",
+            "cpp",
+            "c",
+            "python",
+            "java",
+            "javascript",
+            "rust",
+            "go",
+            "ruby",
+            "csharp"
+          ],
+          "description": "Default language for new solution files ('none' prompts every time)"
+        },
+        "tuf.general.menuChoices": {
+          "type": "string",
+          "default": "cpp python java javascript c rust go ruby csharp",
+          "description": "Space-separated language order when prompting for language"
+        },
+        "tuf.general.defaultLanguageTemplateFileLocation": {
+          "type": "string",
+          "default": "",
+          "description": "Optional path to a custom template file (supports CLASS_NAME, PROBLEM_NAME, PROBLEM_URL)"
+        },
+        "tuf.general.workspaceFolder": {
+          "type": "string",
+          "default": "Striver",
+          "description": "Folder relative to workspace root where TUF Striver solution files are stored"
+        },
+        "tuf.general.saveLocation": {
+          "type": "string",
+          "default": "",
+          "description": "Custom directory for generated .tuf-judge/*.prob metadata"
+        },
+        "tuf.general.timeOut": {
+          "type": "number",
+          "default": 3000,
+          "minimum": 250,
+          "description": "Timeout in milliseconds for each testcase execution"
+        },
+        "tuf.general.hideStderrorWhenCompiledOK": {
+          "type": "boolean",
+          "default": true,
+          "description": "Suppress compiler stderr warnings when exit code is 0"
+        },
+        "tuf.general.ignoreSTDERROR": {
+          "type": "boolean",
+          "default": false,
+          "description": "Do not treat non-empty runtime stderr as a testcase failure"
+        },
+        "tuf.general.autoShowJudge": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically focus the Judge view when opening a TUF Striver problem"
+        },
+        "tuf.general.retainWebviewContext": {
+          "type": "boolean",
+          "default": true,
+          "description": "Keep Judge webview context active when hidden"
+        },
+        "tuf.autoMarkSolved": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically mark a problem solved when all test cases with expected output pass"
+        },
+        "tuf.autoPasteInBrowser": {
+          "type": "boolean",
+          "default": true,
+          "description": "Send code in link for the bundled browser-helper extension when opening LC/GfG/TUF/CF"
+        },
+        "tuf.compilerPaths": {
+          "type": "object",
+          "default": {},
+          "description": "Optional compiler/interpreter overrides (e.g. {\"cpp\": \"C:/msys64/mingw64/bin/g++.exe\"})"
+        },
+        "tuf.language.cpp.Command": { "type": "string", "default": "g++" },
+        "tuf.language.cpp.Args": { "type": "string", "default": "-std=gnu++17 -O2" },
+        "tuf.language.cpp.OutputArg": { "type": "string", "default": "-o", "enum": ["-o", "/Fe:"] },
+        "tuf.language.c.Command": { "type": "string", "default": "gcc" },
+        "tuf.language.c.Args": { "type": "string", "default": "-O2" },
+        "tuf.language.c.OutputArg": { "type": "string", "default": "-o", "enum": ["-o", "/Fe:"] },
+        "tuf.language.python.Command": { "type": "string", "default": "python3" },
+        "tuf.language.python.Args": { "type": "string", "default": "" },
+        "tuf.language.java.Command": { "type": "string", "default": "javac" },
+        "tuf.language.java.Args": { "type": "string", "default": "" },
+        "tuf.language.javascript.Command": { "type": "string", "default": "node" },
+        "tuf.language.javascript.Args": { "type": "string", "default": "" },
+        "tuf.language.rust.Command": { "type": "string", "default": "rustc" },
+        "tuf.language.rust.Args": { "type": "string", "default": "-O" },
+        "tuf.language.go.Command": { "type": "string", "default": "go" },
+        "tuf.language.go.Args": { "type": "string", "default": "" },
+        "tuf.language.ruby.Command": { "type": "string", "default": "ruby" },
+        "tuf.language.ruby.Args": { "type": "string", "default": "" },
+        "tuf.language.csharp.Command": { "type": "string", "default": "dotnet" },
+        "tuf.language.csharp.Args": { "type": "string", "default": "" },
+        "tuf.session.defaultMinutes": { "type": "number", "default": 60, "minimum": 1 },
+        "tuf.session.defaultTarget": { "type": "number", "default": 10, "minimum": 1 },
+        "tuf.session.showStartButton": { "type": "boolean", "default": true },
+        "tuf.timer.enabled": { "type": "boolean", "default": true },
+        "tuf.timer.idleMinutes": { "type": "number", "default": 5, "minimum": 1 }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build-extension.mjs",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "test": "node test/run-tests.js",
+    "package": "powershell -ExecutionPolicy Bypass -File scripts/build-vsix.ps1"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "highlight.js": "^11.11.1",
+    "markdown-it": "^14.1.0"
+  }
 }

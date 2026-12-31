@@ -14,8 +14,10 @@ if ($BuildFirst -or -not (Test-Path $VsixPath)) {
 
 $Candidates = @(
     "$env:LOCALAPPDATA\Programs\Antigravity IDE\bin\antigravity-ide.cmd",
+    "D:\Antigravity IDE\bin\antigravity-ide.cmd",
     "antigravity-ide",
     "antigravity",
+    "$env:LOCALAPPDATA\Programs\Microsoft VS Code\bin\code.cmd",
     "code"
 )
 

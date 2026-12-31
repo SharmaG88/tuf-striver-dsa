@@ -18,10 +18,11 @@ $ItemsToCopy = @(
     "package.json",
     "README.md",
     "LICENSE.txt",
-    "media",
+    "resources",
+    "public",
     "data",
-    "out",
-    "browser-helper"
+    "browser-helper",
+    "dist"
 )
 
 foreach ($Item in $ItemsToCopy) {
@@ -39,26 +40,34 @@ $ContentTypes = @"
   <Default Extension=".txt" ContentType="text/plain"/>
   <Default Extension=".md" ContentType="text/markdown"/>
   <Default Extension=".svg" ContentType="image/svg+xml"/>
+  <Default Extension=".png" ContentType="image/png"/>
+  <Default Extension=".css" ContentType="text/css"/>
   <Default Extension=".js" ContentType="application/javascript"/>
+  <Default Extension=".ttf" ContentType="font/ttf"/>
+  <Default Extension=".woff" ContentType="font/woff"/>
+  <Default Extension=".woff2" ContentType="font/woff2"/>
 </Types>
 "@
 [System.IO.File]::WriteAllText((Join-Path $StageRoot "[Content_Types].xml"), $ContentTypes, [System.Text.Encoding]::UTF8)
+
+$EscDisplayName = [System.Security.SecurityElement]::Escape($DisplayName)
+$EscDescription = [System.Security.SecurityElement]::Escape($Description)
 
 $Manifest = @"
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
     <Identity Language="en-US" Id="$Name" Version="$Version" Publisher="$Publisher"/>
-    <DisplayName>$DisplayName</DisplayName>
-    <Description xml:space="preserve">$Description</Description>
-    <Tags>takeuforward,striver,a2z,sde-sheet,dsa,cpp,antigravity</Tags>
-    <Categories>Education,Programming Languages,Other</Categories>
+    <DisplayName>$EscDisplayName</DisplayName>
+    <Description xml:space="preserve">$EscDescription</Description>
+    <Tags>takeuforward,striver,a2z,sde-sheet,planly,pattern-mastery,dsa,leetcode,geeksforgeeks,judge</Tags>
+    <Categories>Education,Programming Languages,Testing</Categories>
     <GalleryFlags>Public</GalleryFlags>
     <Properties>
       <Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.85.0"/>
     </Properties>
     <License>extension/LICENSE.txt</License>
-    <Icon>extension/media/icon.svg</Icon>
+    <Icon>extension/resources/tuf.png</Icon>
   </Metadata>
   <Installation>
     <InstallationTarget Id="Microsoft.VisualStudio.Code"/>
@@ -68,7 +77,7 @@ $Manifest = @"
     <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>
     <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true"/>
     <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE.txt" Addressable="true"/>
-    <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/media/icon.svg" Addressable="true"/>
+    <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/resources/tuf.png" Addressable="true"/>
   </Assets>
 </PackageManifest>
 "@
